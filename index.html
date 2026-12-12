@@ -257,6 +257,20 @@ p { margin: 0; }
 .install-steps .btn{margin-top:auto;align-self:flex-start}
 .install-warn{margin-top:1.4rem;max-width:70ch;color:#fff1dc;font-size:1.02rem}
 @media (max-width:860px){.install-steps{grid-template-columns:minmax(0,1fr)}}
+/* ---------- phones (Zalith Launcher) ---------- */
+.mobile{border-left:6px solid var(--brass)}
+.mobile ol li{margin-top:.35rem}
+.mobile .phone-note{margin-top:.8rem;font-size:.95rem}
+.mobile .step-btn{margin:.6rem 0 .3rem}
+.phone-banner{display:none;background:var(--brass);color:var(--ink);text-align:center;padding:.7rem 1rem;font-family:var(--f-body);font-weight:700;font-size:1rem;line-height:1.35}
+.phone-banner a{color:var(--ink)}
+.is-phone .phone-banner{display:block}
+@media (max-width:560px){
+  .manual,.install-steps li{padding:1.1rem 1rem 1.2rem}
+  .manual ol{padding-left:1.2rem}
+  code{word-break:break-all}
+  .legal-links a,.ledger a,.req a{display:inline-block;padding:.55rem 0}
+}
 
 /* ---------- footer ---------- */
 .foot { background: var(--night); border-top: 6px solid var(--ink); padding-block: 2.4rem 3rem; }
@@ -290,6 +304,7 @@ p { margin: 0; }
 }
 </style>
 
+<div class="phone-banner" role="note">On a phone? <a href="#mobile">Install Zalith Launcher first, then follow the phone steps &rarr;</a></div>
 <div class="topbar"><a href="https://discord.com/invite/7SEHekhr73" target="_blank" rel="noopener">Join Discord</a><a class="donate" href="https://ko-fi.com/oddstan" target="_blank" rel="noopener">&#9829; Donate</a></div>
 <header class="hero">
   <img class="hero-img px-img" src="img/castle-town.webp" alt="" width="1536" height="821" fetchpriority="high">
@@ -316,8 +331,9 @@ p { margin: 0; }
       <div class="cta">
         <a class="btn btn-primary" href="https://www.technicpack.net/modpack/mount-craft.2019066" target="_blank" rel="noopener">Download the modpack</a>
         <a class="btn btn-ghost" href="https://www.curseforge.com/minecraft/mc-mods/mount-craft" target="_blank" rel="noopener">Get it on CurseForge</a>
-        <a class="btn btn-ghost" href="https://www.dropbox.com/scl/fi/9ebmenvohtdhlaavz2bd1/mount-and-craft-1.2.7-technic.zip?rlkey=ehkqdak06gabh0g1unkknrlgh&st=cx50gk5z&dl=1" rel="noopener" download>Download the zip</a>
+        <a class="btn btn-ghost" href="https://www.dropbox.com/scl/fi/od82snr3z477hvy5v7982/mount-and-craft-1.2.8-launcher.zip?rlkey=6oeewfktr9lffxvhn12sad68f&amp;st=ffhbe0ud&amp;dl=1" rel="noopener" download>Download the launcher (Windows)</a>
         <a class="btn btn-ghost" href="#install">How to join</a>
+        <a class="btn btn-ghost" href="#mobile">Playing on a phone?</a>
       </div>
     </div>
   </div>
@@ -341,26 +357,42 @@ p { margin: 0; }
       <div class="k-head">
         <p class="label">Before you join</p>
         <h2 id="i-h">Choose your version.</h2>
-        <p class="lede">Mount &amp; Craft runs on a custom modpack, installed through Technic Launcher or CurseForge, or by hand from the zip.</p>
+        <p class="lede">Mount &amp; Craft runs on a custom modpack, installed through Technic Launcher or CurseForge, or with our own one-click launcher for Windows.</p>
       </div>
       <ol class="install-steps">
         <li><h3>Get a launcher</h3><p>Download and install the free Technic Launcher or the CurseForge app, then sign in with your Minecraft account.</p><a class="btn btn-ghost" href="https://www.technicpack.net/download" target="_blank" rel="noopener">Get Technic Launcher</a><a class="btn btn-ghost" href="https://www.curseforge.com/download/app" target="_blank" rel="noopener">Get CurseForge</a></li>
         <li><h3>Install Mount &amp; Craft</h3><p>Open the Mount &amp; Craft modpack page and click Install, or search &ldquo;Mount &amp; Craft&rdquo; in your launcher&rsquo;s Modpacks tab.</p><a class="btn btn-primary" href="https://www.technicpack.net/modpack/mount-craft.2019066" target="_blank" rel="noopener">Download on Technic</a><a class="btn btn-ghost" href="https://www.curseforge.com/minecraft/mc-mods/mount-craft" target="_blank" rel="noopener">Download on CurseForge</a></li>
         <li><h3>Launch and join</h3><p>Hit Play on the modpack in your launcher. The server opens soon, so follow our socials for updates.</p></li>
       </ol>
-      <div class="manual" id="zip">
+      <div class="manual" id="launcher">
         <div>
-          <h3>No launcher? Download the zip</h3>
-          <p>The same modpack as one zip (version 1.2.7, about 245&nbsp;MB), for any launcher or a plain Minecraft install:</p>
+          <h3>No launcher? Get the Mount &amp; Craft launcher</h3>
+          <p>Our own one-click launcher for Windows (version 1.2.8, about 93&nbsp;MB). It installs Mount &amp; Craft into the launcher you already use and keeps it up to date:</p>
           <ol>
-            <li>Install <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric Loader</a> 0.19.5 or newer for Minecraft 1.21.1.</li>
-            <li>Unzip the download and copy its <code>mods</code> and <code>config</code> folders into your Minecraft folder (<code>.minecraft</code>, or your launcher&rsquo;s instance folder).</li>
-            <li>Start Minecraft with the Fabric 1.21.1 profile.</li>
+            <li>Download it and unzip it anywhere, for example on your Desktop. Don&rsquo;t run it from inside the zip.</li>
+            <li>Double-click <b>Mount &amp; Craft Launcher</b> (the red shield). If Windows says &ldquo;Windows protected your PC&rdquo;, click <b>More info</b>, then <b>Run anyway</b>.</li>
+            <li>Under <b>Play with</b>, pick your launcher: the official Minecraft Launcher, Prism Launcher, CurseForge or ATLauncher. No launcher yet? Get the free <a href="https://www.minecraft.net/download" target="_blank" rel="noopener">Minecraft Launcher</a> first.</li>
+            <li>Press <b>Install</b>, then <b>Play</b> once. For CurseForge or ATLauncher it makes a modpack file to import: when CurseForge warns about files that aren&rsquo;t on CurseForge, choose <b>All Files</b>.</li>
           </ol>
         </div>
-        <a class="btn btn-primary" href="https://www.dropbox.com/scl/fi/9ebmenvohtdhlaavz2bd1/mount-and-craft-1.2.7-technic.zip?rlkey=ehkqdak06gabh0g1unkknrlgh&st=cx50gk5z&dl=1" rel="noopener" download>Download the zip</a>
+        <a class="btn btn-primary" href="https://www.dropbox.com/scl/fi/od82snr3z477hvy5v7982/mount-and-craft-1.2.8-launcher.zip?rlkey=6oeewfktr9lffxvhn12sad68f&amp;st=ffhbe0ud&amp;dl=1" rel="noopener" download>Download the launcher</a>
       </div>
-      <p class="install-warn">If you play, always launch Minecraft from the Mount &amp; Craft modpack in Technic Launcher or the CurseForge app, or from your Fabric profile if you installed the zip. Keep the modpack updated when a new version comes out (in the launcher, or by downloading the new zip), or the server will turn you away.</p>
+      <div class="manual mobile" id="mobile">
+        <div>
+          <h3>On a phone? Get Zalith Launcher first</h3>
+          <p>Mount &amp; Craft is a Minecraft: Java Edition modpack. On an Android phone or tablet you play it through <b>Zalith Launcher&nbsp;2</b>, a free Java Edition launcher for Android. Do these in order:</p>
+          <ol>
+            <li><b>Install Zalith Launcher&nbsp;2</b> (Android&nbsp;8 or newer) from its official download page (the button below). Your phone will ask you to allow installing apps from your browser: allow it for this install. Only use the official page; other sites using the Zalith name are not official.<br><a class="btn btn-ghost step-btn" href="https://www.zalithlauncher.cn/download" target="_blank" rel="noopener">Get Zalith Launcher 2</a></li>
+            <li><b>Open Zalith and sign in</b> with the Microsoft account that owns Minecraft: Java Edition.</li>
+            <li><b>Download the Mount &amp; Craft phone pack</b> (one <code>.mrpack</code> file, about 93&nbsp;MB, best on Wi-Fi). It holds the whole modpack: Minecraft 1.21.1, Fabric and every mod.<br><a class="btn btn-primary step-btn" id="phone-pack" href="https://www.dropbox.com/scl/fi/dc2wady1db8dcuspjhqaw/mount-and-craft-1.2.8-mobile.mrpack?rlkey=ifs764wkp6ur0e9hdwwfzwhr4&amp;st=4bpj9zof&amp;dl=1" rel="noopener" download>Download the phone pack</a></li>
+            <li><b>In Zalith, import the modpack file</b> you just downloaded (it is in your Downloads folder). Zalith sets up the Mount &amp; Craft version for you.</li>
+            <li><b>Before you press Play</b>, pick the MobileGlues renderer in Zalith and give the game as much memory as your phone allows (about 4&nbsp;GB if you can).</li>
+            <li><b>Play.</b> The Mount &amp; Craft server is already in your Multiplayer list.</li>
+          </ol>
+          <p class="phone-note">Mount &amp; Craft is a big modpack: a recent phone with plenty of memory plays it best. Keep it updated: when a new version comes out, download the new phone pack and import it again. iPhone and iPad: Zalith Launcher is for Android only.</p>
+        </div>
+      </div>
+      <p class="install-warn">If you play, always launch Minecraft from the Mount &amp; Craft modpack in Technic Launcher or the CurseForge app, or from the Mount &amp; Craft profile our launcher made for you. Keep the modpack updated when a new version comes out (in your launcher, or by running our launcher again), or the server will turn you away.</p>
     </div>
   </section>
 
@@ -447,16 +479,16 @@ p { margin: 0; }
         <p class="lede">Install the modpack from Technic, pick a faction and ride out with everyone else. Raise your warband, drill them hard and take a settlement.</p>
         <dl class="ledger plate">
           <div><dt>Modpack</dt><dd><i style="--c:var(--banner-lt)" aria-hidden="true"></i><a href="https://www.technicpack.net/modpack/mount-craft.2019066" target="_blank" rel="noopener">Technic modpack</a></dd></div>
-          <div><dt>Zip</dt><dd><i style="--c:var(--banner-lt)" aria-hidden="true"></i><a href="https://www.dropbox.com/scl/fi/rckocurmdi8zjslkuvrez/mount-and-craft-1.2.6-technic.zip?rlkey=qzy1frkrxua6ndwva97h6upvy&amp;st=ltw63067&amp;dl=1" rel="noopener" download>Download the zip</a></dd></div>
+          <div><dt>Launcher</dt><dd><i style="--c:var(--banner-lt)" aria-hidden="true"></i><a href="https://www.dropbox.com/scl/fi/od82snr3z477hvy5v7982/mount-and-craft-1.2.8-launcher.zip?rlkey=6oeewfktr9lffxvhn12sad68f&amp;st=ffhbe0ud&amp;dl=1" rel="noopener" download>Download the launcher</a></dd></div>
           <div><dt>Live map</dt><dd><i style="--c:var(--banner-lt)" aria-hidden="true"></i><a href="http://83.229.67.150:8123/" target="_blank" rel="noopener">Open web map</a></dd></div>
           <div><dt>Status</dt><dd><i style="--c:var(--brass)" aria-hidden="true"></i>Coming soon</dd></div>
           <div><dt>Style</dt><dd><i style="--c:var(--banner)" aria-hidden="true"></i>Medieval warfare sandbox</dd></div>
         </dl>
-        <p class="req" style="margin-top:0"><b>Modpack</b><span>Install the <a href="https://www.technicpack.net/modpack/mount-craft.2019066" target="_blank" rel="noopener">modpack on Technic</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/mount-craft" target="_blank" rel="noopener">on CurseForge</a>, or <a href="https://www.dropbox.com/scl/fi/rckocurmdi8zjslkuvrez/mount-and-craft-1.2.6-technic.zip?rlkey=qzy1frkrxua6ndwva97h6upvy&amp;st=ltw63067&amp;dl=1" rel="noopener" download>download the zip</a>, to play</span></p>
+        <p class="req" style="margin-top:0"><b>Modpack</b><span>Install the <a href="https://www.technicpack.net/modpack/mount-craft.2019066" target="_blank" rel="noopener">modpack on Technic</a> or <a href="https://www.curseforge.com/minecraft/mc-mods/mount-craft" target="_blank" rel="noopener">on CurseForge</a>, or <a href="https://www.dropbox.com/scl/fi/od82snr3z477hvy5v7982/mount-and-craft-1.2.8-launcher.zip?rlkey=6oeewfktr9lffxvhn12sad68f&amp;st=ffhbe0ud&amp;dl=1" rel="noopener" download>download our launcher</a> (Windows), to play</span></p>
         <p class="req" style="margin-top:0"><b>Coming soon</b><span>The server isn't open yet. Follow our socials below to keep up with the latest updates.</span></p>
         <a class="btn btn-primary" href="https://www.technicpack.net/modpack/mount-craft.2019066" target="_blank" rel="noopener" style="align-self:flex-start">Download the modpack</a>
         <a class="btn btn-ghost" href="https://www.curseforge.com/minecraft/mc-mods/mount-craft" target="_blank" rel="noopener" style="align-self:flex-start">Get it on CurseForge</a>
-        <a class="btn btn-ghost" href="https://www.dropbox.com/scl/fi/rckocurmdi8zjslkuvrez/mount-and-craft-1.2.6-technic.zip?rlkey=qzy1frkrxua6ndwva97h6upvy&amp;st=ltw63067&amp;dl=1" rel="noopener" download style="align-self:flex-start">Download the zip</a>
+        <a class="btn btn-ghost" href="https://www.dropbox.com/scl/fi/od82snr3z477hvy5v7982/mount-and-craft-1.2.8-launcher.zip?rlkey=6oeewfktr9lffxvhn12sad68f&amp;st=ffhbe0ud&amp;dl=1" rel="noopener" download style="align-self:flex-start">Download the launcher</a>
         <a class="btn btn-ghost" href="http://83.229.67.150:8123/" target="_blank" rel="noopener" style="align-self:flex-start">View the live map</a>
       </div>
       <figure class="frame plate" style="margin:0">
@@ -527,4 +559,5 @@ document.addEventListener('click',function(e){
 })();
 </script>
 
+<script>if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)))document.documentElement.classList.add("is-phone");</script>
 </body></html>
