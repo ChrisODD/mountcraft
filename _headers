@@ -1,0 +1,17 @@
+# Cloudflare Pages: the same headers netlify.toml sets on Netlify
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/legal.css
+  Cache-Control: public, max-age=3600
+
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/guide/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/launcher-version.json
+  Cache-Control: no-cache
+  Content-Type: application/json
