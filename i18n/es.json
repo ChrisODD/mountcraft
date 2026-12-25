@@ -381,5 +381,13 @@
  "Mount & Craft player's guide, for version {v}.": "Guía del jugador de Mount & Craft, para la versión {v}.",
  "Back to the top": "Volver arriba",
  "Chapter": "Capítulo",
- "Kingdom": "Reino"
+ "Kingdom": "Reino",
+ "Server IP": "IP del servidor",
+ "Prefer CurseForge?": "¿Prefieres CurseForge?",
+ "Mount & Craft is on CurseForge too. You get the mod itself, and the CurseForge app adds the other mods it needs:": "Mount & Craft también está en CurseForge. Allí tienes el mod, y la aplicación de CurseForge añade los demás mods que necesita:",
+ "In the CurseForge app, create a custom Minecraft profile with version {0}1.21.1{/0} and {1}Fabric{/1}.": "En la aplicación de CurseForge, crea un perfil personalizado de Minecraft con la versión {0}1.21.1{/0} y {1}Fabric{/1}.",
+ "Open the profile, choose {0}Add More Content{/0}, search for {1}Mount & Craft{/1} and install it.": "Abre el perfil, elige {0}Add More Content{/0}, busca {1}Mount & Craft{/1} e instálalo.",
+ "Press {0}Play{/0}, open Multiplayer, choose {1}Add Server{/1} and type the server IP:": "Pulsa {0}Play{/0}, abre Multijugador, elige {1}Añadir servidor{/1} y escribe la IP del servidor:",
+ "If the server turns you away, use our launcher instead: it installs exactly the versions the server runs.": "Si el servidor te rechaza, usa nuestro launcher: instala exactamente las versiones que usa el servidor.",
+ "Download on CurseForge": "Descargar en CurseForge"
 }

@@ -225,7 +225,7 @@ p { margin: 0; }
 
 /* ---------- play / ip ---------- */
 .ip{display:inline-flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin-top:1.6rem;background:var(--night);border:2px solid var(--brass);padding:.55rem .6rem .55rem 1rem}
-.ip code{font-family:var(--f-pixel);font-size:1rem;letter-spacing:.06em;color:var(--parch)}
+.ip code{font-size:1.1rem;letter-spacing:.06em;color:var(--parch)}
 .ip button{font:inherit;font-family:var(--f-pixel);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;background:var(--brass);color:var(--ink);border:0;padding:.6rem .9rem;cursor:pointer}
 .ip button:hover{background:var(--parch)}
 .steps{list-style:none;margin:2.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
@@ -329,6 +329,7 @@ p { margin: 0; }
       <p class="tag">Соберите отряд. Выступайте в поход.</p>
       <p class="lede">Mount &amp; Craft превращает Minecraft в настоящую песочницу о средневековых войнах. Сделайте из своего отряда настоящих солдат и ведите их в бой, ведь одиночка с мечом далеко не уйдёт.</p>
       <p class="req"><b>Сервер открыт</b><span>Сервер уже открыт. Если установить Mount &amp; Craft через наш лаунчер, он сразу появится в списке сетевой игры: просто выберите его и заходите.</span></p>
+      <p class="ip"><b>IP сервера</b> <code>83.229.68.119</code></p>
       <div class="cta">
         <a class="btn btn-primary" href="https://github.com/ChrisODD/mountcraft/releases/download/v1.3.2/mount-and-craft-1.3.2-launcher.zip" rel="noopener" download>Скачать лаунчер (Windows)</a>
         <a class="btn btn-ghost" href="#install">Как зайти</a>
@@ -375,6 +376,19 @@ p { margin: 0; }
           </ol>
         </div>
         <a class="btn btn-primary" href="https://github.com/ChrisODD/mountcraft/releases/download/v1.3.2/mount-and-craft-1.3.2-launcher.zip" rel="noopener" download>Скачать лаунчер</a>
+      </div>
+      <div class="manual" id="curseforge">
+        <div>
+          <h3>Предпочитаете CurseForge?</h3>
+          <p>Mount &amp; Craft есть и на CurseForge. Там вы получаете сам мод, а приложение CurseForge добавляет остальные нужные моды:</p>
+          <ol>
+            <li>В приложении CurseForge создайте свой профиль Minecraft с версией <b>1.21.1</b> и <b>Fabric</b>.</li>
+            <li>Откройте профиль, выберите <b>Add More Content</b>, найдите <b>Mount &amp; Craft</b> и установите.</li>
+            <li>Нажмите <b>Play</b>, откройте «Сетевая игра», выберите <b>Добавить</b> и введите IP сервера: <code style="white-space:nowrap;word-break:normal">83.229.68.119</code></li>
+          </ol>
+          <p>Если сервер вас не пускает, возьмите наш лаунчер: он ставит именно те версии, что стоят на сервере.</p>
+        </div>
+        <a class="btn btn-primary" href="https://www.curseforge.com/minecraft/mc-mods/mount-and-craft" target="_blank" rel="noopener">Скачать на CurseForge</a>
       </div>
       <div class="manual mobile" id="mobile">
         <div>
@@ -479,6 +493,7 @@ p { margin: 0; }
         <p class="lede">Установите Mount &amp; Craft через наш лаунчер, выберите фракцию и выступайте вместе со всеми. Соберите отряд, хорошо обучите его и захватите поселение.</p>
         <dl class="ledger plate">
           <div><dt>Лаунчер</dt><dd><i style="--c:var(--banner-lt)" aria-hidden="true"></i><a href="https://github.com/ChrisODD/mountcraft/releases/download/v1.3.2/mount-and-craft-1.3.2-launcher.zip" rel="noopener" download>Скачать лаунчер</a></dd></div>
+          <div><dt>IP сервера</dt><dd><i style="--c:var(--banner-lt)" aria-hidden="true"></i><code>83.229.68.119</code></dd></div>
           <div><dt>Живая карта</dt><dd><i style="--c:var(--banner-lt)" aria-hidden="true"></i><a href="http://83.229.68.119:8123/" target="_blank" rel="noopener">Открыть карту в браузере</a></dd></div>
           <div><dt>Состояние</dt><dd><i style="--c:var(--brass)" aria-hidden="true"></i>Открыт</dd></div>
           <div><dt>Жанр</dt><dd><i style="--c:var(--banner)" aria-hidden="true"></i>Песочница о средневековых войнах</dd></div>
@@ -505,7 +520,7 @@ p { margin: 0; }
     <ul class="connect-links">
       <li><a class="btn btn-ghost" href="https://www.instagram.com/projectoddstania" target="_blank" rel="noopener">Instagram</a></li>
       <li><a class="btn btn-ghost" href="https://www.tiktok.com/@oddstantine" target="_blank" rel="noopener">TikTok</a></li>
-      <li><a class="btn btn-ghost" href="https://www.youtube.com/@ODDstan2" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a class="btn btn-ghost" href="https://www.youtube.com/@ProjectODDstania" target="_blank" rel="noopener">YouTube</a></li>
       <li><a class="btn btn-ghost" href="https://discord.com/invite/7SEHekhr73" target="_blank" rel="noopener">Наш сервер Discord</a></li>
       <li><a class="btn btn-ghost" href="https://www.patreon.com/c/ODDstan" target="_blank" rel="noopener">Поддержать на Patreon</a></li>
       <li><a class="btn btn-ghost" href="https://t.me/projectoddstania" target="_blank" rel="noopener">Наш канал в Telegram</a></li>

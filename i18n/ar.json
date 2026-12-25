@@ -381,5 +381,13 @@
  "Mount & Craft player's guide, for version {v}.": "دليل لاعب Mount & Craft للإصدار {v}.",
  "Back to the top": "العودة إلى الأعلى",
  "Chapter": "الفصل",
- "Kingdom": "المملكة"
+ "Kingdom": "المملكة",
+ "Server IP": "عنوان IP للخادم",
+ "Prefer CurseForge?": "هل تفضّل CurseForge؟",
+ "Mount & Craft is on CurseForge too. You get the mod itself, and the CurseForge app adds the other mods it needs:": "Mount & Craft متوفر أيضًا على CurseForge. تحصل هناك على التعديل نفسه، ويضيف تطبيق CurseForge التعديلات الأخرى المطلوبة:",
+ "In the CurseForge app, create a custom Minecraft profile with version {0}1.21.1{/0} and {1}Fabric{/1}.": "في تطبيق CurseForge، أنشئ ملفًا مخصصًا لـ Minecraft بالإصدار {0}1.21.1{/0} مع {1}Fabric{/1}.",
+ "Open the profile, choose {0}Add More Content{/0}, search for {1}Mount & Craft{/1} and install it.": "افتح الملف، واختر {0}Add More Content{/0}، وابحث عن {1}Mount & Craft{/1} وثبّته.",
+ "Press {0}Play{/0}, open Multiplayer, choose {1}Add Server{/1} and type the server IP:": "اضغط {0}Play{/0}، وافتح اللعب الجماعي، واختر {1}إضافة خادم{/1}، واكتب عنوان IP للخادم:",
+ "If the server turns you away, use our launcher instead: it installs exactly the versions the server runs.": "إذا رفض الخادم دخولك فاستخدم اللانشر الخاص بنا: فهو يثبّت الإصدارات نفسها التي يعمل بها الخادم.",
+ "Download on CurseForge": "التنزيل من CurseForge"
 }

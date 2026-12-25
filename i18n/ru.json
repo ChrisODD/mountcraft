@@ -381,5 +381,13 @@
  "Mount & Craft player's guide, for version {v}.": "Руководство игрока Mount & Craft для версии {v}.",
  "Back to the top": "Наверх",
  "Chapter": "Глава",
- "Kingdom": "Королевство"
+ "Kingdom": "Королевство",
+ "Server IP": "IP сервера",
+ "Prefer CurseForge?": "Предпочитаете CurseForge?",
+ "Mount & Craft is on CurseForge too. You get the mod itself, and the CurseForge app adds the other mods it needs:": "Mount & Craft есть и на CurseForge. Там вы получаете сам мод, а приложение CurseForge добавляет остальные нужные моды:",
+ "In the CurseForge app, create a custom Minecraft profile with version {0}1.21.1{/0} and {1}Fabric{/1}.": "В приложении CurseForge создайте свой профиль Minecraft с версией {0}1.21.1{/0} и {1}Fabric{/1}.",
+ "Open the profile, choose {0}Add More Content{/0}, search for {1}Mount & Craft{/1} and install it.": "Откройте профиль, выберите {0}Add More Content{/0}, найдите {1}Mount & Craft{/1} и установите.",
+ "Press {0}Play{/0}, open Multiplayer, choose {1}Add Server{/1} and type the server IP:": "Нажмите {0}Play{/0}, откройте «Сетевая игра», выберите {1}Добавить{/1} и введите IP сервера:",
+ "If the server turns you away, use our launcher instead: it installs exactly the versions the server runs.": "Если сервер вас не пускает, возьмите наш лаунчер: он ставит именно те версии, что стоят на сервере.",
+ "Download on CurseForge": "Скачать на CurseForge"
 }

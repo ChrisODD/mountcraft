@@ -381,5 +381,13 @@
  "Mount & Craft player's guide, for version {v}.": "Mount & Craft oyuncu rehberi, sürüm {v} için.",
  "Back to the top": "Başa dön",
  "Chapter": "Bölüm",
- "Kingdom": "Krallık"
+ "Kingdom": "Krallık",
+ "Server IP": "Sunucu IP'si",
+ "Prefer CurseForge?": "CurseForge'u mu tercih edersin?",
+ "Mount & Craft is on CurseForge too. You get the mod itself, and the CurseForge app adds the other mods it needs:": "Mount & Craft CurseForge'da da var. Oradan modun kendisini alırsın, CurseForge uygulaması da gereken diğer modları ekler:",
+ "In the CurseForge app, create a custom Minecraft profile with version {0}1.21.1{/0} and {1}Fabric{/1}.": "CurseForge uygulamasında {0}1.21.1{/0} sürümü ve {1}Fabric{/1} ile özel bir Minecraft profili oluştur.",
+ "Open the profile, choose {0}Add More Content{/0}, search for {1}Mount & Craft{/1} and install it.": "Profili aç, {0}Add More Content{/0} seçeneğini seç, {1}Mount & Craft{/1} ara ve kur.",
+ "Press {0}Play{/0}, open Multiplayer, choose {1}Add Server{/1} and type the server IP:": "{0}Play{/0} düğmesine bas, Çok Oyunculu'yu aç, {1}Sunucu Ekle{/1} seçeneğini seç ve sunucu IP'sini yaz:",
+ "If the server turns you away, use our launcher instead: it installs exactly the versions the server runs.": "Sunucu seni geri çevirirse bizim launcher'ı kullan: tam olarak sunucunun kullandığı sürümleri kurar.",
+ "Download on CurseForge": "CurseForge'dan indir"
 }
