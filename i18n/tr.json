@@ -389,5 +389,13 @@
  "Open the profile, choose {0}Add More Content{/0}, search for {1}Mount & Craft{/1} and install it.": "Profili aç, {0}Add More Content{/0} seçeneğini seç, {1}Mount & Craft{/1} ara ve kur.",
  "Press {0}Play{/0}, open Multiplayer, choose {1}Add Server{/1} and type the server IP:": "{0}Play{/0} düğmesine bas, Çok Oyunculu'yu aç, {1}Sunucu Ekle{/1} seçeneğini seç ve sunucu IP'sini yaz:",
  "If the server turns you away, use our launcher instead: it installs exactly the versions the server runs.": "Sunucu seni geri çevirirse bizim launcher'ı kullan: tam olarak sunucunun kullandığı sürümleri kurar.",
- "Download on CurseForge": "CurseForge'dan indir"
+ "Download on CurseForge": "CurseForge'dan indir",
+ "Is the launcher safe?": "Launcher güvenli mi?",
+ "The launcher only installs Mount & Craft and keeps it up to date. You don’t have to take our word for it:": "Launcher yalnızca Mount & Craft’ı kurar ve güncel tutar. Sadece bizim sözümüze güvenmen gerekmez:",
+ "On 25 December 2026 we had the launcher checked on {0}VirusTotal{/0} by 70 antivirus programs. 65 found nothing, among them Microsoft, Kaspersky, Bitdefender, ESET and Avast.": "25 Aralık 2026’da launcher’ı {0}VirusTotal{/0} üzerinde 70 antivirüs programına kontrol ettirdik. Microsoft, Kaspersky, Bitdefender, ESET ve Avast dahil 65’i hiçbir şey bulmadı.",
+ "5 flagged it: Bkav, CrowdStrike, Malwarebytes, SecureAge and Trapmine. None of them names a known virus. We believe these are false alarms, which are common for new programs without a paid signature.": "5’i işaretledi: Bkav, CrowdStrike, Malwarebytes, SecureAge ve Trapmine. Hiçbiri bilinen bir virüs adı vermiyor. Bunların yanlış alarm olduğunu düşünüyoruz; ücretli imzası olmayan yeni programlarda sık görülür.",
+ "Microsoft Defender also scanned the whole download, mods included, and found no threats.": "Microsoft Defender da modlar dahil indirmenin tamamını taradı ve tehdit bulmadı.",
+ "The launcher’s source code is in the download, in {0}files\\Launcher.cs{/0}, so anyone can read what it does.": "Launcher’ın kaynak kodu indirmenin içinde, {0}files\\Launcher.cs{/0} dosyasında; ne yaptığını herkes okuyabilir.",
+ "Only download it from this site. The SHA-256 of Mount & Craft Launcher.exe is: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}": "Yalnızca bu siteden indir. Mount & Craft Launcher.exe dosyasının SHA-256 değeri: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}",
+ "See the scan": "Taramayı gör"
 }

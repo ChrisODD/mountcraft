@@ -389,5 +389,13 @@
  "Open the profile, choose {0}Add More Content{/0}, search for {1}Mount & Craft{/1} and install it.": "Apri il profilo, scegli {0}Add More Content{/0}, cerca {1}Mount & Craft{/1} e installala.",
  "Press {0}Play{/0}, open Multiplayer, choose {1}Add Server{/1} and type the server IP:": "Premi {0}Play{/0}, apri Multigiocatore, scegli {1}Aggiungi server{/1} e scrivi l'IP del server:",
  "If the server turns you away, use our launcher instead: it installs exactly the versions the server runs.": "Se il server ti respinge, usa il nostro launcher: installa esattamente le versioni usate dal server.",
- "Download on CurseForge": "Scarica da CurseForge"
+ "Download on CurseForge": "Scarica da CurseForge",
+ "Is the launcher safe?": "Il launcher è sicuro?",
+ "The launcher only installs Mount & Craft and keeps it up to date. You don’t have to take our word for it:": "Il launcher installa solo Mount & Craft e lo tiene aggiornato. Non devi fidarti solo della nostra parola:",
+ "On 25 December 2026 we had the launcher checked on {0}VirusTotal{/0} by 70 antivirus programs. 65 found nothing, among them Microsoft, Kaspersky, Bitdefender, ESET and Avast.": "Il 25 dicembre 2026 abbiamo fatto controllare il launcher su {0}VirusTotal{/0} da 70 antivirus. 65 non hanno trovato nulla, tra cui Microsoft, Kaspersky, Bitdefender, ESET e Avast.",
+ "5 flagged it: Bkav, CrowdStrike, Malwarebytes, SecureAge and Trapmine. None of them names a known virus. We believe these are false alarms, which are common for new programs without a paid signature.": "5 lo hanno segnalato: Bkav, CrowdStrike, Malwarebytes, SecureAge e Trapmine. Nessuno indica un virus conosciuto. Crediamo siano falsi allarmi, comuni per i programmi nuovi senza una firma a pagamento.",
+ "Microsoft Defender also scanned the whole download, mods included, and found no threats.": "Anche Microsoft Defender ha controllato l’intero download, mod comprese, e non ha trovato minacce.",
+ "The launcher’s source code is in the download, in {0}files\\Launcher.cs{/0}, so anyone can read what it does.": "Il codice sorgente del launcher è nel download, in {0}files\\Launcher.cs{/0}: chiunque può leggere che cosa fa.",
+ "Only download it from this site. The SHA-256 of Mount & Craft Launcher.exe is: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}": "Scaricalo solo da questo sito. Lo SHA-256 di Mount & Craft Launcher.exe è: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}",
+ "See the scan": "Vedi la scansione"
 }
