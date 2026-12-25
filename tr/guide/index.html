@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyuncu Rehberi | Mount &amp; Craft</title>
+<meta name="description" content="Mount &amp; Craft nasıl oynanır: kontroller, savaş grubun, yoldaş envanterleri, dövüş, sefer, krallıklar, valiler, kuşatmalar, aile, inanç, toprak ve deniz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Jacquard+24&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #12161a; --stone: #1c2227; --stone-hi: #262e35; --line: #34404a;
+  --parch: #eadfc4; --parch-dim: #b7b09a; --scroll: #d9c9a0; --ink: #1e1810;
+  --banner: #c23a2f; --banner-dk: #8f2a22; --banner-lt: #ee8378; --brass: #d8a93f;
+  --f-display: "Jacquard 24", "Pirata One", Georgia, serif;
+  --f-body: "Alegreya", Georgia, "Times New Roman", serif;
+  --f-pixel: "Silkscreen", "Courier New", monospace;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--night); color: var(--parch); font: 18px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--brass); }
+a:hover { color: var(--parch); }
+img { max-width: 100%; display: block; }
+
+/* header, as on the wiki */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(18,22,26,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1180px; margin: 0 auto; padding: 14px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { font-family: var(--f-display); font-size: 28px; line-height: 1; color: var(--parch); text-decoration: none; white-space: nowrap; }
+.logo b { color: var(--brass); font-weight: 400; }
+.top nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+.top nav a { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--parch); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--brass); }
+
+/* title */
+.hero { max-width: 1180px; margin: 0 auto; padding: 56px var(--gutter) 28px; }
+.eyebrow { display: inline-block; font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: var(--brass); padding: 6px 12px; border: 2px solid var(--ink); }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(52px, 9vw, 96px); line-height: .95; margin: 18px 0 14px; }
+.lede { max-width: 720px; font-size: 20px; color: var(--parch-dim); margin: 0; }
+.lede strong { color: var(--parch); }
+
+/* layout: contents beside the chapters */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter) 80px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
+.toc { position: sticky; top: 88px; max-height: calc(100vh - 110px); overflow: auto; padding-right: 6px; }
+.toc h2 { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--parch-dim); margin: 0 0 10px; font-weight: 400; }
+.find { width: 100%; font: 16px var(--f-body); color: var(--parch); background: var(--stone); border: 1px solid var(--line); padding: 9px 12px; margin-bottom: 14px; }
+.find:focus { outline: 2px solid var(--brass); outline-offset: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; padding: 5px 0 5px 12px; border-left: 2px solid var(--line); color: var(--parch-dim); text-decoration: none; font-size: 16px; }
+.toc li a:hover { color: var(--parch); border-color: var(--parch-dim); }
+.toc li a.on { color: var(--brass); border-color: var(--brass); }
+.toc .none { display: none; color: var(--parch-dim); font-size: 15px; margin: 8px 0 0; }
+
+/* chapters */
+.ch { border-top: 1px solid var(--line); padding: 40px 0 8px; }
+.ch:first-child { border-top: 0; padding-top: 0; }
+.ch > .label { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--banner-lt); margin: 0 0 6px; }
+.ch h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(36px, 5vw, 52px); line-height: 1; margin: 0 0 14px; }
+.ch h3 { font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: 1.1; margin: 28px 0 8px; color: var(--scroll); }
+.ch p { margin: 0 0 14px; }
+.ch ul { margin: 0 0 16px; padding-left: 22px; }
+.ch li { margin: 4px 0; }
+.ch li::marker { color: var(--brass); }
+.dim { color: var(--parch-dim); }
+code { font-family: var(--f-pixel); font-size: .72em; letter-spacing: .02em; background: var(--stone-hi); border: 1px solid var(--line); padding: 2px 6px; color: var(--scroll); white-space: nowrap; }
+
+figure { margin: 22px 0 24px; border: 1px solid var(--line); background: var(--stone); }
+figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; image-rendering: auto; }
+figcaption { padding: 10px 14px; font-size: 15px; color: var(--parch-dim); }
+
+.trees figure { margin: 14px 0; }
+.trees figure img { aspect-ratio: 1280 / 672; object-fit: contain; background: #e8d9b5; }
+.trees.tabs figure { display: none; margin-top: 0; border-top: 0; }
+.trees.tabs figure.on { display: block; }
+.tabbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.tabbar button { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--parch); background: var(--stone); border: 1px solid var(--line); padding: 9px 12px; cursor: pointer; }
+.tabbar button:hover { border-color: var(--parch-dim); }
+.tabbar button[aria-selected="true"] { color: var(--ink); background: var(--brass); border-color: var(--ink); }
+.tabbar button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 8px 0 18px; }
+.card { background: var(--stone); border: 1px solid var(--line); padding: 16px 18px; }
+.card h4 { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: 1.1; margin: 0 0 6px; color: var(--parch); }
+.card p { margin: 0; font-size: 16px; color: var(--parch-dim); }
+
+.tip { border-left: 4px solid var(--banner); background: var(--stone); padding: 12px 16px; margin: 18px 0; font-size: 17px; }
+.tip b { font-family: var(--f-pixel); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--banner-lt); font-weight: 400; display: block; margin-bottom: 2px; }
+
+/* controls */
+.keys { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 17px; }
+.keys td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.keys td:first-child { width: 120px; white-space: nowrap; }
+kbd { display: inline-block; min-width: 30px; text-align: center; font-family: var(--f-pixel); font-size: 13px; color: var(--ink); background: var(--scroll); border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink-dim, #4a3f2c); padding: 3px 7px 2px; margin: 0 2px 3px 0; }
+
+.steps { counter-reset: s; list-style: none; padding: 0 !important; }
+.steps li { counter-increment: s; position: relative; padding-left: 44px; margin: 10px 0 !important; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; display: grid; place-items: center; font-family: var(--f-pixel); font-size: 13px; color: var(--ink); background: var(--brass); border: 2px solid var(--ink); }
+
+.foot { border-top: 1px solid var(--line); }
+.foot-in { max-width: 1180px; margin: 0 auto; padding: 24px var(--gutter) 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--parch-dim); }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 960px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); background: var(--stone); padding: 14px 16px; }
+  .toc ol { columns: 2; column-gap: 18px; }
+  .hero { padding-top: 36px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  .top nav { gap: 12px; }
+  .top nav a.wide { display: none; }
+  .toc ol { columns: 1; }
+  .keys td:first-child { width: 96px; }
+}
+</style>
+<!--i18n--><link rel="alternate" hreflang="en" href="https://mountandcraft.com/guide"><link rel="alternate" hreflang="de" href="https://mountandcraft.com/de/guide"><link rel="alternate" hreflang="es" href="https://mountandcraft.com/es/guide"><link rel="alternate" hreflang="fr" href="https://mountandcraft.com/fr/guide"><link rel="alternate" hreflang="it" href="https://mountandcraft.com/it/guide"><link rel="alternate" hreflang="pt-BR" href="https://mountandcraft.com/pt-br/guide"><link rel="alternate" hreflang="pt-PT" href="https://mountandcraft.com/pt/guide"><link rel="alternate" hreflang="ru" href="https://mountandcraft.com/ru/guide"><link rel="alternate" hreflang="tr" href="https://mountandcraft.com/tr/guide"><link rel="alternate" hreflang="ar" href="https://mountandcraft.com/ar/guide"><link rel="alternate" hreflang="x-default" href="https://mountandcraft.com/guide"><style>.langs{position:relative;font:700 1rem/1.3 Alegreya,Georgia,serif}.langs summary{cursor:pointer;list-style:none;padding:.35rem .9rem;border:2px solid #34404a;color:#eadfc4}.langs summary::-webkit-details-marker{display:none}.langs ul{display:block!important;position:absolute;inset-inline-start:0;top:calc(100% + 4px);z-index:20;margin:0;padding:.3rem 0!important;list-style:none;background:#1c2227;border:2px solid #34404a;min-width:12.5rem}.langs li{margin:0!important}.langs li a{display:block;padding:.45rem .9rem!important;border:0!important;color:#eadfc4!important;text-decoration:none;font:inherit!important}.langs li a:hover,.langs li a[aria-current]{background:#262e35!important;color:#d8a93f!important}.langbar .langs ul{inset-inline:auto 0}.langbar{display:flex;justify-content:flex-end;padding:.6rem 1rem 0}</style><!--/i18n--></head>
+<body id="top"><!--i18n--><div class="langbar"><details class="langs"><summary><span aria-hidden="true">&#127760; </span>Türkçe</summary><ul><li><a href="/guide" lang="en" data-l="en">English</a></li><li><a href="/de/guide" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/guide" lang="es" data-l="es">Español</a></li><li><a href="/fr/guide" lang="fr" data-l="fr">Français</a></li><li><a href="/it/guide" lang="it" data-l="it">Italiano</a></li><li><a href="/pt-br/guide" lang="pt-BR" data-l="pt-br">Português (Brasil)</a></li><li><a href="/pt/guide" lang="pt-PT" data-l="pt">Português (Portugal)</a></li><li><a href="/ru/guide" lang="ru" data-l="ru">Русский</a></li><li><a href="/tr/guide" lang="tr" data-l="tr" aria-current="true">Türkçe</a></li><li><a href="/ar/guide" lang="ar" data-l="ar">العربية</a></li></ul></details></div><!--/i18n-->
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/tr/">Mount <b>&amp;</b> Craft</a>
+    <nav aria-label="Site">
+      <a href="/tr/">Ana sayfa</a>
+      <a class="wide" href="/tr/#install">Kurulum</a>
+      <a href="/tr/wiki">Viki</a>
+      <a href="/tr/guide" aria-current="page">Rehber</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="eyebrow">Oyuncu rehberi · sürüm 1.3.2</span>
+  <h1>Yola hazırlıklı çık.</h1>
+  <p class="lede"><strong>Kılıçlı yalnız bir atlıdan</strong> ordusu, ailesi ve kendi toprağı olan bir lorda dönüşmek için gereken her şey: kontroller, savaş grubun, muharebe, sefer, krallıklar, kuşatmalar, evlilik, inanç, inşaat ve deniz.</p>
+</section>
+
+<div class="wrap">
+  <aside class="toc" aria-label="İçindekiler">
+    <h2>İçindekiler</h2>
+    <input class="find" type="search" placeholder="Konu ara..." aria-label="Konu ara" id="find">
+    <ol id="toc"></ol>
+    <p class="none" id="none">Sonuç yok. “kuşatma”, “evlilik” veya “harita” yazmayı dene.</p>
+  </aside>
+
+  <main id="guide">
+
+    <section class="ch" id="start" data-title="Başlangıç">
+      <p class="label"></p>
+      <h2>Başlangıç</h2>
+      <p>Mount &amp; Craft bir Java Edition mod paketidir. Windows'ta <a href="/tr/#launcher">Mount &amp; Craft başlatıcısı</a> ile kur (<a href="/tr/#install">Nasıl kurulur</a> bölümüne bak) ve sürümün sunucununkiyle aynı olsun diye Minecraft'ı her zaman mod paketinden başlat.</p>
+      <ol class="steps">
+        <li><strong>Karakterini oluştur.</strong> Kökenini, kültürünü ve inancını seç. Nerede başlayacağını, hangi halkların sana güveneceğini ve hangi tapınaklarda dua edebileceğini bunlar belirler. Halkın sana küçük bir üstünlük de verir, örneğin daha güçlü okçuluk veya daha hızlı atlar.</li>
+        <li><strong>Karakter sayfanı tanı.</strong> <kbd>C</kbd> tuşuna bas. Kahramanının dört niteliği (Güç, Çeviklik, Zekâ, Karizma), becerileri ve silah ustalıkları vardır ve her seviyede harcayacak puan kazanır.</li>
+        <li><strong>Bir şehir bul.</strong> Bir yerleşime yaklaş ve menüsünü aç. Şehirlerde pazarlar, tavernalar, lordun salonu, bir arena, kuşatma mühendisleri ve daha fazlası vardır.</li>
+        <li><strong>İlk adamlarını topla.</strong> Acemi askerler ve bir iki yoldaş tut, sonra yola çık ve dengin olan biriyle dövüş.</li>
+      </ol>
+      <div class="tip"><b>İpucu</b>Oyundaki görev günlüğü ve rehber için istediğin an <kbd>N</kbd>, notların için <kbd>B</kbd> tuşuna bas: oyun kaydı, tanıştığın karakterler, yerler ve fraksiyonlar.</div>
+    </section>
+
+    <section class="ch" id="controls" data-title="Kontroller">
+      <p class="label"></p>
+      <h2>Kontroller</h2>
+      <p>Bunlar varsayılan tuşlardır. Hepsini <em>Seçenekler → Kontroller</em> altında, Mount &amp; Craft grubunda değiştirebilirsin.</p>
+      <table class="keys">
+        <tr><td><kbd>P</kbd></td><td>Birlik: askerlerin, terfiler ve yoldaşların</td></tr>
+        <tr><td><kbd>C</kbd></td><td>Karakter sayfası</td></tr>
+        <tr><td><kbd>E</kbd></td><td>Envanter; <strong>Birlik</strong> düğmesi yoldaşlarının envanterlerini açar</td></tr>
+        <tr><td><kbd>M</kbd></td><td>Kalradya dünya haritası</td></tr>
+        <tr><td><kbd>F10</kbd></td><td>Ayrıntılı harita: çevrendeki topraklara daha yakından bakış</td></tr>
+        <tr><td><kbd>V</kbd></td><td>Yakın çevre mini haritasını aç veya kapat</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Toprak menüsü: toprak sahiplen, inşa et ve işçi tut</td></tr>
+        <tr><td><kbd>K</kbd></td><td>Kendi toprağını yukarıdan gör ve bina yerleştir</td></tr>
+        <tr><td><kbd>N</kbd></td><td>Görev günlüğü ve rehber</td></tr>
+        <tr><td><kbd>B</kbd></td><td>Notlar: oyun kaydı, karakterler, yerler, fraksiyonlar</td></tr>
+        <tr><td><kbd>F6</kbd> <kbd>F7</kbd> <kbd>F8</kbd></td><td>Askerlerine emirler: beni izleyin, bu mevziyi tutun, hücum</td></tr>
+        <tr><td><kbd>Alt</kbd> <kbd>1-4</kbd></td><td>Alt tuşunu basılı tut ve emirlerini kimin dinleyeceğini seç: herkes, piyadeler, okçular veya süvariler</td></tr>
+        <tr><td><kbd>0</kbd></td><td>Askerler önünde dizilir; sonraki düzen için yeniden bas</td></tr>
+        <tr><td><kbd>F9</kbd></td><td>Düzen planlayıcı</td></tr>
+        <tr><td><kbd>J</kbd></td><td>Atlılar attan iner veya ata biner</td></tr>
+        <tr><td><kbd>G</kbd></td><td>Tekme, düşmanın savunmasını kırmak için</td></tr>
+        <tr><td><kbd>O</kbd></td><td>Dövüşte muharebe seçenekleri, geri çekilme dahil</td></tr>
+      </table>
+      <p class="dim">Dövüşte her saldırı yönü, saplama ve mızrak yatırma için de tuşlar vardır; aynı Kontroller grubunda bulabilirsin.</p>
+    </section>
+
+    <section class="ch" id="warband" data-title="Savaş grubun">
+      <p class="label"></p>
+      <h2>Savaş grubun</h2>
+      <p>Yalnız bir kahraman ezilir. Gücün, yönettiğin birliktir: tuttuğun, eğittiğin ve ücretini ödediğin askerler.</p>
+      <figure><img src="/guide/img/warband-battle.jpg" alt="Zincir zırhlı askerler kalkan ve mızraklarla bir köy sokağında dövüşüyor" loading="lazy" width="1280" height="674"><figcaption>Savaş grubun bir sokak dövüşünün ortasında. Her kültürün, sıradan acemilerden seçkin atlılara kadar kendi askerleri vardır.</figcaption></figure>
+      <div class="cards">
+        <div class="card"><h4>Asker topla</h4><p>Yerleşimlerde adam tut. Her kültürün kendi donanımı ve dövüş tarzı olan kendi askerleri vardır.</p></div>
+        <div class="card"><h4>Terfi ettir</h4><p>Askerler muharebede deneyim kazanır. Birlik ekranında (<kbd>P</kbd>) onları asker ağacında terfi ettir: piyade, okçu veya süvari.</p></div>
+        <div class="card"><h4>Öde</h4><p>Ücretler her hafta ödenir. Adamlarını ücretsiz bırakırsan bazıları firar eder.</p></div>
+        <div class="card"><h4>Komuta et</h4><p>Emirleri <kbd>F6</kbd> (izle), <kbd>F7</kbd> (tut) ve <kbd>F8</kbd> (hücum) ile ver. Seni izlediklerinde haritada seninle birlikte yürürler.</p></div>
+      </div>
+      <h3>Asker ağaçları</h3>
+      <p>Her kültürün kendi ağacı vardır. Parantez içindeki sayı askerin seviyesidir, atlı bir askerin yanındaki gri ad ise atıdır. Birlik ekranını (<kbd>P</kbd>) aç ve bir askere tıklayarak bütün terfi kolunu gör.</p>
+      <div class="trees" id="trees">
+        <figure class="tree" id="tree-swadia" data-label="Swadia"><img src="/guide/img/troops-swadia.png" alt="Swadia Krallığı'nın asker ağacı, her askerin seviyesi ve türüyle" loading="lazy" width="1280" height="672"><figcaption>Swadia Krallığı</figcaption></figure>
+        <figure class="tree" id="tree-vaegirs" data-label="Vaegir'ler"><img src="/guide/img/troops-vaegirs.png" alt="Vaegir Krallığı'nın asker ağacı, her askerin seviyesi ve türüyle" loading="lazy" width="1280" height="672"><figcaption>Vaegir Krallığı</figcaption></figure>
+        <figure class="tree" id="tree-khergit" data-label="Kergitler"><img src="/guide/img/troops-khergit.png" alt="Kergit Hanlığı'nın asker ağacı, her askerin seviyesi ve türüyle" loading="lazy" width="1280" height="672"><figcaption>Kergit Hanlığı</figcaption></figure>
+        <figure class="tree" id="tree-nords" data-label="Kuzeyliler"><img src="/guide/img/troops-nords.png" alt="Kuzeyliler Krallığı'nın asker ağacı, her askerin seviyesi ve türüyle" loading="lazy" width="1280" height="672"><figcaption>Kuzeyliler Krallığı</figcaption></figure>
+        <figure class="tree" id="tree-rhodoks" data-label="Rodoklar"><img src="/guide/img/troops-rhodoks.png" alt="Rodoklar Krallığı'nın asker ağacı, her askerin seviyesi ve türüyle" loading="lazy" width="1280" height="672"><figcaption>Rodoklar Krallığı</figcaption></figure>
+        <figure class="tree" id="tree-sarranid" data-label="Sarranidler"><img src="/guide/img/troops-sarranid.png" alt="Sarranid Sultanlığı'nın asker ağacı, her askerin seviyesi ve türüyle" loading="lazy" width="1280" height="672"><figcaption>Sarranid Sultanlığı</figcaption></figure>
+        <figure class="tree" id="tree-zendar" data-label="Zendar"><img src="/guide/img/troops-zendar.png" alt="Zendar Tüccar Cumhuriyeti'nin asker ağacı, her askerin seviyesi ve türüyle" loading="lazy" width="1280" height="672"><figcaption>Zendar Tüccar Cumhuriyeti</figcaption></figure>
+      </div>
+      <p>Sekiz halkın daha kendi askerleri vardır: Darşiler, Calradoi, Vakkenler, Goundamiler, Geroialılar, Jawwallar, Lianglar ve Yehuditler. Onları halklarının yaşadığı her yerde toplayabilirsin.</p>
+      <div class="tip"><b>Bir ağacı okumak</b>Ağaç yükseldikçe dallara ayrılır. Terfi ettirirken istediğin dalı seç: hattı tutmak için piyade, düşmanı seyreltmek için okçu veya arbaletçi, ezip geçmek için süvari. Kergit ağaçları atlı okçulara dayanır, Zendar'ın ise süvarileri için ikinci bir kökü vardır: Kervan Muhafızı.</div>
+      <h3>Yoldaşlar</h3>
+      <p>On altı kahraman Kalradya'nın tavernalarını dolaşır ve her şehirde bir hafta kalır. Biriyle konuş, ücretini öde, sana katılsın. Yoldaşlar muharebede asla ölmez: yaralanır, geri çekilir ve iyileşirler. Her dünyada farklı olan gezginlerle de karşılaşırsın; her birinin bir hikâyesi ve bir mesleği vardır: cerrah, izci, mühendis, tüccar, talimci, taktikçi veya dövüşçü. Bunlardan en çok altısını yanında tutabilirsin.</p>
+      <ul>
+        <li><strong>Onları eğit.</strong> Yoldaşın seviye atladıkça nitelik, beceri ve silah puanlarını harcamak için birlik ekranından onunla konuş.</li>
+        <li><strong>Onları donat</strong>, hem de kendi envanterlerinden: <kbd>E</kbd>, sonra <strong>Birlik</strong>. <a href="#packs">Yoldaş envanterleri</a> bölümüne bak.</li>
+        <li><strong>Adlarını değiştir</strong> ya da verecek toprağı olan bir krallığı yönettiğinde <strong>birini lord yap</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="packs" data-title="Yoldaş envanterleri">
+      <p class="label"></p>
+      <h2>Yoldaş envanterleri</h2>
+      <p>Her yoldaşın kendi donanımı ve kendi çantası vardır. Kendi envanterinden aç ve eşyaları bir sandıktaymış gibi aranızda taşı.</p>
+      <figure><img src="/guide/img/companions.jpg" alt="Donanım yuvalarını, yoldaşın figürünü, bir çantayı ve oyuncunun envanterini gösteren yoldaş envanteri ekranı" loading="lazy" width="1280" height="720"><figcaption>Leydi Anna'nın envanteri: solda figürünün yanında donanımı, sağda çantası, altta senin envanterin.</figcaption></figure>
+      <h3>Nasıl açılır</h3>
+      <ol class="steps">
+        <li>Envanterini açmak için <kbd>E</kbd> tuşuna bas.</li>
+        <li>Envanterinin üstünde, at düğmesinin yanındaki <strong>Birlik</strong> düğmesine tıkla.</li>
+        <li>İlk yoldaşın envanteri açılır. Sonrakine veya öncekine geçmek için <strong>&lt;</strong> ve <strong>&gt;</strong>, kendi envanterine dönmek için <strong>Geri</strong> düğmesini kullan.</li>
+      </ol>
+      <h3>Neler sığar</h3>
+      <table class="keys">
+        <tr><td>Silah</td><td>Elindeki silah</td></tr>
+        <tr><td>Kalkan</td><td>Bir kalkan veya diğer ele alınan bir eşya</td></tr>
+        <tr><td>Miğfer</td><td>Başlık</td></tr>
+        <tr><td>Zırh</td><td>Zincir zırh, plaka, kapitone veya cübbe</td></tr>
+        <tr><td>Çizme</td><td>Ayakkabı</td></tr>
+        <tr><td>Çanta</td><td>Geri kalan her şey için 20 yuva: yiyecek, ok, yedek donanım, ganimet</td></tr>
+      </table>
+      <ul>
+        <li>Almak için bir eşyaya, bırakmak için bir yuvaya <strong>tıkla</strong>. <strong>Shift + tıklama</strong> doğrudan taşır: senden onun çantasına (veya uygun boş donanım yuvasına) ya da ondan sana.</li>
+        <li>Bir donanım yuvası <strong>ona uyan tek bir Mount &amp; Craft eşyasını</strong> alır. Elma miğfer değildir, yuva onu kabul etmez.</li>
+        <li>Silah yuvasına ne koyarsan onunla dövüşür. Yayı kılıçla değiştir, okçu kılıç ustasına dönüşsün.</li>
+      </ul>
+      <h3>Kimlerin envanteri</h3>
+      <p>Birliğinde yönetebildiğin herkes: <strong>önce eşin</strong>, sonra <strong>yetişkin çocukların</strong> ve akrabaların, sonra ada göre <strong>tuttuğun yoldaşlar</strong>. Sıradan askerler kendi türlerinin donanımını korur.</p>
+      <h3>Eyerde</h3>
+      <p>At üstündeyken <kbd>E</kbd> seninki yerine atının envanterini açar. At panelinin sağında aynı <strong>Birlik</strong> düğmesi vardır ve yoldaşlarının çantaları seninle yürürken açılır.</p>
+      <figure><img src="/guide/img/riding.jpg" alt="At üstünde açılmış yoldaş envanteri, yoldaşın çantasına konmuş havuçlarla" loading="lazy" width="1280" height="720"><figcaption>Eyerden açıldı: seninle yürürken havuçlar Shift + tıklama ile çantasına kondu.</figcaption></figure>
+      <div class="tip"><b>Açılmadığında</b>Bir yoldaş <strong>yakınında</strong>, her yarasından <strong>iyileşmiş</strong> ve <strong>muharebe dışında</strong> olmalıdır. Yaralı bir yoldaşın çantası, ayağa kalkınca yeniden açılır.</div>
+      <p class="dim">Çanta sahibiyle gider: eşini veya oğlunu eve gönderirsen, seninle bir daha yola çıkana kadar taşıdıkları her şey onlarda kalır.</p>
+    </section>
+
+    <section class="ch" id="combat" data-title="Dövüş">
+      <p class="label"></p>
+      <h2>Dövüş</h2>
+      <p>Dövüş, Mount &amp; Blade'deki gibi yönlüdür. Vuruşunu seç (soldan, sağdan, yukarıdan veya saplama) ve düşmanın hangi yanını koruduğuna dikkat et.</p>
+      <ul>
+        <li><strong>Hazırlığı oku.</strong> Askerler vurmadan önce silahını geri çeker; böylece vuruşun geldiğini görüp korunabilirsin.</li>
+        <li><strong>Savunmayı kır</strong>: bir tekme at (<kbd>G</kbd>) ve toparlanmadan vur.</li>
+        <li><strong>At üstünde.</strong> Mızrakla hücum et ve ezici bir darbe için dörtnala giderken yatır ya da eyerden kılıç savur.</li>
+        <li><strong>Atışlar.</strong> Yaylar, arbaletler ve fırlatılan silahlar başa daha sert vurur.</li>
+      </ul>
+      <h3>Meydan muharebeleri</h3>
+      <p>Düşman bir birlikle karşılaşınca muharebe kendi alanında başlar. Adamların yanında yerini alır, takviyeler dalga dalga gelir. Geri çekilme dahil muharebe seçenekleri için <kbd>O</kbd> tuşuna bas. Yenilen düşmanlar esir alınabilir; iyi bir cerrah düşen askerlerini kurtarabilir.</p>
+      <ul>
+        <li><strong>Bayıldın mı?</strong> Adamların dövüşmeyi sürdürürken onları yukarıdan, neredeyse bir strateji oyunundaki gibi yönetebilirsin. İlk seferinde kısa bir eğitim nasıl yapıldığını gösterir.</li>
+        <li><strong>Yaralar.</strong> Kanamayı sargı beziyle durdur, yaraları bitkisel lapa ile tedavi et. Gerisini şehirdeki hekim iyileştirir.</li>
+        <li><strong>Düşenler.</strong> Ölüler bir süre düştükleri yerde kalır. Sen ölürsen, bedenin biri onu arayana kadar taşıdığın her şeyi saklar; çabuk geri dön.</li>
+      </ul>
+      <div class="tip"><b>İpucu</b>Adamlarının düşmanla çarpışmasını istediğinde hücum emri ver (<kbd>F8</kbd>). “İzle” emrinde bırakılırlarsa yanında kalırlar ve beklerken okçular onları bir bir indirir.</div>
+    </section>
+
+    <section class="ch" id="capture" data-title="Esaret, zindan ve kurtarma">
+      <p class="label"></p>
+      <h2>Esaret, zindan ve kurtarma</h2>
+      <p>Bir muharebeyi kaybetmek son değildir. Esir alınırsın ve her zaman bir çıkış yolu vardır.</p>
+      <h3>Zindanda</h3>
+      <p>Tek bir maymuncukla bir hücrede uyanırsın. Eşyaların nöbetçi odasındaki kilitli bir sandıktadır.</p>
+      <ul>
+        <li><strong>Kilidi aç.</strong> Maymuncuğu fareyle oynat, kilidi <kbd>A</kbd>, <kbd>D</kbd> veya bir tıklamayla çevir. Doğru noktaya yaklaşınca kilit daha çok döner. Çok uzun zorlarsan maymuncuk kırılır.</li>
+        <li><strong>Anahtarı çal.</strong> Parmaklığın yanında çömel ve geçen bir nöbetçiden al.</li>
+        <li><strong>Arka duvarı incele.</strong> Bazı zindanlarda gevşek taşlar eski bir tüneli gizler.</li>
+        <li><strong>Görünme.</strong> Sinsice yürü, karanlıkta ve nöbetçilerin arkasında kal. Seni fark ettikçe ekrandaki göz açılır.</li>
+        <li><strong>Ya da bekle.</strong> Cezanı çek veya parasını ödeyip çık.</li>
+      </ul>
+      <h3>Haydut kampında</h3>
+      <p>Haydutlar seni tahta bir kafese kapatır ve donanımını doğudaki çadırın yanındaki sandıkta tutar. Kilidi gece, bir nöbetçi dışında herkes uyurken aç. İki parmaklık kırabilir, reislerini düelloya çağırabilir veya para ödeyebilirsin. Fiyat her gün düşer ve beş gün sonra senden vazgeçerler.</p>
+      <h3>Başka bir oyuncuya esir düşmek</h3>
+      <p>Bir oyuncuya karşı muharebeyi kaybedersen iple bağlı götürülürsün. Fidyeyi öde, söz ver ya da ipi kesip kaç. Esir alan sensen, fiyat söylemek veya serbest bırakmak için esirine sağ tıkla.</p>
+      <h3>Başkalarını kurtarmak</h3>
+      <p>İki demir parçası ve bir çubukla maymuncuk yap, zindana git ve esir bir soylunun veya oyuncunun hücresini aç. Onu görünmeden güney kapısına götür ya da anahtarlar için nöbetçilerle dövüş. Kurtardığın soylu seni daha çok sever. Görülürsen başına ödül konur.</p>
+    </section>
+
+    <section class="ch" id="campaign" data-title="Sefer">
+      <p class="label"></p>
+      <h2>Sefer</h2>
+      <p>Kalradya sensiz de yaşar: lordlar sefere çıkar, kervanlar ticaret yapar, haydutlar yağmalar, savaşlar ilan edilir ve biter.</p>
+      <figure><img src="/guide/img/map.jpg" alt="Renkli krallıkları ve şehir adlarıyla Kalradya dünya haritası" loading="lazy" width="1280" height="720"><figcaption>Dünya haritası (<kbd>M</kbd>): bütün şehirler, kaleler ve köyler, krallıklar ve savaşları. Daha fazlası için bir soyluya veya yerleşime tıkla. Ayrıntılı harita için <kbd>F10</kbd> tuşuna bas.</figcaption></figure>
+      <div class="cards">
+        <div class="card"><h4>Takvim</h4><p>Seferin kendi günleri, haftaları ve yılları vardır. Ücretler, kiralar ve aile hayatı bu takvime uyar.</p></div>
+        <div class="card"><h4>Mevsimler</h4><p>Kış orduları ve gemileri yavaşlatır, hasadı azaltır ve yiyeceği pahalılaştırır. Sonbahar ucuz yiyecek getirir.</p></div>
+        <div class="card"><h4>Canavar inleri</h4><p>Yabanda mezar odaları, örümcek yuvaları, kurt inleri ve başka sığınaklar vardır. Hazinesi için birini temizle, canavarları bir süre uzak durur.</p></div>
+        <div class="card"><h4>Lordlar</h4><p>Dostluklarını kazanmak için konuş, görev yap ve ziyafet ver. Bir lordun sana bir günde ne kadar ısınabileceği sınırlıdır.</p></div>
+        <div class="card"><h4>Kervanlar</h4><p>Tüccarlar şehirler arasında, kıyının elverdiği yerde denizden yolculuk eder. Onları koru ya da yağmala ve düşman edin.</p></div>
+        <div class="card"><h4>Madenler</h4><p>Madenler haritanda işaretlidir: keşfedilecek galeriler, kazılacak cevher ve bazen içeride haydutlar veya yaşayan ölüler.</p></div>
+        <div class="card"><h4>Köyler</h4><p>Köyler şehirlerini besler. Birini yağmalarsan seçim senin: alabildiğini al ya da yerle bir et.</p></div>
+        <div class="card"><h4>Turnuvalar</h4><p>Şehir arenalarında kör silahlarla turnuvalar yapılır. Altın ve şöhret için kazan.</p></div>
+        <div class="card"><h4>Mini harita</h4><p>Yakınındaki insanlar ve yerler için <kbd>V</kbd>, ayrıntılı harita için <kbd>F10</kbd> tuşuna bas.</p></div>
+      </div>
+    </section>
+
+    <section class="ch" id="kingdoms" data-title="Krallıklar ve tımarlar">
+      <p class="label"></p>
+      <h2>Krallıklar ve tımarlar</h2>
+      <p>Haritayı altı krallık paylaşır: Swadia, Vaegir'ler, Kergit Hanlığı, Kuzeyliler, Rodoklar ve Sarranid Sultanlığı. Birine hizmet et ya da kendininkini kur.</p>
+      <h3>Yükseliş</h3>
+      <ul>
+        <li><strong>Bağlılık yemini et</strong> ve lordunun krallığına hizmet et. Sadık vasallara tımar verilir: kaleler, şehirler ve köyler.</li>
+        <li><strong>Bir krallık kur.</strong> Kendi toprağın varsa bir devlet ilan edebilir, lordları sana katılmaya ikna edebilir ve nasıl yönetileceğini seçebilirsin. Son şehrini ve kalesini kaybeden devlet yok olur.</li>
+        <li><strong>Kendi sancağını çiz.</strong> Soylu olunca Fraksiyon sekmesini aç veya <code>/warband banner</code> yaz ve onu elinle boya. Toprağının ve tımarlarının üstünde dalgalanır, bazı askerlerin de onu taşır.</li>
+        <li><strong>Toprağınla ayrıl.</strong> Bir fraksiyondan ayrılırsan tımarların sende kalır ve kendi devletini ilan edebilirsin.</li>
+        <li><strong>Varis ve naip.</strong> Hükümdar bir varis ve varis çocukken ya da hükümdar esirken yönetecek bir naip atayabilir.</li>
+        <li><strong>Mareşal.</strong> Bir krallığın mareşali veya hükümdarı lordlarına saldırma, savunma veya devriye emri verebilir.</li>
+        <li><strong>Klanlar.</strong> 10. seviyeden itibaren <code>/warband clan create &lt;name&gt;</code> ile klan kur, oyuncu davet et, rütbelerini adlandır ve sancağını belirle. Klanın hangi krallığı izleyeceğine lider karar verir.</li>
+        <li><strong>Meslekler.</strong> <code>/warband job</code> hepsini listeler: yüzbaşı, muhafız, inşaatçı, çiftçi, tüccar ve madenci. Her birinin gerçek bir etkisi vardır.</li>
+      </ul>
+      <h3>Tımarlarını yönetmek</h3>
+      <ul>
+        <li><strong>Refah, kira ve vergiler.</strong> Tımarın menüsü zenginliğini gösterir. Refah içindeki yerler sana daha çok öder.</li>
+        <li><strong>Garnizon ve gelişim.</strong> Savunmak için asker yerleştir ve gelişimine yatırım yap.</li>
+        <li><strong>Mimari.</strong> Bir şehri veya kaleyi elinde tutan kişi onu başka bir kültürün tarzında yeniden yaptırabilir.</li>
+        <li><strong>Huzursuzluk.</strong> Başka kültürden veya inançtan bir halk, yabancı bir lordun altında huzursuzlanır. Önlem almazsan huzursuzluk ayaklanmaya döner ve isyancılar kuşatma kurar.</li>
+        <li><strong>Valiler.</strong> Yetişkin bir oğlunu veya kızını bir tımarın başına geçir. <a href="#governors">Valiler</a> bölümüne bak.</li>
+        <li><strong>Adını değiştir.</strong> Sana ait bir tımarın menüsünde <strong>Yeniden adlandır</strong> satırı vardır. Yeni ad dünya haritasında, mini haritada, havada duran adında ve tabelalarında görünür.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="governors" data-title="Valiler">
+      <p class="label"></p>
+      <h2>Valiler</h2>
+      <p>Başında kendi kanından biri olan tımar daha iyi işler. Yetişkin bir oğlunu veya kızını, bir veraset sonrasında kardeşini elindeki bir kalenin, şehrin veya köyün başına geçir; yönettikleri her gün kazandırır.</p>
+      <h3>Vali atamak</h3>
+      <ol class="steps">
+        <li><strong>Tımar senin olsun.</strong> Yalnızca kendi adına olan tımarlara vali atanabilir.</li>
+        <li><strong>Reşit biri olsun.</strong> 18 yaşında veya daha büyük bir oğul, kız veya kardeş, <strong>seninle birlikte at sürmeyen</strong> biri. Birliğindeyse önce onu eve gönder.</li>
+        <li><strong>Aile ekranını aç</strong> ve <em>“Oğlun ... kişisini ... valisi yap”</em> seçeneğini seç.</li>
+      </ol>
+      <p>Her tımara bir vali, her valiye bir tımar. Tımarın menüsü valisini ve neler kazandırdığını gösterir.</p>
+      <h3>Bir vali her gün ne yapar</h3>
+      <table class="keys">
+        <tr><td>Refah</td><td><strong>+1</strong> her gün, Zekâ yeteneği olan bir valiyle <strong>+1 daha</strong></td></tr>
+        <tr><td>Kira</td><td><strong>+10%</strong> tımarın sana ödediğine eklenir, her Karizma yetenek puanı için <strong>+%5</strong></td></tr>
+        <tr><td>Huzursuzluk</td><td>Her gün <strong>2 daha az</strong> artar, vali halkın kendi kültüründense <strong>4 daha az</strong></td></tr>
+      </table>
+      <div class="tip"><b>İyi seçmek</b>Bir çocuğun yetenekleri doğuştandır. Zeki olanı refahın önemli olduğu yere, sevimli olanı kiranın yüksek olduğu yere, halkın kendi kültüründen bir valiyi de huzursuzluğun arttığı yere koy.</div>
+      <h3>Ne zaman biter</h3>
+      <ul>
+        <li><strong>Geri çağır</strong>: aile ekranından çağırınca eve dönerler. Bir vali geri çağrılmadan seninle at süremez.</li>
+        <li><strong>Tımarı kaybedersen</strong>, kuşatmayla, bağışlayarak veya bırakarak, valilik sona erer.</li>
+        <li><strong>Bir verasette</strong> vali olan varis hanenin başına geçer ve o görev biter. Ailenin geri kalanı görevlerini korur.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="sieges" data-title="Kuşatmalar">
+      <p class="label"></p>
+      <h2>Kuşatmalar</h2>
+      <p>Surlar bir hücumla düşmez. Kuşatma başlı başına bir seferdir.</p>
+      <figure><img src="/guide/img/siege.jpg" alt="Bir kale suruna yanaşmış ahşap kuşatma kulesi" loading="lazy" width="1280" height="720"><figcaption>Sura yanaşmış bir kuşatma kulesi, köprüsü inmiş.</figcaption></figure>
+      <ol class="steps">
+        <li><strong>Kamp kur</strong>, surların önünde, ve şehrin yolunu kes.</li>
+        <li><strong>Makinelerini edin.</strong> Şehir ve kalelerdeki kuşatma mühendisleri mancınık, katapult, koçbaşı ve kuşatma kulesi satar ve yapar. Piyadelerin onları yerinde kurar.</li>
+        <li><strong>Kapıyı döv.</strong> Kapılar sağlamdır ve zayıfladıkça bir can çubuğu gösterir.</li>
+        <li><strong>Saldır.</strong> Merdivenlere tırman, bir kuleyi mazgallara kadar sür ya da kapıyı kırıp içeri dal.</li>
+      </ol>
+      <div class="tip"><b>İpucu</b>Savunanlar huruç yapabilir ve aşağıdaki saldırganların üstüne yanan yağ dökebilir. Yeterince adam getir, makine de getir.</div>
+      <p class="dim">Sunucuda kuşatma gerçek zamanlı ilerler: bir sefer günü 20 dakika sürer ve ileri saramazsın. Bir kaleyi elinde tutan bütün oyuncular uzaktayken kalenin yiyeceği azalmaz.</p>
+    </section>
+
+    <section class="ch" id="family" data-title="Evlilik ve aile">
+      <p class="label"></p>
+      <h2>Evlilik ve aile</h2>
+      <p>Bir hane kurucusundan uzun yaşar. Evlen, çocuk yetiştir ve adını kimin taşıyacağını seç.</p>
+      <figure><img src="/guide/img/family.jpg" alt="Farklı kültürlerin uzun elbiseleri ve başlıklarıyla soylu hanımlar" loading="lazy" width="1280" height="720"><figcaption>Kalradya'nın soylu hanımları, her biri kendi kültürünün giysisiyle.</figcaption></figure>
+      <ul>
+        <li><strong>Kur yapmak.</strong> Bir lordun salonuna git ve bekâr bir hanımla veya genç bir lordla konuş. Sohbetle, şiirle ve turnuva zaferleriyle gönlünü kazan, sonra ailesiyle anlaş.</li>
+        <li><strong>Çocuklar.</strong> Bir aile yılı on iki sefer gününde geçer. Çocuklar kültür ve inancı anne babadan birinden alır ve on sekizinde reşit olur.</li>
+        <li><strong>Yaşlanmak.</strong> Sunucuda kendi karakterin yalnızca sen oynarken yaşlanır.</li>
+        <li><strong>Eşin yanında.</strong> Eşinden, kendi evinin salonunda, birliğine katılmasını iste. Bir yoldaş gibi dövüşür, eğitilir ve donatılır.</li>
+        <li><strong>Yetişkin çocuklar.</strong> Reşit oğulların ve kızların seninle yoldaş olarak at sürebilir (<a href="#packs">kendi envanterleriyle</a>) veya <a href="#governors">tımarlarını yönetebilir</a>.</li>
+        <li><strong>Veraset.</strong> Yaşlılık herkese gelir. Öldüğünde yetişkin bir oğlun veya kızın, kardeşin ya da dul kalan eşin olarak oynamaya devam edersin. Yetişkin varisin yoksa hiçbir şeyi olmayan yeni bir karakterle baştan başlarsın.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="faith" data-title="İnanç ve kültür">
+      <p class="label"></p>
+      <h2>İnanç ve kültür</h2>
+      <p>Her insanın, şehrin ve devletin bir kültürü ve bir inancı vardır ve bunlar önemlidir.</p>
+      <figure><img src="/guide/img/faith.jpg" alt="Kubbeli köşkü, havuzları ve servileri olan bir Zerdüşt ateş tapınağı" loading="lazy" width="1280" height="720"><figcaption>Darşi şehirlerinde bulunan bir Zerdüşt ateş tapınağı.</figcaption></figure>
+      <ul>
+        <li><strong>Tapınaklar.</strong> İnancının ibadet yerlerinde dua et ve bağış yap. Haftada bir kez dua, üç günlük bir kutsama kazandırır.</li>
+        <li><strong>Din değiştirme.</strong> İnancını bir tapınakta değiştirebilirsin. Soyluları kendi inancına ikna et ya da bir devlete fermanla veya oylamayla resmî din kabul ettir.</li>
+        <li><strong>Huzursuzluk.</strong> Başka inançtan veya kültürden bir halkı yönetmek huzursuzluk doğurur; iyi yönetim, garnizon ve kendi kültürlerinden bir vali işe yarar.</li>
+        <li><strong>Darşiler.</strong> Pers esintili bir halk; kendi asker ağaçları, kendi muharebe öğretileri ve Zerdüşt inançları vardır.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="land" data-title="Toprak ve inşaat">
+      <p class="label"></p>
+      <h2>Toprak ve inşaat</h2>
+      <p>Dünya haritasındaki renkler krallıkların topraklarıdır. İçlerinde krallıktan arsa satın alırsın. Dışlarında kalan her yer yabandır ve sahiplenebilirsin.</p>
+      <ol class="steps">
+        <li><strong>Toprağını sahiplen.</strong> Üstünde dur, <kbd>L</kbd> tuşuna bas ve sahiplenmeyi seç. 64 odun ve 32 taş ister, para istemez. Bir kütük 4 odun sayılır, yani 16 kütük yeter.</li>
+        <li><strong>Onu kendinin yap.</strong> Sancağının dikili olduğu 49'a 49 blokluk bir arsan olur; orada başka kimse inşa edemez veya kıramaz. En çok üç arsan olabilir.</li>
+        <li><strong>Bir köy kur.</strong> Halkı senin kültürünü ve inancını paylaşır. İşçi tut, toprağını yukarıdan görmek için <kbd>K</kbd> tuşuna bas ve yapacakları binaları yerleştir.</li>
+        <li><strong>Büyü.</strong> Yollar ve köprüler yap. Köy toprak sayılır, yani bir krallık ilan edebilirsin. Yabandaki bir köy kaleye ve kendi fraksiyonunun merkezine bile dönüşebilir.</li>
+      </ol>
+    </section>
+
+    <section class="ch" id="sea" data-title="Denizde">
+      <p class="label"></p>
+      <h2>Denizde</h2>
+      <p>Kalradya'nın kıyıları canlıdır: kıyı şehirlerinde gemi satan tersaneler vardır, lordlar ve tüccarlar limanlar arasında yelken açar, akıncılar denizde saldırır.</p>
+      <figure><img src="/guide/img/sea.jpg" alt="Bir tersanenin ve dalgakıranının yanında yeni suya indirilmiş bir gemi" loading="lazy" width="1280" height="720"><figcaption>Bir kıyı şehrinin tersanesinden suya indirilen gemi.</figcaption></figure>
+      <ul>
+        <li><strong>Ticaret gemileri.</strong> Alışveriş yapmak, eşlik etmek veya geçiş parası istemek için birine seslen. Borda edip gemiyi ganimet olarak da alabilirsin.</li>
+        <li><strong>Korsan sığınakları.</strong> Akıncılar gizli koylardan yelken açar. Yakınlarındaki gemiler daha çok tehlikededir. Güvenli geçiş için öde ya da sığınağı temizle.</li>
+      </ul>
+      <p class="dim">Gemiler, mod paketinin parçası olan <em>Small Ships</em> modundan gelir.</p>
+    </section>
+
+    <section class="ch" id="help" data-title="Yardım almak">
+      <p class="label"></p>
+      <h2>Yardım almak</h2>
+      <p>Takıldın mı, hata mı buldun? <a href="/tr/wiki">Vikiye</a> bak, Discord'umuzda sor (ana sayfadaki <a href="/tr/">Discord'a katıl</a> düğmesi) veya <kbd>N</kbd> ile oyundaki rehberi oku. Oyunu güncel tut (Mount &amp; Craft başlatıcısı her yeni sürümü açılışta önerir), yoksa sunucu seni geri çevirir.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>Mount &amp; Craft oyuncu rehberi, sürüm 1.3.2 için.</span>
+    <a href="#top" onclick="window.scrollTo({top:0});return false;">Başa dön</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.ch'));
+  var toc = document.getElementById('toc'), none = document.getElementById('none'), find = document.getElementById('find');
+  chapters.forEach(function (c, i) { var l = c.querySelector('.label'); if (l) l.textContent = 'Bölüm ' + (i + 1); });
+  var links = chapters.map(function (c) {
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#' + c.id; a.textContent = c.getAttribute('data-title'); li.appendChild(a); toc.appendChild(li); return a;
+  });
+  // the chapter being read is marked in the contents
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    chapters.forEach(function (c) { io.observe(c); });
+  }
+  // troop trees: one kingdom at a time (all are shown stacked if scripts are off)
+  var trees = document.getElementById('trees');
+  if (trees) {
+    var figs = Array.prototype.slice.call(trees.querySelectorAll('figure.tree')), bar = document.createElement('div'), btns = [];
+    bar.className = 'tabbar'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Krallık');
+    function show(i, focus) {
+      figs.forEach(function (f, j) { f.classList.toggle('on', i === j); btns[j].setAttribute('aria-selected', i === j); btns[j].tabIndex = i === j ? 0 : -1; });
+      if (focus) btns[i].focus();
+    }
+    figs.forEach(function (f, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = f.getAttribute('data-label');
+      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); show((i + d + figs.length) % figs.length, true); }
+      });
+      btns.push(b); bar.appendChild(b); f.setAttribute('role', 'tabpanel'); f.querySelector('img').loading = 'eager';
+    });
+    trees.classList.add('tabs'); trees.insertBefore(bar, trees.firstChild); show(0);
+  }
+  // find a topic: chapters whose text holds every word typed
+  find.addEventListener('input', function () {
+    var words = find.value.toLocaleLowerCase(document.documentElement.lang).split(/\s+/).filter(Boolean), shown = 0;
+    chapters.forEach(function (c, i) {
+      var text = c.textContent.toLocaleLowerCase(document.documentElement.lang), hit = words.every(function (w) { return text.indexOf(w) >= 0; });
+      c.hidden = !hit; links[i].parentNode.hidden = !hit; if (hit) shown++;
+    });
+    none.style.display = shown ? 'none' : 'block';
+  });
+})();
+</script>
+<!--i18n--><style>.nav ul{flex-wrap:wrap;gap:.3rem 1.2rem}.nav-mark{white-space:nowrap}.wordmark,.nav-mark,.logo{font-family:"Jacquard 24",Georgia,serif}</style><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.langs a');if(a)try{localStorage.setItem('lang',a.getAttribute('data-l'))}catch(x){}})</script><!--/i18n--></body>
+</html>

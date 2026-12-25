@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide du joueur | Mount &amp; Craft</title>
+<meta name="description" content="Comment jouer à Mount &amp; Craft : commandes, votre bande de guerre, inventaires des compagnons, combat, campagne, royaumes, gouverneurs, sièges, famille, foi, terres et mer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Jacquard+24&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #12161a; --stone: #1c2227; --stone-hi: #262e35; --line: #34404a;
+  --parch: #eadfc4; --parch-dim: #b7b09a; --scroll: #d9c9a0; --ink: #1e1810;
+  --banner: #c23a2f; --banner-dk: #8f2a22; --banner-lt: #ee8378; --brass: #d8a93f;
+  --f-display: "Jacquard 24", "Pirata One", Georgia, serif;
+  --f-body: "Alegreya", Georgia, "Times New Roman", serif;
+  --f-pixel: "Silkscreen", "Courier New", monospace;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--night); color: var(--parch); font: 18px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--brass); }
+a:hover { color: var(--parch); }
+img { max-width: 100%; display: block; }
+
+/* header, as on the wiki */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(18,22,26,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1180px; margin: 0 auto; padding: 14px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { font-family: var(--f-display); font-size: 28px; line-height: 1; color: var(--parch); text-decoration: none; white-space: nowrap; }
+.logo b { color: var(--brass); font-weight: 400; }
+.top nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+.top nav a { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--parch); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--brass); }
+
+/* title */
+.hero { max-width: 1180px; margin: 0 auto; padding: 56px var(--gutter) 28px; }
+.eyebrow { display: inline-block; font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: var(--brass); padding: 6px 12px; border: 2px solid var(--ink); }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(52px, 9vw, 96px); line-height: .95; margin: 18px 0 14px; }
+.lede { max-width: 720px; font-size: 20px; color: var(--parch-dim); margin: 0; }
+.lede strong { color: var(--parch); }
+
+/* layout: contents beside the chapters */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter) 80px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
+.toc { position: sticky; top: 88px; max-height: calc(100vh - 110px); overflow: auto; padding-right: 6px; }
+.toc h2 { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--parch-dim); margin: 0 0 10px; font-weight: 400; }
+.find { width: 100%; font: 16px var(--f-body); color: var(--parch); background: var(--stone); border: 1px solid var(--line); padding: 9px 12px; margin-bottom: 14px; }
+.find:focus { outline: 2px solid var(--brass); outline-offset: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; padding: 5px 0 5px 12px; border-left: 2px solid var(--line); color: var(--parch-dim); text-decoration: none; font-size: 16px; }
+.toc li a:hover { color: var(--parch); border-color: var(--parch-dim); }
+.toc li a.on { color: var(--brass); border-color: var(--brass); }
+.toc .none { display: none; color: var(--parch-dim); font-size: 15px; margin: 8px 0 0; }
+
+/* chapters */
+.ch { border-top: 1px solid var(--line); padding: 40px 0 8px; }
+.ch:first-child { border-top: 0; padding-top: 0; }
+.ch > .label { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--banner-lt); margin: 0 0 6px; }
+.ch h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(36px, 5vw, 52px); line-height: 1; margin: 0 0 14px; }
+.ch h3 { font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: 1.1; margin: 28px 0 8px; color: var(--scroll); }
+.ch p { margin: 0 0 14px; }
+.ch ul { margin: 0 0 16px; padding-left: 22px; }
+.ch li { margin: 4px 0; }
+.ch li::marker { color: var(--brass); }
+.dim { color: var(--parch-dim); }
+code { font-family: var(--f-pixel); font-size: .72em; letter-spacing: .02em; background: var(--stone-hi); border: 1px solid var(--line); padding: 2px 6px; color: var(--scroll); white-space: nowrap; }
+
+figure { margin: 22px 0 24px; border: 1px solid var(--line); background: var(--stone); }
+figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; image-rendering: auto; }
+figcaption { padding: 10px 14px; font-size: 15px; color: var(--parch-dim); }
+
+.trees figure { margin: 14px 0; }
+.trees figure img { aspect-ratio: 1280 / 672; object-fit: contain; background: #e8d9b5; }
+.trees.tabs figure { display: none; margin-top: 0; border-top: 0; }
+.trees.tabs figure.on { display: block; }
+.tabbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.tabbar button { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--parch); background: var(--stone); border: 1px solid var(--line); padding: 9px 12px; cursor: pointer; }
+.tabbar button:hover { border-color: var(--parch-dim); }
+.tabbar button[aria-selected="true"] { color: var(--ink); background: var(--brass); border-color: var(--ink); }
+.tabbar button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 8px 0 18px; }
+.card { background: var(--stone); border: 1px solid var(--line); padding: 16px 18px; }
+.card h4 { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: 1.1; margin: 0 0 6px; color: var(--parch); }
+.card p { margin: 0; font-size: 16px; color: var(--parch-dim); }
+
+.tip { border-left: 4px solid var(--banner); background: var(--stone); padding: 12px 16px; margin: 18px 0; font-size: 17px; }
+.tip b { font-family: var(--f-pixel); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--banner-lt); font-weight: 400; display: block; margin-bottom: 2px; }
+
+/* controls */
+.keys { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 17px; }
+.keys td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.keys td:first-child { width: 120px; white-space: nowrap; }
+kbd { display: inline-block; min-width: 30px; text-align: center; font-family: var(--f-pixel); font-size: 13px; color: var(--ink); background: var(--scroll); border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink-dim, #4a3f2c); padding: 3px 7px 2px; margin: 0 2px 3px 0; }
+
+.steps { counter-reset: s; list-style: none; padding: 0 !important; }
+.steps li { counter-increment: s; position: relative; padding-left: 44px; margin: 10px 0 !important; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; display: grid; place-items: center; font-family: var(--f-pixel); font-size: 13px; color: var(--ink); background: var(--brass); border: 2px solid var(--ink); }
+
+.foot { border-top: 1px solid var(--line); }
+.foot-in { max-width: 1180px; margin: 0 auto; padding: 24px var(--gutter) 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--parch-dim); }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 960px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); background: var(--stone); padding: 14px 16px; }
+  .toc ol { columns: 2; column-gap: 18px; }
+  .hero { padding-top: 36px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  .top nav { gap: 12px; }
+  .top nav a.wide { display: none; }
+  .toc ol { columns: 1; }
+  .keys td:first-child { width: 96px; }
+}
+</style>
+<!--i18n--><link rel="alternate" hreflang="en" href="https://mountandcraft.com/guide"><link rel="alternate" hreflang="de" href="https://mountandcraft.com/de/guide"><link rel="alternate" hreflang="es" href="https://mountandcraft.com/es/guide"><link rel="alternate" hreflang="fr" href="https://mountandcraft.com/fr/guide"><link rel="alternate" hreflang="it" href="https://mountandcraft.com/it/guide"><link rel="alternate" hreflang="pt-BR" href="https://mountandcraft.com/pt-br/guide"><link rel="alternate" hreflang="pt-PT" href="https://mountandcraft.com/pt/guide"><link rel="alternate" hreflang="ru" href="https://mountandcraft.com/ru/guide"><link rel="alternate" hreflang="tr" href="https://mountandcraft.com/tr/guide"><link rel="alternate" hreflang="ar" href="https://mountandcraft.com/ar/guide"><link rel="alternate" hreflang="x-default" href="https://mountandcraft.com/guide"><style>.langs{position:relative;font:700 1rem/1.3 Alegreya,Georgia,serif}.langs summary{cursor:pointer;list-style:none;padding:.35rem .9rem;border:2px solid #34404a;color:#eadfc4}.langs summary::-webkit-details-marker{display:none}.langs ul{display:block!important;position:absolute;inset-inline-start:0;top:calc(100% + 4px);z-index:20;margin:0;padding:.3rem 0!important;list-style:none;background:#1c2227;border:2px solid #34404a;min-width:12.5rem}.langs li{margin:0!important}.langs li a{display:block;padding:.45rem .9rem!important;border:0!important;color:#eadfc4!important;text-decoration:none;font:inherit!important}.langs li a:hover,.langs li a[aria-current]{background:#262e35!important;color:#d8a93f!important}.langbar .langs ul{inset-inline:auto 0}.langbar{display:flex;justify-content:flex-end;padding:.6rem 1rem 0}</style><!--/i18n--></head>
+<body id="top"><!--i18n--><div class="langbar"><details class="langs"><summary><span aria-hidden="true">&#127760; </span>Français</summary><ul><li><a href="/guide" lang="en" data-l="en">English</a></li><li><a href="/de/guide" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/guide" lang="es" data-l="es">Español</a></li><li><a href="/fr/guide" lang="fr" data-l="fr" aria-current="true">Français</a></li><li><a href="/it/guide" lang="it" data-l="it">Italiano</a></li><li><a href="/pt-br/guide" lang="pt-BR" data-l="pt-br">Português (Brasil)</a></li><li><a href="/pt/guide" lang="pt-PT" data-l="pt">Português (Portugal)</a></li><li><a href="/ru/guide" lang="ru" data-l="ru">Русский</a></li><li><a href="/tr/guide" lang="tr" data-l="tr">Türkçe</a></li><li><a href="/ar/guide" lang="ar" data-l="ar">العربية</a></li></ul></details></div><!--/i18n-->
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/fr/">Mount <b>&amp;</b> Craft</a>
+    <nav aria-label="Site">
+      <a href="/fr/">Accueil</a>
+      <a class="wide" href="/fr/#install">Installer</a>
+      <a href="/fr/wiki">Wiki</a>
+      <a href="/fr/guide" aria-current="page">Guide</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="eyebrow">Guide du joueur · version 1.3.2</span>
+  <h1>Partez bien préparé.</h1>
+  <p class="lede">Tout ce qu'il faut pour passer de <strong>cavalier solitaire armé d'une épée</strong> à seigneur avec une armée, une famille et des terres : les commandes, votre bande de guerre, la bataille, la campagne, les royaumes, les sièges, le mariage, la foi, la construction et la mer.</p>
+</section>
+
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire">
+    <h2>Sommaire</h2>
+    <input class="find" type="search" placeholder="Chercher un sujet..." aria-label="Chercher un sujet" id="find">
+    <ol id="toc"></ol>
+    <p class="none" id="none">Aucun résultat. Essayez « siège », « mariage » ou « carte ».</p>
+  </aside>
+
+  <main id="guide">
+
+    <section class="ch" id="start" data-title="Bien débuter">
+      <p class="label"></p>
+      <h2>Bien débuter</h2>
+      <p>Mount &amp; Craft est un modpack pour Java Edition. Installez-le sous Windows avec <a href="/fr/#launcher">le lanceur Mount &amp; Craft</a> (voir <a href="/fr/#install">Installation</a>) et lancez toujours Minecraft depuis le modpack, pour que votre version corresponde à celle du serveur.</p>
+      <ol class="steps">
+        <li><strong>Créez votre personnage.</strong> Choisissez votre origine, votre culture et votre foi. Elles décident où vous commencez, quels peuples vous font confiance et dans quels temples vous pouvez prier. Votre peuple vous donne aussi un petit avantage, comme un tir à l'arc plus puissant ou des chevaux plus rapides.</li>
+        <li><strong>Découvrez votre fiche.</strong> Appuyez sur <kbd>C</kbd>. Votre héros a quatre attributs (Force, Agilité, Intelligence, Charisme), des compétences et des maîtrises d'armes, et gagne des points à dépenser à chaque niveau.</li>
+        <li><strong>Trouvez une ville.</strong> Approchez-vous d'une localité et ouvrez son menu. Les villes ont des marchés, des tavernes, la salle du seigneur, une arène, des ingénieurs de siège et plus encore.</li>
+        <li><strong>Levez vos premiers hommes.</strong> Engagez des recrues et un ou deux compagnons, puis partez affronter un adversaire à votre taille.</li>
+      </ol>
+      <div class="tip"><b>Conseil</b>Appuyez à tout moment sur <kbd>N</kbd> pour le journal de quêtes et le guide en jeu, et sur <kbd>B</kbd> pour vos notes : le journal de jeu, les personnages, les lieux et les factions que vous avez rencontrés.</div>
+    </section>
+
+    <section class="ch" id="controls" data-title="Commandes">
+      <p class="label"></p>
+      <h2>Commandes</h2>
+      <p>Voici les touches par défaut. Vous pouvez toutes les changer dans <em>Options → Commandes</em>, dans le groupe Mount &amp; Craft.</p>
+      <table class="keys">
+        <tr><td><kbd>P</kbd></td><td>Troupe : vos soldats, leurs promotions et vos compagnons</td></tr>
+        <tr><td><kbd>C</kbd></td><td>Fiche du personnage</td></tr>
+        <tr><td><kbd>E</kbd></td><td>Inventaire ; son bouton <strong>Troupe</strong> ouvre les inventaires de vos compagnons</td></tr>
+        <tr><td><kbd>M</kbd></td><td>Carte du monde de Calradia</td></tr>
+        <tr><td><kbd>F10</kbd></td><td>Carte détaillée : une vue plus proche des terres autour de vous</td></tr>
+        <tr><td><kbd>V</kbd></td><td>Afficher ou masquer la mini-carte des environs</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Menu des terres : revendiquer des terres, construire et engager des ouvriers</td></tr>
+        <tr><td><kbd>K</kbd></td><td>Voir vos propres terres d'en haut et placer des bâtiments</td></tr>
+        <tr><td><kbd>N</kbd></td><td>Journal de quêtes et guide</td></tr>
+        <tr><td><kbd>B</kbd></td><td>Notes : journal de jeu, personnages, lieux, factions</td></tr>
+        <tr><td><kbd>F6</kbd> <kbd>F7</kbd> <kbd>F8</kbd></td><td>Ordres à vos soldats : suivez-moi, tenez la position, chargez</td></tr>
+        <tr><td><kbd>Alt</kbd> <kbd>1-4</kbd></td><td>Maintenez Alt et choisissez qui écoute vos ordres : tous, l'infanterie, les archers ou la cavalerie</td></tr>
+        <tr><td><kbd>0</kbd></td><td>Les soldats se forment devant vous ; appuyez encore pour la formation suivante</td></tr>
+        <tr><td><kbd>F9</kbd></td><td>Planificateur de formations</td></tr>
+        <tr><td><kbd>J</kbd></td><td>Les cavaliers descendent de cheval ou se remettent en selle</td></tr>
+        <tr><td><kbd>G</kbd></td><td>Coup de pied, pour briser la garde d'un ennemi</td></tr>
+        <tr><td><kbd>O</kbd></td><td>Options de bataille pendant un combat, y compris la retraite</td></tr>
+      </table>
+      <p class="dim">Le combat a aussi des touches pour chaque direction d'attaque, l'estoc et la lance couchée ; vous les trouverez dans le même groupe des Commandes.</p>
+    </section>
+
+    <section class="ch" id="warband" data-title="Votre bande de guerre">
+      <p class="label"></p>
+      <h2>Votre bande de guerre</h2>
+      <p>Un héros seul se fait submerger. Votre force, c'est la troupe que vous menez : des soldats que vous engagez, entraînez et payez.</p>
+      <figure><img src="/guide/img/warband-battle.jpg" alt="Des soldats en cotte de mailles, avec boucliers et lances, se battent dans une rue de village" loading="lazy" width="1280" height="674"><figcaption>Votre bande de guerre en plein combat de rue. Chaque culture lève ses propres soldats, de la simple recrue au cavalier d'élite.</figcaption></figure>
+      <div class="cards">
+        <div class="card"><h4>Recruter</h4><p>Engagez des hommes dans les localités. Chaque culture lève ses propres soldats, avec leur équipement et leur façon de combattre.</p></div>
+        <div class="card"><h4>Promouvoir</h4><p>Les soldats gagnent de l'expérience au combat. Dans l'écran de la troupe (<kbd>P</kbd>), faites-les monter dans leur arbre : infanterie, archers ou cavalerie.</p></div>
+        <div class="card"><h4>Payer</h4><p>La solde tombe chaque semaine. Si vous ne payez pas vos hommes, certains déserteront.</p></div>
+        <div class="card"><h4>Commander</h4><p>Donnez vos ordres avec <kbd>F6</kbd> (suivre), <kbd>F7</kbd> (tenir) et <kbd>F8</kbd> (charger). Quand ils vous suivent, ils marchent avec vous sur la carte.</p></div>
+      </div>
+      <h3>Arbres des troupes</h3>
+      <p>Chaque culture a son arbre. Le nombre entre parenthèses est le niveau du soldat, et le nom en gris à côté d'un soldat monté est celui de son cheval. Ouvrez l'écran de la troupe (<kbd>P</kbd>) et cliquez sur un soldat pour voir toute sa lignée de promotions.</p>
+      <div class="trees" id="trees">
+        <figure class="tree" id="tree-swadia" data-label="Swadia"><img src="/guide/img/troops-swadia.png" alt="Arbre des troupes du royaume de Swadia, avec le niveau et le type de chaque soldat" loading="lazy" width="1280" height="672"><figcaption>Royaume de Swadia</figcaption></figure>
+        <figure class="tree" id="tree-vaegirs" data-label="Vaegirs"><img src="/guide/img/troops-vaegirs.png" alt="Arbre des troupes du royaume des Vaegirs, avec le niveau et le type de chaque soldat" loading="lazy" width="1280" height="672"><figcaption>Royaume des Vaegirs</figcaption></figure>
+        <figure class="tree" id="tree-khergit" data-label="Khergits"><img src="/guide/img/troops-khergit.png" alt="Arbre des troupes du khanat khergit, avec le niveau et le type de chaque soldat" loading="lazy" width="1280" height="672"><figcaption>Khanat khergit</figcaption></figure>
+        <figure class="tree" id="tree-nords" data-label="Nordiques"><img src="/guide/img/troops-nords.png" alt="Arbre des troupes du royaume des Nordiques, avec le niveau et le type de chaque soldat" loading="lazy" width="1280" height="672"><figcaption>Royaume des Nordiques</figcaption></figure>
+        <figure class="tree" id="tree-rhodoks" data-label="Rhodoks"><img src="/guide/img/troops-rhodoks.png" alt="Arbre des troupes du royaume des Rhodoks, avec le niveau et le type de chaque soldat" loading="lazy" width="1280" height="672"><figcaption>Royaume des Rhodoks</figcaption></figure>
+        <figure class="tree" id="tree-sarranid" data-label="Sarranides"><img src="/guide/img/troops-sarranid.png" alt="Arbre des troupes du sultanat sarranide, avec le niveau et le type de chaque soldat" loading="lazy" width="1280" height="672"><figcaption>Sultanat sarranide</figcaption></figure>
+        <figure class="tree" id="tree-zendar" data-label="Zendar"><img src="/guide/img/troops-zendar.png" alt="Arbre des troupes de la république marchande de Zendar, avec le niveau et le type de chaque soldat" loading="lazy" width="1280" height="672"><figcaption>République marchande de Zendar</figcaption></figure>
+      </div>
+      <p>Huit autres peuples lèvent leurs propres soldats : les Darshi, les Calradoi, les Vakken, les Goundami, les Géroïens, les Jawwal, les Liang et les Yehudites. Vous pouvez les recruter partout où vit leur peuple.</p>
+      <div class="tip"><b>Lire un arbre</b>Un arbre se divise en montant. Choisissez la branche voulue lors d'une promotion : l'infanterie pour tenir la ligne, les archers ou arbalétriers pour éclaircir les rangs ennemis, la cavalerie pour les écraser. Les arbres khergits misent sur les archers montés, et Zendar a une seconde racine, l'escorte de caravane, pour sa cavalerie.</div>
+      <h3>Compagnons</h3>
+      <p>Seize héros vont de taverne en taverne à travers Calradia et restent une semaine dans chaque ville. Parlez à l'un d'eux, payez son prix et il vous rejoint. Les compagnons ne meurent jamais au combat : ils sont blessés, se replient et se remettent. Vous croiserez aussi des vagabonds, différents dans chaque monde, chacun avec une histoire et un métier : chirurgien, éclaireur, ingénieur, marchand, instructeur, tacticien ou combattant. Vous pouvez en garder jusqu'à six.</p>
+      <ul>
+        <li><strong>Entraînez-les.</strong> Parlez à un compagnon depuis l'écran de la troupe pour dépenser ses points d'attribut, de compétence et d'arme quand il monte de niveau.</li>
+        <li><strong>Équipez-les</strong> depuis leur propre inventaire : appuyez sur <kbd>E</kbd>, puis sur <strong>Troupe</strong>. Voir <a href="#packs">Inventaires des compagnons</a>.</li>
+        <li><strong>Renommez-les</strong> ou, quand vous dirigez un royaume avec des terres à donner, <strong>faites de l'un d'eux un seigneur</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="packs" data-title="Inventaires des compagnons">
+      <p class="label"></p>
+      <h2>Inventaires des compagnons</h2>
+      <p>Chaque compagnon porte son équipement et son propre sac. Ouvrez-le depuis votre inventaire et déplacez des objets entre vous comme avec un coffre.</p>
+      <figure><img src="/guide/img/companions.jpg" alt="L'inventaire d'un compagnon : emplacements d'équipement, silhouette du compagnon, sac et inventaire du joueur" loading="lazy" width="1280" height="720"><figcaption>L'inventaire de Dame Anna : son équipement à gauche à côté de sa silhouette, son sac à droite, votre inventaire en dessous.</figcaption></figure>
+      <h3>L'ouvrir</h3>
+      <ol class="steps">
+        <li>Appuyez sur <kbd>E</kbd> pour ouvrir votre inventaire.</li>
+        <li>Cliquez sur le bouton <strong>Troupe</strong>, à côté du bouton du cheval, au-dessus de votre inventaire.</li>
+        <li>L'inventaire du premier compagnon s'ouvre. Utilisez <strong>&lt;</strong> et <strong>&gt;</strong> pour passer au suivant ou au précédent, et <strong>Retour</strong> pour revenir à votre propre inventaire.</li>
+      </ol>
+      <h3>Ce qu'il contient</h3>
+      <table class="keys">
+        <tr><td>Arme</td><td>L'arme qu'il a en main</td></tr>
+        <tr><td>Bouclier</td><td>Un bouclier ou un objet pour la main secondaire</td></tr>
+        <tr><td>Casque</td><td>Couvre-chef</td></tr>
+        <tr><td>Armure</td><td>Mailles, plaques, gambison ou robe</td></tr>
+        <tr><td>Bottes</td><td>Chaussures</td></tr>
+        <tr><td>Sac</td><td>20 emplacements pour tout le reste : nourriture, flèches, équipement de rechange, butin</td></tr>
+      </table>
+      <ul>
+        <li><strong>Cliquez</strong> sur un objet pour le prendre et sur un emplacement pour le poser. <strong>Maj + clic</strong> le déplace directement : de vous vers son sac (ou l'emplacement d'équipement vide qui convient), ou de lui vers vous.</li>
+        <li>Un emplacement d'équipement accepte <strong>un objet Mount &amp; Craft qui lui convient</strong>. Une pomme n'est pas un casque, et l'emplacement la refusera.</li>
+        <li>Ce que vous mettez dans l'emplacement d'arme est ce avec quoi il combat. Remplacez un arc par une épée et l'archer devient épéiste.</li>
+      </ul>
+      <h3>Les inventaires de qui</h3>
+      <p>Tous ceux de votre troupe que vous pouvez gérer : <strong>votre conjoint d'abord</strong>, puis <strong>vos enfants adultes</strong> et vos proches, puis vos <strong>compagnons engagés</strong> par nom. Les soldats ordinaires gardent l'équipement de leur type.</p>
+      <h3>En selle</h3>
+      <p>À cheval, <kbd>E</kbd> ouvre l'inventaire de votre monture au lieu du vôtre. Il a le même bouton <strong>Troupe</strong>, à droite du panneau du cheval, et les sacs de vos compagnons s'ouvrent pendant qu'ils marchent avec vous.</p>
+      <figure><img src="/guide/img/riding.jpg" alt="L'inventaire d'une compagne ouvert à cheval, avec des carottes placées dans son sac" loading="lazy" width="1280" height="720"><figcaption>Ouvert en selle : des carottes envoyées dans son sac avec Maj + clic pendant qu'elle marche avec vous.</figcaption></figure>
+      <div class="tip"><b>Quand il ne s'ouvre pas</b>Un compagnon doit être <strong>près de vous</strong>, <strong>remis</strong> de toute blessure et <strong>hors d'une bataille</strong>. Le sac d'un compagnon blessé s'ouvre de nouveau dès qu'il est sur pied.</div>
+      <p class="dim">Un sac suit son propriétaire : renvoyez votre conjoint ou un fils à la maison, et ils gardent tout ce qu'ils portaient jusqu'à la prochaine fois qu'ils chevauchent avec vous.</p>
+    </section>
+
+    <section class="ch" id="combat" data-title="Combat">
+      <p class="label"></p>
+      <h2>Combat</h2>
+      <p>Le combat est directionnel, comme dans Mount &amp; Blade. Choisissez votre coup (de gauche ou de droite, par le haut ou d'estoc) et regardez quel côté votre ennemi protège.</p>
+      <ul>
+        <li><strong>Lisez l'élan.</strong> Les soldats arment leur coup avant de frapper : vous pouvez le voir venir et vous en protéger.</li>
+        <li><strong>Brisez une garde</strong> d'un coup de pied (<kbd>G</kbd>), puis frappez avant que l'ennemi ne se reprenne.</li>
+        <li><strong>À cheval.</strong> Chargez avec une lance et couchez-la au galop pour un coup écrasant, ou taillez depuis la selle à l'épée.</li>
+        <li><strong>Projectiles.</strong> Arcs, arbalètes et armes de jet font plus de dégâts à la tête.</li>
+      </ul>
+      <h3>Batailles rangées</h3>
+      <p>Croisez une troupe hostile et une bataille commence sur son propre terrain. Vos hommes se déploient à vos côtés et les renforts arrivent par vagues. Appuyez sur <kbd>O</kbd> pour les options de bataille, y compris la retraite. Les ennemis vaincus peuvent être faits prisonniers ; un bon chirurgien peut sauver vos soldats tombés.</p>
+      <ul>
+        <li><strong>Assommé ?</strong> Tant que vos hommes se battent, vous pouvez les commander d'en haut, presque comme dans un jeu de stratégie. La première fois, un court tutoriel vous montre comment.</li>
+        <li><strong>Blessures.</strong> Arrêtez le saignement avec un bandage et soignez les blessures avec un cataplasme d'herbes. Un médecin en ville guérit le reste.</li>
+        <li><strong>Les morts.</strong> Les morts restent un moment là où ils sont tombés. Si vous mourez, votre corps garde tout ce que vous portiez jusqu'à ce que quelqu'un le fouille : revenez vite.</li>
+      </ul>
+      <div class="tip"><b>Conseil</b>Ordonnez la charge (<kbd>F8</kbd>) quand vous voulez que vos hommes aillent au contact. Laissés sur « suivre », ils restent à vos côtés, et les archers les abattent pendant qu'ils attendent.</div>
+    </section>
+
+    <section class="ch" id="capture" data-title="Capture, prison et évasion">
+      <p class="label"></p>
+      <h2>Capture, prison et évasion</h2>
+      <p>Perdre une bataille n'est pas la fin. Vous êtes fait prisonnier, et il y a toujours une issue.</p>
+      <h3>Dans un cachot</h3>
+      <p>Vous vous réveillez dans une cellule avec un crochet. Vos affaires sont enfermées dans un coffre de la salle des gardes.</p>
+      <ul>
+        <li><strong>Crochetez la serrure.</strong> Bougez le crochet avec la souris et tournez la serrure avec <kbd>A</kbd>, <kbd>D</kbd> ou un clic. Près du bon endroit, elle tourne davantage. Forcez trop longtemps et le crochet casse.</li>
+        <li><strong>Volez la clé.</strong> Accroupissez-vous près des barreaux et prenez-la à un garde qui passe.</li>
+        <li><strong>Examinez le mur du fond.</strong> Dans certains cachots, des pierres descellées cachent un vieux tunnel.</li>
+        <li><strong>Restez invisible.</strong> Avancez accroupi, restez dans le noir et derrière les gardes. L'œil à l'écran s'ouvre à mesure qu'ils vous remarquent.</li>
+        <li><strong>Ou attendez.</strong> Purgez votre peine ou payez pour sortir.</li>
+      </ul>
+      <h3>Dans un camp de bandits</h3>
+      <p>Les bandits vous enferment dans une cage en bois et gardent votre équipement dans le coffre près de la tente de l'est. Crochetez la serrure la nuit, quand tous dorment sauf un guetteur. Vous pouvez aussi casser deux barreaux, défier le chef en duel ou payer. Le prix baisse chaque jour, et au bout de cinq jours ils renoncent.</p>
+      <h3>Pris par un autre joueur</h3>
+      <p>Si vous perdez une bataille contre un joueur, il vous emmène au bout d'une corde. Payez la rançon, donnez votre parole, ou coupez la corde et courez. Si c'est vous qui l'avez capturé, faites un clic droit sur votre prisonnier pour fixer un prix ou le laisser partir.</p>
+      <h3>Libérer les autres</h3>
+      <p>Fabriquez un crochet avec deux pépites de fer et un bâton, allez au cachot et ouvrez la cellule d'un noble ou d'un joueur captif. Menez-le à la porte sud sans être vu, ou battez-vous contre les gardes pour les clés. Un noble libéré vous appréciera davantage. Si l'on vous voit, votre tête est mise à prix.</p>
+    </section>
+
+    <section class="ch" id="campaign" data-title="La campagne">
+      <p class="label"></p>
+      <h2>La campagne</h2>
+      <p>Calradia vit sans vous : les seigneurs marchent, les caravanes commercent, les bandits pillent, les guerres sont déclarées et prennent fin.</p>
+      <figure><img src="/guide/img/map.jpg" alt="La carte du monde de Calradia, avec les royaumes en couleur et les noms des villes" loading="lazy" width="1280" height="720"><figcaption>La carte du monde (<kbd>M</kbd>) : chaque ville, château et village, les royaumes et leurs guerres. Cliquez sur un noble ou une localité pour en savoir plus. Appuyez sur <kbd>F10</kbd> pour la carte détaillée.</figcaption></figure>
+      <div class="cards">
+        <div class="card"><h4>Le calendrier</h4><p>La campagne a ses propres jours, semaines et années. La solde, les rentes et la vie de famille les suivent.</p></div>
+        <div class="card"><h4>Saisons</h4><p>L'hiver ralentit les armées et les navires, réduit les récoltes et rend la nourriture plus chère. L'automne apporte de la nourriture bon marché.</p></div>
+        <div class="card"><h4>Repaires de monstres</h4><p>Cryptes, nids d'araignées, tanières de loups et autres repaires se cachent dans la nature. Nettoyez-en un pour son trésor, et ses monstres resteront à l'écart quelque temps.</p></div>
+        <div class="card"><h4>Seigneurs</h4><p>Parlez-leur, accomplissez des tâches et donnez des festins pour gagner leur amitié. Ce que vous pouvez gagner auprès d'un seigneur en un jour est limité.</p></div>
+        <div class="card"><h4>Caravanes</h4><p>Les marchands voyagent de ville en ville, par la mer là où la côte le permet. Escortez-les, ou pillez-les et faites-vous des ennemis.</p></div>
+        <div class="card"><h4>Mines</h4><p>Les mines sont indiquées sur votre carte : des galeries à explorer, du minerai à extraire et parfois des bandits ou des morts-vivants à l'intérieur.</p></div>
+        <div class="card"><h4>Villages</h4><p>Les villages nourrissent leurs villes. Si vous en pillez un, à vous de choisir : prendre ce que vous pouvez ou le raser.</p></div>
+        <div class="card"><h4>Tournois</h4><p>Les arènes des villes organisent des tournois avec des armes émoussées. Gagnez pour l'or et la renommée.</p></div>
+        <div class="card"><h4>La mini-carte</h4><p>Appuyez sur <kbd>V</kbd> pour les gens et les lieux proches, ou sur <kbd>F10</kbd> pour la carte détaillée.</p></div>
+      </div>
+    </section>
+
+    <section class="ch" id="kingdoms" data-title="Royaumes et fiefs">
+      <p class="label"></p>
+      <h2>Royaumes et fiefs</h2>
+      <p>Six royaumes tiennent la carte : Swadia, les Vaegirs, le khanat khergit, les Nordiques, les Rhodoks et le sultanat sarranide. Servez l'un d'eux ou fondez le vôtre.</p>
+      <h3>Votre ascension</h3>
+      <ul>
+        <li><strong>Prêtez serment</strong> à un seigneur et servez son royaume. Les vassaux loyaux reçoivent des fiefs : châteaux, villes et villages.</li>
+        <li><strong>Fondez un royaume.</strong> Avec des terres à vous, vous pouvez proclamer un royaume, convaincre des seigneurs de vous rejoindre et choisir comment il est gouverné. Un royaume qui perd sa dernière ville et son dernier château disparaît.</li>
+        <li><strong>Dessinez votre bannière.</strong> Une fois noble, ouvrez l'onglet Faction ou tapez <code>/warband banner</code> et peignez-la à la main. Elle flotte sur vos terres et vos fiefs, et certains de vos soldats la portent.</li>
+        <li><strong>Partez avec vos terres.</strong> Si vous quittez une faction, vous gardez vos fiefs et pouvez proclamer votre propre royaume.</li>
+        <li><strong>Héritier et régent.</strong> Un monarque peut nommer un héritier, et un régent qui gouverne tant que l'héritier est enfant ou que le souverain est captif.</li>
+        <li><strong>Maréchal.</strong> Le maréchal ou le souverain d'un royaume peut ordonner à ses seigneurs d'attaquer, de défendre ou de patrouiller.</li>
+        <li><strong>Clans.</strong> Dès le niveau 10, fondez un clan avec <code>/warband clan create &lt;name&gt;</code>, invitez des joueurs, nommez ses rangs et choisissez sa bannière. Le chef décide quel royaume suit le clan.</li>
+        <li><strong>Métiers.</strong> <code>/warband job</code> en donne la liste : capitaine, garde, bâtisseur, fermier, marchand et mineur. Chacun a un effet réel.</li>
+      </ul>
+      <h3>Gérer vos fiefs</h3>
+      <ul>
+        <li><strong>Prospérité, rentes et impôts.</strong> Le menu d'un fief montre sa richesse. Les lieux prospères vous rapportent plus.</li>
+        <li><strong>Garnison et développement.</strong> Placez des soldats pour le défendre et investissez dans son développement.</li>
+        <li><strong>Architecture.</strong> Celui qui tient une ville ou un château peut le reconstruire dans le style d'une autre culture.</li>
+        <li><strong>Troubles.</strong> Un peuple d'une autre culture ou d'une autre foi s'agite sous un seigneur étranger. Sans rien faire, les troubles deviennent un soulèvement, et les rebelles mettent le siège.</li>
+        <li><strong>Gouverneurs.</strong> Placez un fils ou une fille adulte à la tête d'un fief. Voir <a href="#governors">Gouverneurs</a>.</li>
+        <li><strong>Renommez-le.</strong> Le menu d'un fief à vous contient la ligne <strong>Renommer</strong>. Le nouveau nom apparaît sur la carte du monde, la mini-carte, son nom flottant et ses panneaux.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="governors" data-title="Gouverneurs">
+      <p class="label"></p>
+      <h2>Gouverneurs</h2>
+      <p>Un fief se porte mieux avec quelqu'un de votre sang à sa tête. Placez un fils ou une fille adulte, ou après une succession un frère ou une sœur, à la tête d'un château, d'une ville ou d'un village à vous : il y gagne chaque jour.</p>
+      <h3>Nommer un gouverneur</h3>
+      <ol class="steps">
+        <li><strong>Tenez le fief vous-même.</strong> Seuls les fiefs à votre propre nom peuvent recevoir un gouverneur.</li>
+        <li><strong>Ayez quelqu'un de majeur.</strong> Un fils, une fille, un frère ou une sœur de 18 ans ou plus, <strong>qui ne chevauche pas avec vous</strong>. S'il est dans votre troupe, renvoyez-le d'abord à la maison.</li>
+        <li><strong>Ouvrez l'écran de la famille</strong> et choisissez <em>« Faire de votre fils ... le gouverneur de ... »</em>.</li>
+      </ol>
+      <p>Un gouverneur par fief, et un fief par gouverneur. Le menu du fief nomme son gouverneur et montre ce qu'il apporte.</p>
+      <h3>Ce que fait un gouverneur chaque jour</h3>
+      <table class="keys">
+        <tr><td>Prospérité</td><td><strong>+1</strong> par jour, et <strong>+1 de plus</strong> pour un gouverneur doué en Intelligence</td></tr>
+        <tr><td>Rente</td><td><strong>+10%</strong> sur ce que le fief vous rapporte, et <strong>+5 %</strong> par point de talent en Charisme</td></tr>
+        <tr><td>Troubles</td><td>Augmentent de <strong>2 de moins</strong> par jour, ou de <strong>4 de moins</strong> si le gouverneur est de la culture du peuple</td></tr>
+      </table>
+      <div class="tip"><b>Bien choisir</b>Les talents d'un enfant sont innés. Placez un esprit vif là où la prospérité compte, un charmeur là où la rente est élevée, et un gouverneur de la culture des habitants partout où les troubles montent.</div>
+      <h3>Quand cela prend fin</h3>
+      <ul>
+        <li><strong>Rappelez-les</strong> depuis l'écran de la famille et ils rentrent à la maison. Un gouverneur ne peut pas chevaucher avec vous avant d'être rappelé.</li>
+        <li><strong>Si vous perdez le fief</strong>, par un siège, un don ou un abandon, le poste de gouverneur prend fin.</li>
+        <li><strong>Lors d'une succession</strong>, un héritier qui gouvernait devient chef de la maison, et son poste prend fin. Le reste de la famille garde les siens.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="sieges" data-title="Sièges">
+      <p class="label"></p>
+      <h2>Sièges</h2>
+      <p>Les murs ne tombent pas d'une charge. Un siège est une campagne à lui seul.</p>
+      <figure><img src="/guide/img/siege.jpg" alt="Une tour de siège en bois dressée contre le mur d'un château" loading="lazy" width="1280" height="720"><figcaption>Une tour de siège contre le mur, pont abaissé.</figcaption></figure>
+      <ol class="steps">
+        <li><strong>Dressez le camp</strong> devant les murs et isolez la ville.</li>
+        <li><strong>Procurez-vous des engins.</strong> Les ingénieurs de siège des villes et châteaux vendent et construisent trébuchets, catapultes, béliers et tours de siège. Votre infanterie les assemble sur place.</li>
+        <li><strong>Enfoncez la porte.</strong> Les portes sont solides et affichent une barre de vie à mesure qu'elles cèdent.</li>
+        <li><strong>Donnez l'assaut.</strong> Grimpez aux échelles, roulez une tour jusqu'aux créneaux, ou brisez la porte et entrez.</li>
+      </ol>
+      <div class="tip"><b>Conseil</b>Les défenseurs peuvent faire une sortie et verser de l'huile brûlante sur les assaillants. Amenez assez d'hommes, et amenez des engins.</div>
+      <p class="dim">Sur un serveur, un siège se déroule en temps réel : un jour de campagne dure 20 minutes et vous ne pouvez pas l'accélérer. Tant que tous les joueurs qui tiennent un château sont absents, ses vivres ne diminuent pas.</p>
+    </section>
+
+    <section class="ch" id="family" data-title="Mariage et famille">
+      <p class="label"></p>
+      <h2>Mariage et famille</h2>
+      <p>Une maison survit à son fondateur. Mariez-vous, élevez des enfants et choisissez qui portera votre nom.</p>
+      <figure><img src="/guide/img/family.jpg" alt="Des dames nobles en longues robes et coiffes de plusieurs cultures" loading="lazy" width="1280" height="720"><figcaption>Les dames nobles de Calradia, chacune dans la tenue de sa culture.</figcaption></figure>
+      <ul>
+        <li><strong>Faire la cour.</strong> Rendez-vous dans la salle d'un seigneur et parlez à une dame ou à un jeune seigneur à marier. Gagnez son cœur par la conversation, la poésie et les victoires en tournoi, puis entendez-vous avec sa famille.</li>
+        <li><strong>Enfants.</strong> Une année familiale dure douze jours de campagne. Les enfants prennent la culture et la foi de l'un des parents, et sont majeurs à dix-huit ans.</li>
+        <li><strong>Vieillir.</strong> Sur un serveur, votre propre personnage ne vieillit que pendant que vous jouez.</li>
+        <li><strong>Votre conjoint à vos côtés.</strong> Demandez à votre conjoint, dans la salle de sa demeure, de rejoindre votre troupe. Il combat, s'entraîne et s'équipe comme un compagnon.</li>
+        <li><strong>Enfants adultes.</strong> Les fils et filles majeurs peuvent chevaucher avec vous comme compagnons (<a href="#packs">avec leur propre inventaire</a>) ou <a href="#governors">gouverner vos fiefs</a>.</li>
+        <li><strong>Succession.</strong> La vieillesse rattrape tout le monde. À votre mort, vous continuez avec un fils ou une fille adulte, un frère ou une sœur, ou votre conjoint veuf. Sans héritier adulte, vous recommencez avec un nouveau personnage et sans rien.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="faith" data-title="Foi et culture">
+      <p class="label"></p>
+      <h2>Foi et culture</h2>
+      <p>Chaque personne, chaque ville et chaque royaume a une culture et une foi, et elles comptent.</p>
+      <figure><img src="/guide/img/faith.jpg" alt="Un temple du feu zoroastrien avec un pavillon à coupole, des bassins et des cyprès" loading="lazy" width="1280" height="720"><figcaption>Un temple du feu zoroastrien, comme on en trouve dans les villes darshi.</figcaption></figure>
+      <ul>
+        <li><strong>Temples.</strong> Priez et faites des dons dans les lieux de culte de votre foi. Une prière vous vaut une bénédiction de trois jours, une fois par semaine.</li>
+        <li><strong>Conversion.</strong> Vous pouvez changer de foi dans un temple. Amenez des nobles à la vôtre, ou faites adopter à un royaume une religion d'État par décret ou par vote.</li>
+        <li><strong>Troubles.</strong> Gouverner un peuple d'une autre foi ou d'une autre culture nourrit les troubles ; une bonne administration, une garnison et un gouverneur de sa culture aident.</li>
+        <li><strong>Les Darshi.</strong> Un peuple d'inspiration perse, avec son arbre des troupes, sa doctrine de combat et la foi zoroastrienne.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="land" data-title="Terres et construction">
+      <p class="label"></p>
+      <h2>Terres et construction</h2>
+      <p>Les couleurs de la carte du monde sont le territoire des royaumes. À l'intérieur, vous achetez une parcelle au royaume. Tout le reste est une terre sauvage que vous pouvez revendiquer.</p>
+      <ol class="steps">
+        <li><strong>Revendiquez vos terres.</strong> Placez-vous dessus, appuyez sur <kbd>L</kbd> et choisissez de les revendiquer. Cela coûte 64 bois et 32 pierres, et pas d'argent. Une bûche compte pour 4 bois : 16 bûches suffisent.</li>
+        <li><strong>Faites-les vôtres.</strong> Vous obtenez 49 blocs sur 49 avec votre bannière, où personne d'autre ne peut construire ni casser. Vous pouvez tenir jusqu'à trois parcelles.</li>
+        <li><strong>Fondez un village.</strong> Ses habitants partagent votre culture et votre foi. Engagez des ouvriers, appuyez sur <kbd>K</kbd> pour voir vos terres d'en haut et placez les bâtiments qu'ils élèveront.</li>
+        <li><strong>Grandissez.</strong> Tracez des routes et des ponts. Un village compte comme une terre : vous pouvez donc proclamer un royaume. Un village en terre sauvage peut même devenir un château et le siège de votre propre faction.</li>
+      </ol>
+    </section>
+
+    <section class="ch" id="sea" data-title="En mer">
+      <p class="label"></p>
+      <h2>En mer</h2>
+      <p>Les côtes de Calradia sont vivantes : les villes côtières ont des chantiers navals qui vendent des navires, seigneurs et marchands naviguent de port en port, et des pillards frappent en mer.</p>
+      <figure><img src="/guide/img/sea.jpg" alt="Un navire tout juste lancé près d'un chantier naval et de sa digue" loading="lazy" width="1280" height="720"><figcaption>Un navire lancé par le chantier naval d'une ville côtière.</figcaption></figure>
+      <ul>
+        <li><strong>Navires marchands.</strong> Hélez-en un pour commercer, l'escorter ou exiger un péage. Vous pouvez aussi l'aborder et garder le navire comme prise.</li>
+        <li><strong>Repaires de pirates.</strong> Les pillards partent de criques cachées. Les navires qui passent près d'elles courent plus de danger. Payez pour passer en sûreté, ou nettoyez le repaire.</li>
+      </ul>
+      <p class="dim">Les navires viennent du mod <em>Small Ships</em>, qui fait partie du modpack.</p>
+    </section>
+
+    <section class="ch" id="help" data-title="Obtenir de l'aide">
+      <p class="label"></p>
+      <h2>Obtenir de l'aide</h2>
+      <p>Bloqué, ou vous avez trouvé un bug ? Consultez le <a href="/fr/wiki">wiki</a>, demandez sur notre Discord (le bouton <a href="/fr/">Rejoindre Discord</a> de la page d'accueil) ou lisez le guide en jeu avec <kbd>N</kbd>. Gardez le jeu à jour (le lanceur Mount &amp; Craft propose chaque nouvelle version à l'ouverture), sinon le serveur vous refusera l'entrée.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>Guide du joueur de Mount &amp; Craft, pour la version 1.3.2.</span>
+    <a href="#top" onclick="window.scrollTo({top:0});return false;">Retour en haut</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.ch'));
+  var toc = document.getElementById('toc'), none = document.getElementById('none'), find = document.getElementById('find');
+  chapters.forEach(function (c, i) { var l = c.querySelector('.label'); if (l) l.textContent = 'Chapitre ' + (i + 1); });
+  var links = chapters.map(function (c) {
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#' + c.id; a.textContent = c.getAttribute('data-title'); li.appendChild(a); toc.appendChild(li); return a;
+  });
+  // the chapter being read is marked in the contents
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    chapters.forEach(function (c) { io.observe(c); });
+  }
+  // troop trees: one kingdom at a time (all are shown stacked if scripts are off)
+  var trees = document.getElementById('trees');
+  if (trees) {
+    var figs = Array.prototype.slice.call(trees.querySelectorAll('figure.tree')), bar = document.createElement('div'), btns = [];
+    bar.className = 'tabbar'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Royaume');
+    function show(i, focus) {
+      figs.forEach(function (f, j) { f.classList.toggle('on', i === j); btns[j].setAttribute('aria-selected', i === j); btns[j].tabIndex = i === j ? 0 : -1; });
+      if (focus) btns[i].focus();
+    }
+    figs.forEach(function (f, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = f.getAttribute('data-label');
+      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); show((i + d + figs.length) % figs.length, true); }
+      });
+      btns.push(b); bar.appendChild(b); f.setAttribute('role', 'tabpanel'); f.querySelector('img').loading = 'eager';
+    });
+    trees.classList.add('tabs'); trees.insertBefore(bar, trees.firstChild); show(0);
+  }
+  // find a topic: chapters whose text holds every word typed
+  find.addEventListener('input', function () {
+    var words = find.value.toLocaleLowerCase(document.documentElement.lang).split(/\s+/).filter(Boolean), shown = 0;
+    chapters.forEach(function (c, i) {
+      var text = c.textContent.toLocaleLowerCase(document.documentElement.lang), hit = words.every(function (w) { return text.indexOf(w) >= 0; });
+      c.hidden = !hit; links[i].parentNode.hidden = !hit; if (hit) shown++;
+    });
+    none.style.display = shown ? 'none' : 'block';
+  });
+})();
+</script>
+<!--i18n--><style>.nav ul{flex-wrap:wrap;gap:.3rem 1.2rem}.nav-mark{white-space:nowrap}.wordmark,.nav-mark,.logo{font-family:"Jacquard 24",Georgia,serif}</style><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.langs a');if(a)try{localStorage.setItem('lang',a.getAttribute('data-l'))}catch(x){}})</script><!--/i18n--></body>
+</html>

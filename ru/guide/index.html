@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руководство игрока | Mount &amp; Craft</title>
+<meta name="description" content="Как играть в Mount &amp; Craft: управление, ваш отряд, инвентарь компаньонов, бой, кампания, королевства, наместники, осады, семья, вера, земля и море.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Jacquard+24&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #12161a; --stone: #1c2227; --stone-hi: #262e35; --line: #34404a;
+  --parch: #eadfc4; --parch-dim: #b7b09a; --scroll: #d9c9a0; --ink: #1e1810;
+  --banner: #c23a2f; --banner-dk: #8f2a22; --banner-lt: #ee8378; --brass: #d8a93f;
+  --f-display: "Jacquard 24", "Pirata One", Georgia, serif;
+  --f-body: "Alegreya", Georgia, "Times New Roman", serif;
+  --f-pixel: "Silkscreen", "Courier New", monospace;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--night); color: var(--parch); font: 18px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--brass); }
+a:hover { color: var(--parch); }
+img { max-width: 100%; display: block; }
+
+/* header, as on the wiki */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(18,22,26,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1180px; margin: 0 auto; padding: 14px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { font-family: var(--f-display); font-size: 28px; line-height: 1; color: var(--parch); text-decoration: none; white-space: nowrap; }
+.logo b { color: var(--brass); font-weight: 400; }
+.top nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+.top nav a { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--parch); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--brass); }
+
+/* title */
+.hero { max-width: 1180px; margin: 0 auto; padding: 56px var(--gutter) 28px; }
+.eyebrow { display: inline-block; font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: var(--brass); padding: 6px 12px; border: 2px solid var(--ink); }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(52px, 9vw, 96px); line-height: .95; margin: 18px 0 14px; }
+.lede { max-width: 720px; font-size: 20px; color: var(--parch-dim); margin: 0; }
+.lede strong { color: var(--parch); }
+
+/* layout: contents beside the chapters */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter) 80px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
+.toc { position: sticky; top: 88px; max-height: calc(100vh - 110px); overflow: auto; padding-right: 6px; }
+.toc h2 { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--parch-dim); margin: 0 0 10px; font-weight: 400; }
+.find { width: 100%; font: 16px var(--f-body); color: var(--parch); background: var(--stone); border: 1px solid var(--line); padding: 9px 12px; margin-bottom: 14px; }
+.find:focus { outline: 2px solid var(--brass); outline-offset: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; padding: 5px 0 5px 12px; border-left: 2px solid var(--line); color: var(--parch-dim); text-decoration: none; font-size: 16px; }
+.toc li a:hover { color: var(--parch); border-color: var(--parch-dim); }
+.toc li a.on { color: var(--brass); border-color: var(--brass); }
+.toc .none { display: none; color: var(--parch-dim); font-size: 15px; margin: 8px 0 0; }
+
+/* chapters */
+.ch { border-top: 1px solid var(--line); padding: 40px 0 8px; }
+.ch:first-child { border-top: 0; padding-top: 0; }
+.ch > .label { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--banner-lt); margin: 0 0 6px; }
+.ch h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(36px, 5vw, 52px); line-height: 1; margin: 0 0 14px; }
+.ch h3 { font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: 1.1; margin: 28px 0 8px; color: var(--scroll); }
+.ch p { margin: 0 0 14px; }
+.ch ul { margin: 0 0 16px; padding-left: 22px; }
+.ch li { margin: 4px 0; }
+.ch li::marker { color: var(--brass); }
+.dim { color: var(--parch-dim); }
+code { font-family: var(--f-pixel); font-size: .72em; letter-spacing: .02em; background: var(--stone-hi); border: 1px solid var(--line); padding: 2px 6px; color: var(--scroll); white-space: nowrap; }
+
+figure { margin: 22px 0 24px; border: 1px solid var(--line); background: var(--stone); }
+figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; image-rendering: auto; }
+figcaption { padding: 10px 14px; font-size: 15px; color: var(--parch-dim); }
+
+.trees figure { margin: 14px 0; }
+.trees figure img { aspect-ratio: 1280 / 672; object-fit: contain; background: #e8d9b5; }
+.trees.tabs figure { display: none; margin-top: 0; border-top: 0; }
+.trees.tabs figure.on { display: block; }
+.tabbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.tabbar button { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--parch); background: var(--stone); border: 1px solid var(--line); padding: 9px 12px; cursor: pointer; }
+.tabbar button:hover { border-color: var(--parch-dim); }
+.tabbar button[aria-selected="true"] { color: var(--ink); background: var(--brass); border-color: var(--ink); }
+.tabbar button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 8px 0 18px; }
+.card { background: var(--stone); border: 1px solid var(--line); padding: 16px 18px; }
+.card h4 { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: 1.1; margin: 0 0 6px; color: var(--parch); }
+.card p { margin: 0; font-size: 16px; color: var(--parch-dim); }
+
+.tip { border-left: 4px solid var(--banner); background: var(--stone); padding: 12px 16px; margin: 18px 0; font-size: 17px; }
+.tip b { font-family: var(--f-pixel); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--banner-lt); font-weight: 400; display: block; margin-bottom: 2px; }
+
+/* controls */
+.keys { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 17px; }
+.keys td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.keys td:first-child { width: 120px; white-space: nowrap; }
+kbd { display: inline-block; min-width: 30px; text-align: center; font-family: var(--f-pixel); font-size: 13px; color: var(--ink); background: var(--scroll); border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink-dim, #4a3f2c); padding: 3px 7px 2px; margin: 0 2px 3px 0; }
+
+.steps { counter-reset: s; list-style: none; padding: 0 !important; }
+.steps li { counter-increment: s; position: relative; padding-left: 44px; margin: 10px 0 !important; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; display: grid; place-items: center; font-family: var(--f-pixel); font-size: 13px; color: var(--ink); background: var(--brass); border: 2px solid var(--ink); }
+
+.foot { border-top: 1px solid var(--line); }
+.foot-in { max-width: 1180px; margin: 0 auto; padding: 24px var(--gutter) 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--parch-dim); }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 960px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); background: var(--stone); padding: 14px 16px; }
+  .toc ol { columns: 2; column-gap: 18px; }
+  .hero { padding-top: 36px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  .top nav { gap: 12px; }
+  .top nav a.wide { display: none; }
+  .toc ol { columns: 1; }
+  .keys td:first-child { width: 96px; }
+}
+</style>
+<!--i18n--><link rel="alternate" hreflang="en" href="https://mountandcraft.com/guide"><link rel="alternate" hreflang="de" href="https://mountandcraft.com/de/guide"><link rel="alternate" hreflang="es" href="https://mountandcraft.com/es/guide"><link rel="alternate" hreflang="fr" href="https://mountandcraft.com/fr/guide"><link rel="alternate" hreflang="it" href="https://mountandcraft.com/it/guide"><link rel="alternate" hreflang="pt-BR" href="https://mountandcraft.com/pt-br/guide"><link rel="alternate" hreflang="pt-PT" href="https://mountandcraft.com/pt/guide"><link rel="alternate" hreflang="ru" href="https://mountandcraft.com/ru/guide"><link rel="alternate" hreflang="tr" href="https://mountandcraft.com/tr/guide"><link rel="alternate" hreflang="ar" href="https://mountandcraft.com/ar/guide"><link rel="alternate" hreflang="x-default" href="https://mountandcraft.com/guide"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=PT+Mono&display=swap"><style>.langs{position:relative;font:700 1rem/1.3 Alegreya,Georgia,serif}.langs summary{cursor:pointer;list-style:none;padding:.35rem .9rem;border:2px solid #34404a;color:#eadfc4}.langs summary::-webkit-details-marker{display:none}.langs ul{display:block!important;position:absolute;inset-inline-start:0;top:calc(100% + 4px);z-index:20;margin:0;padding:.3rem 0!important;list-style:none;background:#1c2227;border:2px solid #34404a;min-width:12.5rem}.langs li{margin:0!important}.langs li a{display:block;padding:.45rem .9rem!important;border:0!important;color:#eadfc4!important;text-decoration:none;font:inherit!important}.langs li a:hover,.langs li a[aria-current]{background:#262e35!important;color:#d8a93f!important}.langbar .langs ul{inset-inline:auto 0}.langbar{display:flex;justify-content:flex-end;padding:.6rem 1rem 0}</style><!--/i18n--></head>
+<body id="top"><!--i18n--><div class="langbar"><details class="langs"><summary><span aria-hidden="true">&#127760; </span>Русский</summary><ul><li><a href="/guide" lang="en" data-l="en">English</a></li><li><a href="/de/guide" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/guide" lang="es" data-l="es">Español</a></li><li><a href="/fr/guide" lang="fr" data-l="fr">Français</a></li><li><a href="/it/guide" lang="it" data-l="it">Italiano</a></li><li><a href="/pt-br/guide" lang="pt-BR" data-l="pt-br">Português (Brasil)</a></li><li><a href="/pt/guide" lang="pt-PT" data-l="pt">Português (Portugal)</a></li><li><a href="/ru/guide" lang="ru" data-l="ru" aria-current="true">Русский</a></li><li><a href="/tr/guide" lang="tr" data-l="tr">Türkçe</a></li><li><a href="/ar/guide" lang="ar" data-l="ar">العربية</a></li></ul></details></div><!--/i18n-->
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/ru/">Mount <b>&amp;</b> Craft</a>
+    <nav aria-label="Сайт">
+      <a href="/ru/">Главная</a>
+      <a class="wide" href="/ru/#install">Установка</a>
+      <a href="/ru/wiki">Вики</a>
+      <a href="/ru/guide" aria-current="page">Руководство</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="eyebrow">Руководство игрока · версия 1.3.2</span>
+  <h1>Будьте готовы к пути.</h1>
+  <p class="lede">Всё, что нужно, чтобы из <strong>одинокого всадника с мечом</strong> стать лордом с армией, семьёй и собственной землёй: управление, ваш отряд, сражения, кампания, королевства, осады, брак, вера, строительство и море.</p>
+</section>
+
+<div class="wrap">
+  <aside class="toc" aria-label="Содержание">
+    <h2>Содержание</h2>
+    <input class="find" type="search" placeholder="Найти тему..." aria-label="Найти тему" id="find">
+    <ol id="toc"></ol>
+    <p class="none" id="none">Ничего не найдено. Попробуйте «осада», «брак» или «карта».</p>
+  </aside>
+
+  <main id="guide">
+
+    <section class="ch" id="start" data-title="Начало игры">
+      <p class="label"></p>
+      <h2>Начало игры</h2>
+      <p>Mount &amp; Craft — это сборка модов для Java Edition. Установите её в Windows через <a href="/ru/#launcher">лаунчер Mount &amp; Craft</a> (см. <a href="/ru/#install">Как установить</a>) и всегда запускайте Minecraft из сборки, чтобы ваша версия совпадала с версией сервера.</p>
+      <ol class="steps">
+        <li><strong>Создайте персонажа.</strong> Выберите происхождение, культуру и веру. От них зависит, где вы начнёте, какие народы вам доверяют и в каких храмах вы можете молиться. Ваш народ также даёт небольшое преимущество, например более сильную стрельбу из лука или более быстрых лошадей.</li>
+        <li><strong>Изучите лист персонажа.</strong> Нажмите <kbd>C</kbd>. У героя четыре характеристики (Сила, Ловкость, Интеллект, Харизма), навыки и владение оружием, а на каждом уровне он получает очки для распределения.</li>
+        <li><strong>Найдите город.</strong> Подойдите к поселению и откройте его меню. В городах есть рынки, таверны, зал лорда, арена, осадные инженеры и многое другое.</li>
+        <li><strong>Соберите первых бойцов.</strong> Наймите новобранцев и одного-двух компаньонов, а затем отправляйтесь в путь и сразитесь с противником по силам.</li>
+      </ol>
+      <div class="tip"><b>Совет</b>В любой момент нажмите <kbd>N</kbd>, чтобы открыть журнал заданий и руководство в игре, и <kbd>B</kbd> — для заметок: журнал игры, персонажи, места и фракции, которые вы встретили.</div>
+    </section>
+
+    <section class="ch" id="controls" data-title="Управление">
+      <p class="label"></p>
+      <h2>Управление</h2>
+      <p>Это клавиши по умолчанию. Все их можно изменить в меню <em>Настройки → Управление</em>, в группе Mount &amp; Craft.</p>
+      <table class="keys">
+        <tr><td><kbd>P</kbd></td><td>Отряд: ваши войска, повышения и компаньоны</td></tr>
+        <tr><td><kbd>C</kbd></td><td>Лист персонажа</td></tr>
+        <tr><td><kbd>E</kbd></td><td>Инвентарь; кнопка <strong>Отряд</strong> открывает инвентарь компаньонов</td></tr>
+        <tr><td><kbd>M</kbd></td><td>Карта мира Кальрадии</td></tr>
+        <tr><td><kbd>F10</kbd></td><td>Подробная карта: земли вокруг вас вблизи</td></tr>
+        <tr><td><kbd>V</kbd></td><td>Показать или скрыть мини-карту окрестностей</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Меню земли: занять землю, строить и нанимать рабочих</td></tr>
+        <tr><td><kbd>K</kbd></td><td>Увидеть свою землю сверху и разместить постройки</td></tr>
+        <tr><td><kbd>N</kbd></td><td>Журнал заданий и руководство</td></tr>
+        <tr><td><kbd>B</kbd></td><td>Заметки: журнал игры, персонажи, места, фракции</td></tr>
+        <tr><td><kbd>F6</kbd> <kbd>F7</kbd> <kbd>F8</kbd></td><td>Приказы войскам: за мной, держать позицию, в атаку</td></tr>
+        <tr><td><kbd>Alt</kbd> <kbd>1-4</kbd></td><td>Удерживайте Alt и выберите, кто слушает приказы: все, пехота, лучники или конница</td></tr>
+        <tr><td><kbd>0</kbd></td><td>Войска строятся перед вами; нажмите ещё раз для следующего построения</td></tr>
+        <tr><td><kbd>F9</kbd></td><td>Планировщик построений</td></tr>
+        <tr><td><kbd>J</kbd></td><td>Всадники спешиваются или садятся в седло</td></tr>
+        <tr><td><kbd>G</kbd></td><td>Пинок, чтобы сбить защиту врага</td></tr>
+        <tr><td><kbd>O</kbd></td><td>Меню сражения во время боя, в том числе отступление</td></tr>
+      </table>
+      <p class="dim">Для боя есть ещё клавиши на каждое направление удара, на укол и на таранный удар копьём; ищите их в той же группе управления.</p>
+    </section>
+
+    <section class="ch" id="warband" data-title="Ваш отряд">
+      <p class="label"></p>
+      <h2>Ваш отряд</h2>
+      <p>Одинокого героя сомнут. Ваша сила — отряд, который вы ведёте: солдаты, которых вы нанимаете, обучаете и которым платите.</p>
+      <figure><img src="/guide/img/warband-battle.jpg" alt="Солдаты в кольчугах, со щитами и копьями сражаются на улице деревни" loading="lazy" width="1280" height="674"><figcaption>Ваш отряд в гуще уличного боя. У каждой культуры свои солдаты: от простых новобранцев до отборных всадников.</figcaption></figure>
+      <div class="cards">
+        <div class="card"><h4>Набор</h4><p>Нанимайте людей в поселениях. У каждой культуры свои солдаты, своё снаряжение и свой стиль боя.</p></div>
+        <div class="card"><h4>Повышение</h4><p>Солдаты получают опыт в сражениях. На экране отряда (<kbd>P</kbd>) повышайте их по дереву войск: пехота, лучники или конница.</p></div>
+        <div class="card"><h4>Жалованье</h4><p>Жалованье платят каждую неделю. Если не платить людям, часть из них дезертирует.</p></div>
+        <div class="card"><h4>Приказы</h4><p>Командуйте клавишами <kbd>F6</kbd> (за мной), <kbd>F7</kbd> (держать) и <kbd>F8</kbd> (в атаку). Если войска следуют за вами, они идут вместе с вами по карте.</p></div>
+      </div>
+      <h3>Деревья войск</h3>
+      <p>У каждой культуры своё дерево. Число в скобках — уровень бойца, а серое имя рядом с конным бойцом — его лошадь. Откройте экран отряда (<kbd>P</kbd>) и нажмите на бойца, чтобы увидеть всю его ветку повышений.</p>
+      <div class="trees" id="trees">
+        <figure class="tree" id="tree-swadia" data-label="Свадия"><img src="/guide/img/troops-swadia.png" alt="Дерево войск Королевства Свадия с уровнем и типом каждого бойца" loading="lazy" width="1280" height="672"><figcaption>Королевство Свадия</figcaption></figure>
+        <figure class="tree" id="tree-vaegirs" data-label="Вегиры"><img src="/guide/img/troops-vaegirs.png" alt="Дерево войск Королевства Вегиров с уровнем и типом каждого бойца" loading="lazy" width="1280" height="672"><figcaption>Королевство Вегиров</figcaption></figure>
+        <figure class="tree" id="tree-khergit" data-label="Хергиты"><img src="/guide/img/troops-khergit.png" alt="Дерево войск Хергитского ханства с уровнем и типом каждого бойца" loading="lazy" width="1280" height="672"><figcaption>Хергитское ханство</figcaption></figure>
+        <figure class="tree" id="tree-nords" data-label="Норды"><img src="/guide/img/troops-nords.png" alt="Дерево войск Королевства Нордов с уровнем и типом каждого бойца" loading="lazy" width="1280" height="672"><figcaption>Королевство Нордов</figcaption></figure>
+        <figure class="tree" id="tree-rhodoks" data-label="Родоки"><img src="/guide/img/troops-rhodoks.png" alt="Дерево войск Королевства Родоков с уровнем и типом каждого бойца" loading="lazy" width="1280" height="672"><figcaption>Королевство Родоков</figcaption></figure>
+        <figure class="tree" id="tree-sarranid" data-label="Сарраниды"><img src="/guide/img/troops-sarranid.png" alt="Дерево войск Сарранидского султаната с уровнем и типом каждого бойца" loading="lazy" width="1280" height="672"><figcaption>Сарранидский султанат</figcaption></figure>
+        <figure class="tree" id="tree-zendar" data-label="Зендар"><img src="/guide/img/troops-zendar.png" alt="Дерево войск Торговой республики Зендар с уровнем и типом каждого бойца" loading="lazy" width="1280" height="672"><figcaption>Торговая республика Зендар</figcaption></figure>
+      </div>
+      <p>Ещё у восьми народов есть свои солдаты: дарши, кальрадои, ваккены, гундами, геройцы, джавваль, лян и йехудиты. Их можно набирать везде, где живёт их народ.</p>
+      <div class="tip"><b>Как читать дерево</b>Чем выше, тем больше ветвей у дерева. При повышении выберите нужную: пехоту, чтобы держать строй, лучников или арбалетчиков, чтобы проредить врага, конницу, чтобы его смять. Хергиты опираются на конных лучников, а у Зендара для конницы есть второй корень — караванная охрана.</div>
+      <h3>Компаньоны</h3>
+      <p>Шестнадцать героев странствуют по тавернам Кальрадии и проводят в каждом городе неделю. Поговорите с одним из них, заплатите, и он пойдёт с вами. Компаньоны не погибают в бою: их ранят, они отступают и поправляются. Вам встретятся и странники, в каждом мире разные, со своей историей и ремеслом: хирург, разведчик, инженер, торговец, наставник, тактик или боец. Их можно держать не больше шести.</p>
+      <ul>
+        <li><strong>Обучайте их.</strong> Поговорите с компаньоном на экране отряда, чтобы распределить очки характеристик, навыков и оружия, когда он повышает уровень.</li>
+        <li><strong>Снаряжайте их</strong> через их собственный инвентарь: нажмите <kbd>E</kbd>, затем <strong>Отряд</strong>. См. <a href="#packs">Инвентарь компаньонов</a>.</li>
+        <li><strong>Дайте им новое имя</strong> или, когда будете править королевством и сможете жаловать земли, <strong>сделайте одного из них лордом</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="packs" data-title="Инвентарь компаньонов">
+      <p class="label"></p>
+      <h2>Инвентарь компаньонов</h2>
+      <p>У каждого компаньона своё снаряжение и свой мешок. Откройте его из своего инвентаря и перекладывайте вещи, как в сундуке.</p>
+      <figure><img src="/guide/img/companions.jpg" alt="Инвентарь компаньона: ячейки снаряжения, фигура компаньона, мешок и инвентарь игрока" loading="lazy" width="1280" height="720"><figcaption>Инвентарь леди Анны: слева её снаряжение рядом с фигурой, справа мешок, внизу ваш инвентарь.</figcaption></figure>
+      <h3>Как открыть</h3>
+      <ol class="steps">
+        <li>Нажмите <kbd>E</kbd>, чтобы открыть свой инвентарь.</li>
+        <li>Нажмите кнопку <strong>Отряд</strong> рядом с кнопкой лошади над вашим инвентарём.</li>
+        <li>Откроется инвентарь первого компаньона. Кнопки <strong>&lt;</strong> и <strong>&gt;</strong> переключают на следующего и предыдущего, а <strong>Назад</strong> возвращает к вашему инвентарю.</li>
+      </ol>
+      <h3>Что в нём помещается</h3>
+      <table class="keys">
+        <tr><td>Оружие</td><td>Оружие в руке</td></tr>
+        <tr><td>Щит</td><td>Щит или предмет для второй руки</td></tr>
+        <tr><td>Шлем</td><td>Головной убор</td></tr>
+        <tr><td>Доспех</td><td>Кольчуга, латы, стёганка или одеяние</td></tr>
+        <tr><td>Сапоги</td><td>Обувь</td></tr>
+        <tr><td>Мешок</td><td>20 ячеек для всего остального: еда, стрелы, запасное снаряжение, добыча</td></tr>
+      </table>
+      <ul>
+        <li><strong>Нажмите</strong> на предмет, чтобы взять его, и на ячейку, чтобы положить. <strong>Shift + щелчок</strong> перекладывает сразу: от вас в мешок (или в подходящую пустую ячейку снаряжения) либо обратно к вам.</li>
+        <li>Ячейка снаряжения принимает <strong>один подходящий предмет из Mount &amp; Craft</strong>. Яблоко — не шлем, и ячейка его не примет.</li>
+        <li>Что вы положите в ячейку оружия, тем компаньон и сражается. Смените лук на меч, и лучник станет мечником.</li>
+      </ul>
+      <h3>Чей инвентарь</h3>
+      <p>Все в отряде, кем вы можете управлять: <strong>сначала супруг или супруга</strong>, затем <strong>ваши взрослые дети</strong> и родня, затем <strong>нанятые компаньоны</strong> по имени. Обычные солдаты сохраняют снаряжение своего типа.</p>
+      <h3>В седле</h3>
+      <p>Верхом <kbd>E</kbd> открывает инвентарь лошади, а не ваш. В нём та же кнопка <strong>Отряд</strong>, справа от панели лошади, и мешки компаньонов открываются, пока они идут с вами.</p>
+      <figure><img src="/guide/img/riding.jpg" alt="Инвентарь компаньона, открытый верхом, с морковью в её мешке" loading="lazy" width="1280" height="720"><figcaption>Открыто из седла: морковь переложена в её мешок через Shift + щелчок, пока она идёт с вами.</figcaption></figure>
+      <div class="tip"><b>Если не открывается</b>Компаньон должен быть <strong>рядом с вами</strong>, <strong>здоров</strong> после любых ран и <strong>вне сражения</strong>. Мешок раненого компаньона снова откроется, как только он встанет на ноги.</div>
+      <p class="dim">Мешок остаётся у хозяина: если отправить супруга или сына домой, всё, что они несли, сохранится до следующего похода с вами.</p>
+    </section>
+
+    <section class="ch" id="combat" data-title="Бой">
+      <p class="label"></p>
+      <h2>Бой</h2>
+      <p>В бою важны направления, как в Mount &amp; Blade. Выберите удар (слева, справа, сверху или укол) и следите, какую сторону прикрывает враг.</p>
+      <ul>
+        <li><strong>Следите за замахом.</strong> Солдаты замахиваются перед ударом, поэтому вы видите удар заранее и можете закрыться.</li>
+        <li><strong>Сбейте защиту</strong> пинком (<kbd>G</kbd>) и бейте, пока враг не опомнился.</li>
+        <li><strong>Верхом.</strong> Мчитесь с копьём и на галопе опустите его для сокрушительного удара либо рубите мечом с седла.</li>
+        <li><strong>Стрельба.</strong> Луки, арбалеты и метательное оружие наносят больше урона в голову.</li>
+      </ul>
+      <h3>Полевые сражения</h3>
+      <p>Встретив враждебный отряд, вы начинаете сражение на отдельном поле. Ваши люди встают рядом с вами, подкрепления приходят волнами. Нажмите <kbd>O</kbd>, чтобы открыть меню сражения, в том числе отступить. Побеждённых врагов можно взять в плен, а хороший хирург может спасти ваших павших.</p>
+      <ul>
+        <li><strong>Потеряли сознание?</strong> Пока ваши люди сражаются, вы можете командовать ими сверху, почти как в стратегии. В первый раз короткое обучение покажет, как это делать.</li>
+        <li><strong>Раны.</strong> Останавливайте кровь бинтом и лечите травмы травяной припаркой. Остальное вылечит врач в городе.</li>
+        <li><strong>Павшие.</strong> Мёртвые какое-то время лежат там, где упали. Если погибнете вы, ваше тело хранит всё, что вы несли, пока его кто-нибудь не обыщет, так что поспешите назад.</li>
+      </ul>
+      <div class="tip"><b>Совет</b>Отдайте приказ атаковать (<kbd>F8</kbd>), когда хотите, чтобы ваши люди сошлись с врагом. По приказу «за мной» они остаются рядом, и лучники выбивают их, пока они ждут.</div>
+    </section>
+
+    <section class="ch" id="capture" data-title="Плен, темница и спасение">
+      <p class="label"></p>
+      <h2>Плен, темница и спасение</h2>
+      <p>Проигранное сражение — ещё не конец. Вас берут в плен, и выход есть всегда.</p>
+      <h3>В темнице</h3>
+      <p>Вы приходите в себя в камере с одной отмычкой. Ваши вещи заперты в сундуке в караульной.</p>
+      <ul>
+        <li><strong>Вскройте замок.</strong> Двигайте отмычку мышью и поворачивайте замок клавишами <kbd>A</kbd>, <kbd>D</kbd> или щелчком. Рядом с нужным местом он поворачивается дальше. Если давить слишком долго, отмычка сломается.</li>
+        <li><strong>Украдите ключ.</strong> Присядьте у решётки и снимите его с проходящего стражника.</li>
+        <li><strong>Осмотрите заднюю стену.</strong> В некоторых темницах за расшатанными камнями скрыт старый ход.</li>
+        <li><strong>Не попадайтесь на глаза.</strong> Крадитесь, держитесь в темноте и за спиной у стражи. Глаз на экране открывается, когда вас замечают.</li>
+        <li><strong>Или ждите.</strong> Отсидите срок или заплатите за свободу.</li>
+      </ul>
+      <h3>В лагере бандитов</h3>
+      <p>Бандиты запирают вас в деревянной клетке, а снаряжение держат в сундуке у восточного шатра. Вскройте замок ночью, когда спят все, кроме одного часового. Можно также сломать две перекладины, вызвать главаря на поединок или заплатить. Цена падает каждый день, а через пять дней они махнут на вас рукой.</p>
+      <h3>В плену у другого игрока</h3>
+      <p>Проиграв сражение игроку, вы идёте за ним на верёвке. Заплатите выкуп, дайте слово или перережьте верёвку и бегите. Если пленника взяли вы, нажмите на него правой кнопкой, чтобы назвать цену или отпустить.</p>
+      <h3>Освобождение других</h3>
+      <p>Сделайте отмычку из двух железных самородков и палки, придите в темницу и откройте камеру пленного дворянина или игрока. Проведите его незамеченным к южным воротам или отбейте ключи у стражи. Освобождённый дворянин станет относиться к вам лучше. Если вас увидят, за вашу голову назначат награду.</p>
+    </section>
+
+    <section class="ch" id="campaign" data-title="Кампания">
+      <p class="label"></p>
+      <h2>Кампания</h2>
+      <p>Кальрадия живёт и без вас: лорды ходят в походы, караваны торгуют, бандиты грабят, войны начинаются и заканчиваются.</p>
+      <figure><img src="/guide/img/map.jpg" alt="Карта мира Кальрадии с цветными королевствами и названиями городов" loading="lazy" width="1280" height="720"><figcaption>Карта мира (<kbd>M</kbd>): все города, замки и деревни, королевства и их войны. Нажмите на дворянина или поселение, чтобы узнать больше. Нажмите <kbd>F10</kbd>, чтобы открыть подробную карту.</figcaption></figure>
+      <div class="cards">
+        <div class="card"><h4>Календарь</h4><p>У кампании свои дни, недели и годы. По ним идут жалованье, рента и семейная жизнь.</p></div>
+        <div class="card"><h4>Времена года</h4><p>Зимой армии и корабли движутся медленнее, урожай беднее, а еда дороже. Осенью еда дешевеет.</p></div>
+        <div class="card"><h4>Логова чудовищ</h4><p>В глуши скрыты склепы, паучьи логова, волчьи норы и другие убежища. Очистите одно ради сокровищ, и его чудовища какое-то время не появятся.</p></div>
+        <div class="card"><h4>Лорды</h4><p>Беседуйте, выполняйте поручения и устраивайте пиры, чтобы завоевать их дружбу. За один день отношение лорда к вам может вырасти лишь до предела.</p></div>
+        <div class="card"><h4>Караваны</h4><p>Купцы ездят между городами, а где позволяет берег — плывут морем. Охраняйте их или грабьте и наживайте врагов.</p></div>
+        <div class="card"><h4>Шахты</h4><p>Шахты отмечены на карте: в них можно исследовать штольни, добывать руду, а иногда встретить бандитов или нежить.</p></div>
+        <div class="card"><h4>Деревни</h4><p>Деревни кормят свои города. Напав на деревню, выбирайте: забрать, что сможете, или сжечь её дотла.</p></div>
+        <div class="card"><h4>Турниры</h4><p>На городских аренах проходят турниры с затупленным оружием. Победа приносит золото и известность.</p></div>
+        <div class="card"><h4>Мини-карта</h4><p>Нажмите <kbd>V</kbd>, чтобы увидеть людей и места рядом с вами, или <kbd>F10</kbd> для подробной карты.</p></div>
+      </div>
+    </section>
+
+    <section class="ch" id="kingdoms" data-title="Королевства и владения">
+      <p class="label"></p>
+      <h2>Королевства и владения</h2>
+      <p>Карту делят шесть королевств: Свадия, Вегиры, Хергитское ханство, Норды, Родоки и Сарранидский султанат. Служите одному из них или основайте своё.</p>
+      <h3>Путь наверх</h3>
+      <ul>
+        <li><strong>Принесите присягу</strong> лорду и служите его королевству. Верные вассалы получают владения: замки, города и деревни.</li>
+        <li><strong>Основайте королевство.</strong> Имея свою землю, вы можете провозгласить державу, убедить лордов присоединиться и выбрать, как ею управлять. Держава, потерявшая последний город и замок, перестаёт существовать.</li>
+        <li><strong>Нарисуйте своё знамя.</strong> Став дворянином, откройте вкладку «Фракция» или введите <code>/warband banner</code> и раскрасьте его вручную. Оно развевается над вашей землёй и владениями, а некоторые ваши солдаты несут его с собой.</li>
+        <li><strong>Уходите со своей землёй.</strong> Покидая фракцию, вы сохраняете свои владения и можете провозгласить собственную державу.</li>
+        <li><strong>Наследник и регент.</strong> Монарх может назначить наследника, а также регента, который правит, пока наследник ещё ребёнок или правитель в плену.</li>
+        <li><strong>Маршал.</strong> Маршал или правитель королевства может приказать лордам атаковать, защищать или патрулировать.</li>
+        <li><strong>Кланы.</strong> С 10-го уровня основайте клан командой <code>/warband clan create &lt;name&gt;</code>, приглашайте игроков, давайте названия рангам и выберите знамя. Глава решает, за каким королевством идёт клан.</li>
+        <li><strong>Должности.</strong> <code>/warband job</code> показывает список: капитан, стражник, строитель, фермер, торговец и шахтёр. Каждая даёт настоящий результат.</li>
+      </ul>
+      <h3>Управление владениями</h3>
+      <ul>
+        <li><strong>Процветание, рента и налоги.</strong> Меню владения показывает его богатство. Процветающие места платят вам больше.</li>
+        <li><strong>Гарнизон и развитие.</strong> Оставьте войска для защиты и вкладывайте деньги в развитие.</li>
+        <li><strong>Архитектура.</strong> Владелец города или замка может перестроить его в стиле другой культуры.</li>
+        <li><strong>Волнения.</strong> Народ другой культуры или веры неспокоен под властью чужого лорда. Если ничего не делать, волнения перерастут в восстание, и мятежники начнут осаду.</li>
+        <li><strong>Наместники.</strong> Поставьте взрослого сына или дочь управлять владением. См. <a href="#governors">Наместники</a>.</li>
+        <li><strong>Переименуйте его.</strong> В меню вашего владения есть строка <strong>Переименовать</strong>. Новое имя видно на карте мира, мини-карте, над самим поселением и на его вывесках.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="governors" data-title="Наместники">
+      <p class="label"></p>
+      <h2>Наместники</h2>
+      <p>Владению лучше, когда им управляет ваша родная кровь. Поставьте взрослого сына или дочь, а после смены поколения — брата или сестру управлять вашим замком, городом или деревней, и польза будет каждый день.</p>
+      <h3>Назначение наместника</h3>
+      <ol class="steps">
+        <li><strong>Владейте им сами.</strong> Наместника можно поставить только во владение, записанное на вас.</li>
+        <li><strong>Нужен совершеннолетний.</strong> Сын, дочь, брат или сестра от 18 лет, <strong>которые не едут с вами</strong>. Если они в вашем отряде, сначала отправьте их домой.</li>
+        <li><strong>Откройте экран семьи</strong> и выберите <em>«Назначить сына ... наместником ...»</em>.</li>
+      </ol>
+      <p>Один наместник на владение и одно владение на наместника. В меню владения указано, кто им управляет и что это даёт.</p>
+      <h3>Что наместник даёт каждый день</h3>
+      <table class="keys">
+        <tr><td>Процветание</td><td><strong>+1</strong> в день и <strong>ещё +1</strong>, если наместник одарён Интеллектом</td></tr>
+        <tr><td>Рента</td><td><strong>+10%</strong> к тому, что платит вам владение, и <strong>+5%</strong> за каждое очко таланта Харизмы</td></tr>
+        <tr><td>Волнения</td><td>Растут на <strong>2 меньше</strong> в день или на <strong>4 меньше</strong>, если наместник той же культуры, что и народ</td></tr>
+      </table>
+      <div class="tip"><b>Как выбрать</b>Таланты даны ребёнку от рождения. Умного поставьте туда, где важно процветание, обаятельного — туда, где велика рента, а туда, где растут волнения, — наместника той же культуры, что и жители.</div>
+      <h3>Когда это заканчивается</h3>
+      <ul>
+        <li><strong>Отзовите их</strong> на экране семьи, и они вернутся домой. Пока наместник не отозван, он не может ехать с вами.</li>
+        <li><strong>Если вы потеряете владение</strong> из-за осады, пожалования или отказа от него, наместничество закончится.</li>
+        <li><strong>При смене поколения</strong> наследник, бывший наместником, становится главой дома, и эта должность заканчивается. Остальная семья сохраняет свои.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="sieges" data-title="Осады">
+      <p class="label"></p>
+      <h2>Осады</h2>
+      <p>Стены не падают от одной атаки. Осада — это целая кампания.</p>
+      <figure><img src="/guide/img/siege.jpg" alt="Деревянная осадная башня у стены замка" loading="lazy" width="1280" height="720"><figcaption>Осадная башня у стены, мост опущен.</figcaption></figure>
+      <ol class="steps">
+        <li><strong>Разбейте лагерь</strong> перед стенами и отрежьте город.</li>
+        <li><strong>Добудьте осадные орудия.</strong> Осадные инженеры в городах и замках продают и строят требушеты, катапульты, тараны и осадные башни. Ваша пехота собирает их на месте.</li>
+        <li><strong>Ломайте ворота.</strong> Ворота прочны, и полоса здоровья показывает, как они слабеют.</li>
+        <li><strong>Штурмуйте.</strong> Поднимайтесь по лестницам, подкатите башню к зубцам или выломайте ворота и ворвитесь внутрь.</li>
+      </ol>
+      <div class="tip"><b>Совет</b>Защитники могут сделать вылазку и лить горящее масло на атакующих. Берите достаточно людей и берите орудия.</div>
+      <p class="dim">На сервере осада идёт в реальном времени: день кампании длится 20 минут, и перемотать его нельзя. Пока все игроки, владеющие замком, отсутствуют, еда в нём не убывает.</p>
+    </section>
+
+    <section class="ch" id="family" data-title="Брак и семья">
+      <p class="label"></p>
+      <h2>Брак и семья</h2>
+      <p>Дом живёт дольше своего основателя. Вступите в брак, растите детей и решите, кто понесёт ваше имя дальше.</p>
+      <figure><img src="/guide/img/family.jpg" alt="Знатные дамы в длинных платьях и головных уборах разных культур" loading="lazy" width="1280" height="720"><figcaption>Знатные дамы Кальрадии, каждая в одежде своей культуры.</figcaption></figure>
+      <ul>
+        <li><strong>Ухаживание.</strong> Придите в зал лорда и поговорите с незамужней дамой или молодым лордом. Завоюйте их беседой, стихами и победами на турнирах, а затем договоритесь с их семьёй.</li>
+        <li><strong>Дети.</strong> Семейный год проходит за двенадцать дней кампании. Дети перенимают культуру и веру одного из родителей и становятся совершеннолетними в восемнадцать.</li>
+        <li><strong>Возраст.</strong> На сервере ваш персонаж стареет, только пока вы играете.</li>
+        <li><strong>Супруг рядом с вами.</strong> Попросите супруга или супругу в их родном зале вступить в отряд. Они сражаются, обучаются и снаряжаются как компаньоны.</li>
+        <li><strong>Взрослые дети.</strong> Совершеннолетние сыновья и дочери могут ехать с вами как компаньоны (<a href="#packs">со своим инвентарём</a>) или <a href="#governors">управлять вашими владениями</a>.</li>
+        <li><strong>Наследование.</strong> Старость приходит ко всем. После смерти вы играете за взрослого сына или дочь, брата или сестру либо овдовевшего супруга. Без взрослого наследника вы начинаете заново новым персонажем и с пустыми руками.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="faith" data-title="Вера и культура">
+      <p class="label"></p>
+      <h2>Вера и культура</h2>
+      <p>У каждого человека, города и королевства есть культура и вера, и они важны.</p>
+      <figure><img src="/guide/img/faith.jpg" alt="Зороастрийский храм огня с купольным павильоном, прудами и кипарисами" loading="lazy" width="1280" height="720"><figcaption>Зороастрийский храм огня; такие стоят в городах дарши.</figcaption></figure>
+      <ul>
+        <li><strong>Храмы.</strong> Молитесь и делайте пожертвования в святых местах своей веры. Молитва раз в неделю даёт благословение на три дня.</li>
+        <li><strong>Обращение.</strong> Сменить веру можно в храме. Убедите дворян принять вашу или введите в королевстве государственную религию указом или голосованием.</li>
+        <li><strong>Волнения.</strong> Правление народом другой веры или культуры рождает волнения; помогают хорошее управление, гарнизон и наместник их культуры.</li>
+        <li><strong>Дарши.</strong> Народ, вдохновлённый Персией, со своим деревом войск, своей тактикой боя и зороастрийской верой.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="land" data-title="Земля и строительство">
+      <p class="label"></p>
+      <h2>Земля и строительство</h2>
+      <p>Цвета на карте мира — это территория королевств. Внутри неё вы покупаете участок у королевства. Всё, что за её пределами, — дикие земли, и их можно занять.</p>
+      <ol class="steps">
+        <li><strong>Займите землю.</strong> Встаньте на неё, нажмите <kbd>L</kbd> и выберите занять её. Это стоит 64 дерева и 32 камня, деньги не нужны. Бревно считается за 4 дерева, так что хватит 16 брёвен.</li>
+        <li><strong>Сделайте её своей.</strong> Вы получаете участок 49 на 49 блоков со своим знаменем, где никто другой не может строить или ломать. Можно держать до трёх участков.</li>
+        <li><strong>Основайте деревню.</strong> Её жители разделяют вашу культуру и веру. Наймите рабочих, нажмите <kbd>K</kbd>, чтобы увидеть землю сверху, и разместите постройки, которые они возведут.</li>
+        <li><strong>Растите.</strong> Прокладывайте дороги и мосты. Деревня считается землёй, поэтому вы можете провозгласить королевство. Деревня в диких землях может даже стать замком и столицей вашей собственной фракции.</li>
+      </ol>
+    </section>
+
+    <section class="ch" id="sea" data-title="На море">
+      <p class="label"></p>
+      <h2>На море</h2>
+      <p>Берега Кальрадии полны жизни: в прибрежных городах есть верфи, где продают корабли, лорды и купцы ходят между портами, а налётчики нападают в море.</p>
+      <figure><img src="/guide/img/sea.jpg" alt="Только что спущенный на воду корабль у верфи и её волнолома" loading="lazy" width="1280" height="720"><figcaption>Корабль, спущенный на воду верфью прибрежного города.</figcaption></figure>
+      <ul>
+        <li><strong>Торговые корабли.</strong> Окликните корабль, чтобы торговать, охранять его или потребовать пошлину. Можно также взять его на абордаж и забрать себе.</li>
+        <li><strong>Пиратские гавани.</strong> Налётчики выходят из скрытых бухт. Рядом с ними корабли в большей опасности. Заплатите за безопасный проход или очистите гавань.</li>
+      </ul>
+      <p class="dim">Корабли добавляет мод <em>Small Ships</em>, он входит в сборку.</p>
+    </section>
+
+    <section class="ch" id="help" data-title="Помощь">
+      <p class="label"></p>
+      <h2>Помощь</h2>
+      <p>Застряли или нашли ошибку? Загляните в <a href="/ru/wiki">вики</a>, спросите в нашем Discord (кнопка <a href="/ru/">Наш Discord</a> на главной странице) или прочтите руководство в игре клавишей <kbd>N</kbd>. Обновляйте игру (лаунчер Mount &amp; Craft предлагает каждую новую версию при запуске), иначе сервер вас не пустит.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>Руководство игрока Mount &amp; Craft для версии 1.3.2.</span>
+    <a href="#top" onclick="window.scrollTo({top:0});return false;">Наверх</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.ch'));
+  var toc = document.getElementById('toc'), none = document.getElementById('none'), find = document.getElementById('find');
+  chapters.forEach(function (c, i) { var l = c.querySelector('.label'); if (l) l.textContent = 'Глава ' + (i + 1); });
+  var links = chapters.map(function (c) {
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#' + c.id; a.textContent = c.getAttribute('data-title'); li.appendChild(a); toc.appendChild(li); return a;
+  });
+  // the chapter being read is marked in the contents
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    chapters.forEach(function (c) { io.observe(c); });
+  }
+  // troop trees: one kingdom at a time (all are shown stacked if scripts are off)
+  var trees = document.getElementById('trees');
+  if (trees) {
+    var figs = Array.prototype.slice.call(trees.querySelectorAll('figure.tree')), bar = document.createElement('div'), btns = [];
+    bar.className = 'tabbar'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Королевство');
+    function show(i, focus) {
+      figs.forEach(function (f, j) { f.classList.toggle('on', i === j); btns[j].setAttribute('aria-selected', i === j); btns[j].tabIndex = i === j ? 0 : -1; });
+      if (focus) btns[i].focus();
+    }
+    figs.forEach(function (f, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = f.getAttribute('data-label');
+      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); show((i + d + figs.length) % figs.length, true); }
+      });
+      btns.push(b); bar.appendChild(b); f.setAttribute('role', 'tabpanel'); f.querySelector('img').loading = 'eager';
+    });
+    trees.classList.add('tabs'); trees.insertBefore(bar, trees.firstChild); show(0);
+  }
+  // find a topic: chapters whose text holds every word typed
+  find.addEventListener('input', function () {
+    var words = find.value.toLocaleLowerCase(document.documentElement.lang).split(/\s+/).filter(Boolean), shown = 0;
+    chapters.forEach(function (c, i) {
+      var text = c.textContent.toLocaleLowerCase(document.documentElement.lang), hit = words.every(function (w) { return text.indexOf(w) >= 0; });
+      c.hidden = !hit; links[i].parentNode.hidden = !hit; if (hit) shown++;
+    });
+    none.style.display = shown ? 'none' : 'block';
+  });
+})();
+</script>
+<!--i18n--><style>.nav ul{flex-wrap:wrap;gap:.3rem 1.2rem}.nav-mark{white-space:nowrap}.wordmark,.nav-mark,.logo{font-family:"Jacquard 24",Georgia,serif}h2{font-size:clamp(1.6rem,3.4vw,2.5rem)}:root{--f-display:"Ruslan Display",Georgia,serif;--f-pixel:"PT Mono","Courier New",monospace}</style><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.langs a');if(a)try{localStorage.setItem('lang',a.getAttribute('data-l'))}catch(x){}})</script><!--/i18n--></body>
+</html>

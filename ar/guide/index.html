@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل اللاعب | Mount &amp; Craft</title>
+<meta name="description" content="كيف تلعب ⁦Mount &amp; Craft⁩: التحكم، وفرقتك الحربية، ومخزون الرفاق، والقتال، والحملة، والممالك، والحكام، والحصار، والعائلة، والدين، والأرض، والبحر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Jacquard+24&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #12161a; --stone: #1c2227; --stone-hi: #262e35; --line: #34404a;
+  --parch: #eadfc4; --parch-dim: #b7b09a; --scroll: #d9c9a0; --ink: #1e1810;
+  --banner: #c23a2f; --banner-dk: #8f2a22; --banner-lt: #ee8378; --brass: #d8a93f;
+  --f-display: "Jacquard 24", "Pirata One", Georgia, serif;
+  --f-body: "Alegreya", Georgia, "Times New Roman", serif;
+  --f-pixel: "Silkscreen", "Courier New", monospace;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--night); color: var(--parch); font: 18px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--brass); }
+a:hover { color: var(--parch); }
+img { max-width: 100%; display: block; }
+
+/* header, as on the wiki */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(18,22,26,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1180px; margin: 0 auto; padding: 14px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { font-family: var(--f-display); font-size: 28px; line-height: 1; color: var(--parch); text-decoration: none; white-space: nowrap; }
+.logo b { color: var(--brass); font-weight: 400; }
+.top nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+.top nav a { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--parch); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--brass); }
+
+/* title */
+.hero { max-width: 1180px; margin: 0 auto; padding: 56px var(--gutter) 28px; }
+.eyebrow { display: inline-block; font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: var(--brass); padding: 6px 12px; border: 2px solid var(--ink); }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(52px, 9vw, 96px); line-height: .95; margin: 18px 0 14px; }
+.lede { max-width: 720px; font-size: 20px; color: var(--parch-dim); margin: 0; }
+.lede strong { color: var(--parch); }
+
+/* layout: contents beside the chapters */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter) 80px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
+.toc { position: sticky; top: 88px; max-height: calc(100vh - 110px); overflow: auto; padding-right: 6px; }
+.toc h2 { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--parch-dim); margin: 0 0 10px; font-weight: 400; }
+.find { width: 100%; font: 16px var(--f-body); color: var(--parch); background: var(--stone); border: 1px solid var(--line); padding: 9px 12px; margin-bottom: 14px; }
+.find:focus { outline: 2px solid var(--brass); outline-offset: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; padding: 5px 0 5px 12px; border-left: 2px solid var(--line); color: var(--parch-dim); text-decoration: none; font-size: 16px; }
+.toc li a:hover { color: var(--parch); border-color: var(--parch-dim); }
+.toc li a.on { color: var(--brass); border-color: var(--brass); }
+.toc .none { display: none; color: var(--parch-dim); font-size: 15px; margin: 8px 0 0; }
+
+/* chapters */
+.ch { border-top: 1px solid var(--line); padding: 40px 0 8px; }
+.ch:first-child { border-top: 0; padding-top: 0; }
+.ch > .label { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--banner-lt); margin: 0 0 6px; }
+.ch h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(36px, 5vw, 52px); line-height: 1; margin: 0 0 14px; }
+.ch h3 { font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: 1.1; margin: 28px 0 8px; color: var(--scroll); }
+.ch p { margin: 0 0 14px; }
+.ch ul { margin: 0 0 16px; padding-left: 22px; }
+.ch li { margin: 4px 0; }
+.ch li::marker { color: var(--brass); }
+.dim { color: var(--parch-dim); }
+code { font-family: var(--f-pixel); font-size: .72em; letter-spacing: .02em; background: var(--stone-hi); border: 1px solid var(--line); padding: 2px 6px; color: var(--scroll); white-space: nowrap; }
+
+figure { margin: 22px 0 24px; border: 1px solid var(--line); background: var(--stone); }
+figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; image-rendering: auto; }
+figcaption { padding: 10px 14px; font-size: 15px; color: var(--parch-dim); }
+
+.trees figure { margin: 14px 0; }
+.trees figure img { aspect-ratio: 1280 / 672; object-fit: contain; background: #e8d9b5; }
+.trees.tabs figure { display: none; margin-top: 0; border-top: 0; }
+.trees.tabs figure.on { display: block; }
+.tabbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.tabbar button { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--parch); background: var(--stone); border: 1px solid var(--line); padding: 9px 12px; cursor: pointer; }
+.tabbar button:hover { border-color: var(--parch-dim); }
+.tabbar button[aria-selected="true"] { color: var(--ink); background: var(--brass); border-color: var(--ink); }
+.tabbar button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 8px 0 18px; }
+.card { background: var(--stone); border: 1px solid var(--line); padding: 16px 18px; }
+.card h4 { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: 1.1; margin: 0 0 6px; color: var(--parch); }
+.card p { margin: 0; font-size: 16px; color: var(--parch-dim); }
+
+.tip { border-left: 4px solid var(--banner); background: var(--stone); padding: 12px 16px; margin: 18px 0; font-size: 17px; }
+.tip b { font-family: var(--f-pixel); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--banner-lt); font-weight: 400; display: block; margin-bottom: 2px; }
+
+/* controls */
+.keys { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 17px; }
+.keys td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.keys td:first-child { width: 120px; white-space: nowrap; }
+kbd { display: inline-block; min-width: 30px; text-align: center; font-family: var(--f-pixel); font-size: 13px; color: var(--ink); background: var(--scroll); border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink-dim, #4a3f2c); padding: 3px 7px 2px; margin: 0 2px 3px 0; }
+
+.steps { counter-reset: s; list-style: none; padding: 0 !important; }
+.steps li { counter-increment: s; position: relative; padding-left: 44px; margin: 10px 0 !important; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; display: grid; place-items: center; font-family: var(--f-pixel); font-size: 13px; color: var(--ink); background: var(--brass); border: 2px solid var(--ink); }
+
+.foot { border-top: 1px solid var(--line); }
+.foot-in { max-width: 1180px; margin: 0 auto; padding: 24px var(--gutter) 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--parch-dim); }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 960px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); background: var(--stone); padding: 14px 16px; }
+  .toc ol { columns: 2; column-gap: 18px; }
+  .hero { padding-top: 36px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  .top nav { gap: 12px; }
+  .top nav a.wide { display: none; }
+  .toc ol { columns: 1; }
+  .keys td:first-child { width: 96px; }
+}
+</style>
+<!--i18n--><link rel="alternate" hreflang="en" href="https://mountandcraft.com/guide"><link rel="alternate" hreflang="de" href="https://mountandcraft.com/de/guide"><link rel="alternate" hreflang="es" href="https://mountandcraft.com/es/guide"><link rel="alternate" hreflang="fr" href="https://mountandcraft.com/fr/guide"><link rel="alternate" hreflang="it" href="https://mountandcraft.com/it/guide"><link rel="alternate" hreflang="pt-BR" href="https://mountandcraft.com/pt-br/guide"><link rel="alternate" hreflang="pt-PT" href="https://mountandcraft.com/pt/guide"><link rel="alternate" hreflang="ru" href="https://mountandcraft.com/ru/guide"><link rel="alternate" hreflang="tr" href="https://mountandcraft.com/tr/guide"><link rel="alternate" hreflang="ar" href="https://mountandcraft.com/ar/guide"><link rel="alternate" hreflang="x-default" href="https://mountandcraft.com/guide"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap"><style>.langs{position:relative;font:700 1rem/1.3 Alegreya,Georgia,serif}.langs summary{cursor:pointer;list-style:none;padding:.35rem .9rem;border:2px solid #34404a;color:#eadfc4}.langs summary::-webkit-details-marker{display:none}.langs ul{display:block!important;position:absolute;inset-inline-start:0;top:calc(100% + 4px);z-index:20;margin:0;padding:.3rem 0!important;list-style:none;background:#1c2227;border:2px solid #34404a;min-width:12.5rem}.langs li{margin:0!important}.langs li a{display:block;padding:.45rem .9rem!important;border:0!important;color:#eadfc4!important;text-decoration:none;font:inherit!important}.langs li a:hover,.langs li a[aria-current]{background:#262e35!important;color:#d8a93f!important}.langbar .langs ul{inset-inline:auto 0}.langbar{display:flex;justify-content:flex-end;padding:.6rem 1rem 0}</style><!--/i18n--></head>
+<body id="top"><!--i18n--><div class="langbar"><details class="langs"><summary><span aria-hidden="true">&#127760; </span>العربية</summary><ul><li><a href="/guide" lang="en" data-l="en">English</a></li><li><a href="/de/guide" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/guide" lang="es" data-l="es">Español</a></li><li><a href="/fr/guide" lang="fr" data-l="fr">Français</a></li><li><a href="/it/guide" lang="it" data-l="it">Italiano</a></li><li><a href="/pt-br/guide" lang="pt-BR" data-l="pt-br">Português (Brasil)</a></li><li><a href="/pt/guide" lang="pt-PT" data-l="pt">Português (Portugal)</a></li><li><a href="/ru/guide" lang="ru" data-l="ru">Русский</a></li><li><a href="/tr/guide" lang="tr" data-l="tr">Türkçe</a></li><li><a href="/ar/guide" lang="ar" data-l="ar" aria-current="true">العربية</a></li></ul></details></div><!--/i18n-->
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/ar/">Mount <b>&amp;</b> Craft</a>
+    <nav aria-label="الموقع">
+      <a href="/ar/">الرئيسية</a>
+      <a class="wide" href="/ar/#install">التثبيت</a>
+      <a href="/ar/wiki">الويكي</a>
+      <a href="/ar/guide" aria-current="page">الدليل</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="eyebrow">دليل اللاعب · الإصدار 1.3.2</span>
+  <h1>انطلق مستعدًا.</h1>
+  <p class="lede">كل ما تحتاجه لتنتقل من <strong>فارس وحيد يحمل سيفًا</strong> إلى سيد له جيش وعائلة وأرض: التحكم، وفرقتك الحربية، والمعارك، والحملة، والممالك، والحصار، والزواج، والدين، والبناء، والبحر.</p>
+</section>
+
+<div class="wrap">
+  <aside class="toc" aria-label="المحتويات">
+    <h2>المحتويات</h2>
+    <input class="find" type="search" placeholder="ابحث عن موضوع..." aria-label="ابحث عن موضوع" id="find">
+    <ol id="toc"></ol>
+    <p class="none" id="none">لا توجد نتائج. جرّب «حصار» أو «زواج» أو «خريطة».</p>
+  </aside>
+
+  <main id="guide">
+
+    <section class="ch" id="start" data-title="البداية">
+      <p class="label"></p>
+      <h2>البداية</h2>
+      <p>⁦Mount &amp; Craft⁩ حزمة تعديلات لنسخة Java Edition. ثبّتها على ويندوز بواسطة <a href="/ar/#launcher">مشغّل ⁦Mount &amp; Craft⁩</a> (انظر <a href="/ar/#install">طريقة التثبيت</a>)، وشغّل Minecraft دائمًا من الحزمة حتى يطابق إصدارك إصدار الخادم.</p>
+      <ol class="steps">
+        <li><strong>أنشئ شخصيتك.</strong> اختر أصلك وثقافتك ودينك. فهي تحدد أين تبدأ، وأي الشعوب تثق بك، وفي أي المعابد يمكنك أن تصلي. ويمنحك شعبك أيضًا ميزة صغيرة، مثل رماية أقوى بالقوس أو خيول أسرع.</li>
+        <li><strong>تعرّف على صفحة شخصيتك.</strong> اضغط <kbd>C</kbd>. لبطلك أربع سمات (القوة، الرشاقة، الذكاء، الجاذبية) ومهارات وإتقان للأسلحة، ويكسب نقاطًا لتوزيعها في كل مستوى.</li>
+        <li><strong>ابحث عن مدينة.</strong> اقترب من مستوطنة وافتح قائمتها. في المدن أسواق وحانات وقاعة السيد وساحة نزال ومهندسو حصار وغير ذلك.</li>
+        <li><strong>اجمع أول رجالك.</strong> استأجر مجندين ورفيقًا أو اثنين، ثم انطلق وقاتل خصمًا بحجمك.</li>
+      </ol>
+      <div class="tip"><b>نصيحة</b>اضغط <kbd>N</kbd> في أي وقت لسجل المهام والدليل داخل اللعبة، و<kbd>B</kbd> لملاحظاتك: سجل اللعبة والشخصيات والأماكن والفصائل التي قابلتها.</div>
+    </section>
+
+    <section class="ch" id="controls" data-title="التحكم">
+      <p class="label"></p>
+      <h2>التحكم</h2>
+      <p>هذه هي المفاتيح الافتراضية. يمكنك تغييرها كلها من <em>خيارات ← التحكم</em>، في مجموعة ⁦Mount &amp; Craft⁩.</p>
+      <table class="keys">
+        <tr><td><kbd>P</kbd></td><td>الرفقة: جنودك وترقياتهم ورفاقك</td></tr>
+        <tr><td><kbd>C</kbd></td><td>صفحة الشخصية</td></tr>
+        <tr><td><kbd>E</kbd></td><td>المخزون؛ وزر <strong>الرفقة</strong> فيه يفتح مخزون رفاقك</td></tr>
+        <tr><td><kbd>M</kbd></td><td>خريطة عالم كالراديا</td></tr>
+        <tr><td><kbd>F10</kbd></td><td>الخريطة التفصيلية: نظرة أقرب إلى الأرض من حولك</td></tr>
+        <tr><td><kbd>V</kbd></td><td>إظهار الخريطة المصغرة القريبة أو إخفاؤها</td></tr>
+        <tr><td><kbd>L</kbd></td><td>قائمة الأرض: ضم الأراضي والبناء واستئجار العمال</td></tr>
+        <tr><td><kbd>K</kbd></td><td>رؤية أرضك من الأعلى ووضع المباني</td></tr>
+        <tr><td><kbd>N</kbd></td><td>سجل المهام والدليل</td></tr>
+        <tr><td><kbd>B</kbd></td><td>الملاحظات: سجل اللعبة والشخصيات والأماكن والفصائل</td></tr>
+        <tr><td><kbd>F6</kbd> <kbd>F7</kbd> <kbd>F8</kbd></td><td>أوامر لجنودك: اتبعوني، اثبتوا في مكانكم، اهجموا</td></tr>
+        <tr><td><kbd>Alt</kbd> <kbd>1-4</kbd></td><td>اضغط Alt باستمرار واختر من يسمع أوامرك: الجميع أو المشاة أو الرماة أو الفرسان</td></tr>
+        <tr><td><kbd>0</kbd></td><td>يصطف الجنود أمامك؛ اضغط مرة أخرى للتشكيل التالي</td></tr>
+        <tr><td><kbd>F9</kbd></td><td>مخطط التشكيلات</td></tr>
+        <tr><td><kbd>J</kbd></td><td>الفرسان يترجلون أو يركبون</td></tr>
+        <tr><td><kbd>G</kbd></td><td>ركلة لكسر دفاع العدو</td></tr>
+        <tr><td><kbd>O</kbd></td><td>خيارات المعركة أثناء القتال، ومنها الانسحاب</td></tr>
+      </table>
+      <p class="dim">للقتال أيضًا مفاتيح لكل اتجاه ضربة وللطعن ولتثبيت الرمح؛ تجدها في مجموعة التحكم نفسها.</p>
+    </section>
+
+    <section class="ch" id="warband" data-title="فرقتك الحربية">
+      <p class="label"></p>
+      <h2>فرقتك الحربية</h2>
+      <p>البطل الوحيد يُسحق. قوتك في الرفقة التي تقودها: جنود تستأجرهم وتدربهم وتدفع لهم.</p>
+      <figure><img src="/guide/img/warband-battle.jpg" alt="جنود بدروع من الزرد يحملون التروس والرماح ويقاتلون في شارع قرية" loading="lazy" width="1280" height="674"><figcaption>فرقتك الحربية وسط قتال شوارع. لكل ثقافة جنودها، من المجندين البسطاء إلى نخبة الفرسان.</figcaption></figure>
+      <div class="cards">
+        <div class="card"><h4>التجنيد</h4><p>استأجر الرجال في المستوطنات. لكل ثقافة جنودها بعتادهم وأسلوب قتالهم.</p></div>
+        <div class="card"><h4>الترقية</h4><p>يكسب الجنود الخبرة في المعارك. من شاشة الرفقة (<kbd>P</kbd>) رقّهم في شجرة الجنود: مشاة أو رماة أو فرسان.</p></div>
+        <div class="card"><h4>الأجور</h4><p>تُستحق الأجور كل أسبوع. إن تركت رجالك بلا أجر فسيهرب بعضهم.</p></div>
+        <div class="card"><h4>القيادة</h4><p>أعطِ أوامرك بـ <kbd>F6</kbd> للاتباع و<kbd>F7</kbd> للثبات و<kbd>F8</kbd> للهجوم. وعندما يتبعونك يسيرون معك على الخريطة.</p></div>
+      </div>
+      <h3>أشجار الجنود</h3>
+      <p>لكل ثقافة شجرتها. الرقم بين القوسين هو مستوى الجندي، والاسم الرمادي بجانب الجندي الراكب هو حصانه. افتح شاشة الرفقة (<kbd>P</kbd>) وانقر على جندي لترى سلسلة ترقياته كلها.</p>
+      <div class="trees" id="trees">
+        <figure class="tree" id="tree-swadia" data-label="سواديا"><img src="/guide/img/troops-swadia.png" alt="شجرة جنود مملكة سواديا مع مستوى كل جندي ونوعه" loading="lazy" width="1280" height="672"><figcaption>مملكة سواديا</figcaption></figure>
+        <figure class="tree" id="tree-vaegirs" data-label="الفايجير"><img src="/guide/img/troops-vaegirs.png" alt="شجرة جنود مملكة الفايجير مع مستوى كل جندي ونوعه" loading="lazy" width="1280" height="672"><figcaption>مملكة الفايجير</figcaption></figure>
+        <figure class="tree" id="tree-khergit" data-label="الخيرجيت"><img src="/guide/img/troops-khergit.png" alt="شجرة جنود خانية الخيرجيت مع مستوى كل جندي ونوعه" loading="lazy" width="1280" height="672"><figcaption>خانية الخيرجيت</figcaption></figure>
+        <figure class="tree" id="tree-nords" data-label="النورد"><img src="/guide/img/troops-nords.png" alt="شجرة جنود مملكة النورد مع مستوى كل جندي ونوعه" loading="lazy" width="1280" height="672"><figcaption>مملكة النورد</figcaption></figure>
+        <figure class="tree" id="tree-rhodoks" data-label="الرودوك"><img src="/guide/img/troops-rhodoks.png" alt="شجرة جنود مملكة الرودوك مع مستوى كل جندي ونوعه" loading="lazy" width="1280" height="672"><figcaption>مملكة الرودوك</figcaption></figure>
+        <figure class="tree" id="tree-sarranid" data-label="السارانيون"><img src="/guide/img/troops-sarranid.png" alt="شجرة جنود السلطنة السارانية مع مستوى كل جندي ونوعه" loading="lazy" width="1280" height="672"><figcaption>السلطنة السارانية</figcaption></figure>
+        <figure class="tree" id="tree-zendar" data-label="زندار"><img src="/guide/img/troops-zendar.png" alt="شجرة جنود جمهورية زندار التجارية مع مستوى كل جندي ونوعه" loading="lazy" width="1280" height="672"><figcaption>جمهورية زندار التجارية</figcaption></figure>
+      </div>
+      <p>ولثمانية شعوب أخرى جنودها: الدارشي والكالرادوي والفاكن والغوندامي والجيرويون والجوال والليانغ واليهودايت. يمكنك تجنيدهم أينما عاش شعبهم.</p>
+      <div class="tip"><b>قراءة الشجرة</b>تتفرع الشجرة كلما صعدت. اختر الفرع الذي تريده عند الترقية: المشاة لتثبيت الصف، والرماة أو رماة النشاب لإضعاف العدو، والفرسان لسحقه. تعتمد أشجار الخيرجيت على الرماة الراكبين، ولزندار جذر ثانٍ لفرسانها هو حرس القوافل.</div>
+      <h3>الرفاق</h3>
+      <p>يتنقل ستة عشر بطلًا بين حانات كالراديا، أسبوعًا في كل مدينة. تحدث إلى أحدهم وادفع أجره فينضم إليك. لا يموت الرفاق في المعركة أبدًا: يُجرحون ويتراجعون ثم يتعافون. وستقابل أيضًا رحالة يختلفون في كل عالم، لكل منهم قصة وحرفة: جراح أو كشاف أو مهندس أو تاجر أو مدرب أو خبير تكتيك أو مقاتل. يمكنك الاحتفاظ بستة منهم على الأكثر.</p>
+      <ul>
+        <li><strong>درّبهم.</strong> تحدث إلى الرفيق من شاشة الرفقة لتوزيع نقاط السمات والمهارات والأسلحة كلما ارتفع مستواه.</li>
+        <li><strong>جهّزهم</strong> من مخزونهم الخاص: اضغط <kbd>E</kbd> ثم <strong>الرفقة</strong>. انظر <a href="#packs">مخزون الرفاق</a>.</li>
+        <li><strong>غيّر أسماءهم</strong>، أو عندما تحكم مملكة ولديك أرض تمنحها، <strong>اجعل أحدهم سيدًا</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="packs" data-title="مخزون الرفاق">
+      <p class="label"></p>
+      <h2>مخزون الرفاق</h2>
+      <p>يحمل كل رفيق عتاده وحقيبته الخاصة. افتحها من مخزونك وانقل الأشياء بينكما كما تفعل مع الصندوق.</p>
+      <figure><img src="/guide/img/companions.jpg" alt="شاشة مخزون الرفيق وفيها خانات العتاد وصورة الرفيق وحقيبة ومخزون اللاعب" loading="lazy" width="1280" height="720"><figcaption>مخزون السيدة آنا: عتادها بجانب صورتها في اليسار، وحقيبتها في اليمين، ومخزونك في الأسفل.</figcaption></figure>
+      <h3>طريقة فتحه</h3>
+      <ol class="steps">
+        <li>اضغط <kbd>E</kbd> لفتح مخزونك.</li>
+        <li>انقر على زر <strong>الرفقة</strong> بجانب زر الحصان فوق مخزونك.</li>
+        <li>يُفتح مخزون الرفيق الأول. استخدم <strong>&lt;</strong> و<strong>&gt;</strong> للانتقال إلى التالي أو السابق، و<strong>العودة</strong> للرجوع إلى مخزونك.</li>
+      </ol>
+      <h3>ما الذي يتسع له</h3>
+      <table class="keys">
+        <tr><td>السلاح</td><td>السلاح الذي في يده</td></tr>
+        <tr><td>الترس</td><td>ترس أو غرض لليد الأخرى</td></tr>
+        <tr><td>الخوذة</td><td>غطاء الرأس</td></tr>
+        <tr><td>الدرع</td><td>زرد أو صفائح أو سترة مبطنة أو رداء</td></tr>
+        <tr><td>الحذاء</td><td>ما يُلبس في القدمين</td></tr>
+        <tr><td>الحقيبة</td><td>20 خانة لكل ما سوى ذلك: طعام وسهام وعتاد احتياطي وغنائم</td></tr>
+      </table>
+      <ul>
+        <li><strong>انقر</strong> على غرض لتأخذه وعلى خانة لتضعه. و<strong>Shift مع النقر</strong> ينقله مباشرة: منك إلى حقيبته (أو إلى خانة العتاد الفارغة المناسبة)، أو منه إليك.</li>
+        <li>تقبل خانة العتاد <strong>غرضًا واحدًا مناسبًا من ⁦Mount &amp; Craft⁩</strong>. التفاحة ليست خوذة، وسترفضها الخانة.</li>
+        <li>ما تضعه في خانة السلاح هو ما يقاتل به. استبدل القوس بسيف فيصبح الرامي مبارزًا.</li>
+      </ul>
+      <h3>مخزون من</h3>
+      <p>كل من في رفقتك ممن يمكنك إدارتهم: <strong>زوجك أولًا</strong>، ثم <strong>أبناؤك البالغون</strong> وأقاربك، ثم <strong>الرفاق المستأجرون</strong> بحسب الاسم. أما الجنود العاديون فيحتفظون بعتاد نوعهم.</p>
+      <h3>على السرج</h3>
+      <p>وأنت راكب، يفتح <kbd>E</kbd> مخزون حصانك بدلًا من مخزونك. وفيه زر <strong>الرفقة</strong> نفسه على يمين لوحة الحصان، وتُفتح حقائب رفاقك وهم يسيرون معك.</p>
+      <figure><img src="/guide/img/riding.jpg" alt="مخزون الرفيقة مفتوح أثناء الركوب وقد وُضع الجزر في حقيبتها" loading="lazy" width="1280" height="720"><figcaption>مفتوح من على السرج: جزر نُقل إلى حقيبتها بـ Shift مع النقر وهي تسير معك.</figcaption></figure>
+      <div class="tip"><b>عندما لا يُفتح</b>يجب أن يكون الرفيق <strong>قريبًا منك</strong> و<strong>متعافيًا</strong> من أي جرح و<strong>خارج المعركة</strong>. وتُفتح حقيبة الرفيق الجريح من جديد حالما يقف على قدميه.</div>
+      <p class="dim">الحقيبة تبقى مع صاحبها: إن أرسلت زوجك أو ابنك إلى البيت احتفظ بكل ما كان يحمله حتى يركب معك مرة أخرى.</p>
+    </section>
+
+    <section class="ch" id="combat" data-title="القتال">
+      <p class="label"></p>
+      <h2>القتال</h2>
+      <p>للقتال اتجاهات كما في Mount &amp; Blade. اختر ضربتك (من اليسار أو اليمين أو من الأعلى أو طعنة)، وراقب أي جهة يحميها عدوك.</p>
+      <ul>
+        <li><strong>اقرأ حركة الاستعداد.</strong> يسحب الجنود سلاحهم إلى الخلف قبل الضرب، فترى الضربة قادمة وتصدها.</li>
+        <li><strong>اكسر الدفاع</strong> بركلة (<kbd>G</kbd>)، ثم اضرب قبل أن يستعيد توازنه.</li>
+        <li><strong>على ظهر الحصان.</strong> اهجم بالرمح وثبّته أثناء العدو لضربة ساحقة، أو اضرب بالسيف من على السرج.</li>
+        <li><strong>الرماية.</strong> الأقواس والنشابات والأسلحة المرمية أشد ضررًا على الرأس.</li>
+      </ul>
+      <h3>المعارك الميدانية</h3>
+      <p>عندما تلتقي رفقة معادية تبدأ معركة في ميدان خاص بها. ينتشر رجالك بجانبك وتصل التعزيزات على دفعات. اضغط <kbd>O</kbd> لخيارات المعركة ومنها الانسحاب. يمكن أسر الأعداء المهزومين، وقد ينقذ الجراح الماهر جنودك الساقطين.</p>
+      <ul>
+        <li><strong>فقدت الوعي؟</strong> ما دام رجالك يقاتلون يمكنك قيادتهم من الأعلى، كما في ألعاب الاستراتيجية تقريبًا. ويريك شرح قصير الطريقة في المرة الأولى.</li>
+        <li><strong>الجروح.</strong> أوقف النزيف بضمادة وعالج الإصابات بلبخة أعشاب. ويشفي الطبيب في المدينة ما تبقى.</li>
+        <li><strong>القتلى.</strong> يبقى الموتى مدة حيث سقطوا. وإن مت أنت احتفظ جسدك بكل ما كنت تحمله حتى يفتشه أحد، فأسرع بالعودة.</li>
+      </ul>
+      <div class="tip"><b>نصيحة</b>أصدر أمر الهجوم (<kbd>F8</kbd>) عندما تريد أن يشتبك رجالك مع العدو. إن تركتهم على «الاتباع» بقوا بجانبك، وأسقطهم الرماة وهم ينتظرون.</div>
+    </section>
+
+    <section class="ch" id="capture" data-title="الأسر والسجن والإنقاذ">
+      <p class="label"></p>
+      <h2>الأسر والسجن والإنقاذ</h2>
+      <p>خسارة المعركة ليست النهاية. تُؤخذ أسيرًا، وهناك دائمًا مخرج.</p>
+      <h3>في الزنزانة</h3>
+      <p>تستيقظ في زنزانة ومعك أداة فتح أقفال واحدة. أغراضك مقفلة في صندوق في غرفة الحراس.</p>
+      <ul>
+        <li><strong>افتح القفل.</strong> حرّك الأداة بالفأرة وأدر القفل بـ <kbd>A</kbd> أو <kbd>D</kbd> أو بنقرة. كلما اقتربت من الموضع الصحيح دار أكثر. وإن ضغطت طويلًا انكسرت الأداة.</li>
+        <li><strong>اسرق المفتاح.</strong> انحنِ عند القضبان وخذه من حارس يمر.</li>
+        <li><strong>تفحّص الجدار الخلفي.</strong> في بعض السجون تخفي حجارة مفككة نفقًا قديمًا.</li>
+        <li><strong>لا تدع أحدًا يراك.</strong> تسلل وابقَ في الظلام وخلف الحراس. تنفتح العين على الشاشة كلما لاحظوك.</li>
+        <li><strong>أو انتظر.</strong> اقضِ مدة عقوبتك أو ادفع لتخرج.</li>
+      </ul>
+      <h3>في معسكر اللصوص</h3>
+      <p>يحبسك اللصوص في قفص خشبي ويضعون عتادك في الصندوق بجانب الخيمة الشرقية. افتح القفل ليلًا حين ينام الجميع إلا حارسًا واحدًا. ويمكنك أيضًا كسر قضيبين أو تحدي زعيمهم في مبارزة أو الدفع. ينخفض السعر كل يوم، وبعد خمسة أيام ييأسون منك.</p>
+      <h3>أسير لدى لاعب آخر</h3>
+      <p>إن خسرت معركة ضد لاعب اقتادك بحبل. ادفع الفدية أو أعطِ كلمتك أو اقطع الحبل واهرب. وإن كنت أنت الآسر فانقر على أسيرك بالزر الأيمن لتحدد سعرًا أو تطلق سراحه.</p>
+      <h3>تحرير الآخرين</h3>
+      <p>اصنع أداة فتح أقفال من شذرتي حديد وعصا، وزر السجن وافتح زنزانة نبيل أو لاعب أسير. قده إلى البوابة الجنوبية دون أن يراكما أحد، أو قاتل الحراس على المفاتيح. سيحبك النبيل المحرر أكثر. وإن رآك أحد وُضعت مكافأة على رأسك.</p>
+    </section>
+
+    <section class="ch" id="campaign" data-title="الحملة">
+      <p class="label"></p>
+      <h2>الحملة</h2>
+      <p>كالراديا حية من دونك: السادة يزحفون، والقوافل تتاجر، واللصوص يغيرون، والحروب تُعلن وتنتهي.</p>
+      <figure><img src="/guide/img/map.jpg" alt="خريطة عالم كالراديا بممالكها الملونة وأسماء مدنها" loading="lazy" width="1280" height="720"><figcaption>خريطة العالم (<kbd>M</kbd>): كل مدينة وقلعة وقرية، والممالك وحروبها. انقر على نبيل أو مستوطنة لتعرف المزيد. اضغط <kbd>F10</kbd> للخريطة التفصيلية.</figcaption></figure>
+      <div class="cards">
+        <div class="card"><h4>التقويم</h4><p>للحملة أيامها وأسابيعها وسنواتها. وتسير عليها الأجور والإيجارات والحياة العائلية.</p></div>
+        <div class="card"><h4>الفصول</h4><p>يبطئ الشتاء الجيوش والسفن ويقلل الحصاد ويرفع سعر الطعام. ويأتي الخريف بطعام رخيص.</p></div>
+        <div class="card"><h4>أوكار الوحوش</h4><p>في البرية سراديب وأوكار عناكب وجحور ذئاب وغيرها. طهّر واحدًا منها لتنال كنزه فتغيب وحوشه مدة.</p></div>
+        <div class="card"><h4>السادة</h4><p>تحدث إليهم وأنجز المهام وأقم الولائم لتكسب صداقتهم. وهناك حد لما يمكن أن يزداد ود السيد لك في اليوم الواحد.</p></div>
+        <div class="card"><h4>القوافل</h4><p>يسافر التجار بين المدن، وعن طريق البحر حيث يسمح الساحل. احرسهم، أو أغر عليهم واكسب الأعداء.</p></div>
+        <div class="card"><h4>المناجم</h4><p>المناجم مبينة على خريطتك: أنفاق تستكشفها وخام تستخرجه، وأحيانًا لصوص أو أموات أحياء في الداخل.</p></div>
+        <div class="card"><h4>القرى</h4><p>القرى تطعم مدنها. إن أغرت على قرية فالخيار لك: خذ ما تستطيع أو دمّرها.</p></div>
+        <div class="card"><h4>البطولات</h4><p>تقام في ساحات المدن بطولات بأسلحة غير حادة. فز لتنال الذهب والشهرة.</p></div>
+        <div class="card"><h4>الخريطة المصغرة</h4><p>اضغط <kbd>V</kbd> للناس والأماكن القريبة منك، أو <kbd>F10</kbd> للخريطة التفصيلية.</p></div>
+      </div>
+    </section>
+
+    <section class="ch" id="kingdoms" data-title="الممالك والإقطاعيات">
+      <p class="label"></p>
+      <h2>الممالك والإقطاعيات</h2>
+      <p>ست ممالك تتقاسم الخريطة: سواديا والفايجير وخانية الخيرجيت والنورد والرودوك والسلطنة السارانية. اخدم إحداها أو أسس مملكتك.</p>
+      <h3>طريق الصعود</h3>
+      <ul>
+        <li><strong>أقسم يمين الولاء</strong> لسيد واخدم مملكته. ويُمنح الأتباع المخلصون إقطاعيات: قلاعًا ومدنًا وقرى.</li>
+        <li><strong>أسس مملكة.</strong> حين تملك أرضًا يمكنك إعلان دولة وإقناع السادة بالانضمام إليك واختيار طريقة حكمها. والدولة التي تخسر آخر مدينة وقلعة لها تزول.</li>
+        <li><strong>ارسم رايتك.</strong> حين تصبح نبيلًا افتح تبويب الفصيل أو اكتب <code>/warband banner</code> ولوّنها بيدك. ترفرف فوق أرضك وإقطاعياتك، ويحملها بعض جنودك.</li>
+        <li><strong>ارحل بأرضك.</strong> إن تركت فصيلًا احتفظت بإقطاعياتك وأمكنك إعلان دولة خاصة بك.</li>
+        <li><strong>الوريث والوصي.</strong> يمكن للملك أن يسمي وريثًا، ووصيًا يحكم ما دام الوريث طفلًا أو الحاكم أسيرًا.</li>
+        <li><strong>المارشال.</strong> يمكن لمارشال المملكة أو حاكمها أن يأمر سادتها بالهجوم أو الدفاع أو الدوريات.</li>
+        <li><strong>العشائر.</strong> من المستوى 10 أسس عشيرة بالأمر <code>/warband clan create &lt;name&gt;</code> وادعُ اللاعبين وسمِّ رتبها واختر رايتها. ويقرر القائد أي مملكة تتبعها العشيرة.</li>
+        <li><strong>الوظائف.</strong> يعرض <code>/warband job</code> قائمتها: قائد وحارس وبنّاء ومزارع وتاجر وعامل منجم. ولكل منها أثر حقيقي.</li>
+      </ul>
+      <h3>إدارة إقطاعياتك</h3>
+      <ul>
+        <li><strong>الازدهار والإيجار والضرائب.</strong> تعرض قائمة الإقطاعية ثروتها. والأماكن المزدهرة تدفع لك أكثر.</li>
+        <li><strong>الحامية والتطوير.</strong> ضع جنودًا للدفاع عنها واستثمر في تطويرها.</li>
+        <li><strong>العمارة.</strong> يمكن لصاحب المدينة أو القلعة أن يعيد بناءها بطراز ثقافة أخرى.</li>
+        <li><strong>الاضطراب.</strong> يضطرب الشعب المختلف في ثقافته أو دينه تحت سيد غريب. وإن أُهمل الأمر صار الاضطراب انتفاضة وضرب المتمردون الحصار.</li>
+        <li><strong>الحكام.</strong> ولِّ ابنًا بالغًا أو ابنة بالغة على إقطاعية. انظر <a href="#governors">الحكام</a>.</li>
+        <li><strong>غيّر اسمها.</strong> في قائمة إقطاعيتك سطر <strong>إعادة تسمية</strong>. يظهر الاسم الجديد على خريطة العالم والخريطة المصغرة وفوق المكان وعلى لافتاته.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="governors" data-title="الحكام">
+      <p class="label"></p>
+      <h2>الحكام</h2>
+      <p>تتحسن الإقطاعية حين يتولاها أحد من دمك. ولِّ ابنًا بالغًا أو ابنة بالغة، أو أخًا أو أختًا بعد انتقال الحكم، على قلعة أو مدينة أو قرية تملكها، فتربح مع كل يوم من حكمه.</p>
+      <h3>تعيين حاكم</h3>
+      <ol class="steps">
+        <li><strong>لتكن الإقطاعية باسمك.</strong> لا يمكن تعيين حاكم إلا للإقطاعيات التي تملكها أنت.</li>
+        <li><strong>ليكن لديك بالغ.</strong> ابن أو ابنة أو أخ أو أخت في الثامنة عشرة أو أكثر <strong>لا يركب معك</strong>. إن كان في رفقتك فأرسله إلى البيت أولًا.</li>
+        <li><strong>افتح شاشة العائلة</strong> واختر <em>«اجعل ابنك ... حاكمًا على ...»</em>.</li>
+      </ol>
+      <p>حاكم واحد لكل إقطاعية وإقطاعية واحدة لكل حاكم. وتذكر قائمة الإقطاعية حاكمها وتبين ما يضيفه.</p>
+      <h3>ما الذي يفعله الحاكم كل يوم</h3>
+      <table class="keys">
+        <tr><td>الازدهار</td><td><strong>+1</strong> في اليوم، و<strong>+1 إضافية</strong> لحاكم موهوب في الذكاء</td></tr>
+        <tr><td>الإيجار</td><td><strong>+10%</strong> على ما تدفعه لك الإقطاعية، و<strong>+5%</strong> عن كل نقطة موهبة في الجاذبية</td></tr>
+        <tr><td>الاضطراب</td><td>يزداد أقل بمقدار <strong>2</strong> في اليوم، أو بمقدار <strong>4</strong> حين يكون الحاكم من ثقافة الشعب نفسه</td></tr>
+      </table>
+      <div class="tip"><b>حسن الاختيار</b>مواهب الطفل تولد معه. ضع الذكي حيث يهم الازدهار، وصاحب الجاذبية حيث يكثر الإيجار، وحاكمًا من ثقافة السكان حيث يزداد الاضطراب.</div>
+      <h3>متى ينتهي</h3>
+      <ul>
+        <li><strong>استدعهم</strong> من شاشة العائلة فيعودون إلى البيت. ولا يستطيع الحاكم أن يركب معك قبل استدعائه.</li>
+        <li><strong>إن فقدت الإقطاعية</strong> بحصار أو منح أو تنازل انتهى الحكم.</li>
+        <li><strong>عند انتقال الحكم</strong> يصبح الوريث الذي كان حاكمًا رب الأسرة وينتهي ذلك المنصب. وتحتفظ بقية العائلة بمناصبها.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="sieges" data-title="الحصار">
+      <p class="label"></p>
+      <h2>الحصار</h2>
+      <p>لا تسقط الأسوار بهجمة واحدة. حصار المدينة حملة قائمة بذاتها.</p>
+      <figure><img src="/guide/img/siege.jpg" alt="برج حصار خشبي أمام سور قلعة" loading="lazy" width="1280" height="720"><figcaption>برج حصار ملاصق للسور وجسره منخفض.</figcaption></figure>
+      <ol class="steps">
+        <li><strong>أقم معسكرك</strong> أمام الأسوار واقطع المدينة عن غيرها.</li>
+        <li><strong>احصل على آلاتك.</strong> يبيع مهندسو الحصار في المدن والقلاع المجانيق والعرادات والكباش وأبراج الحصار ويبنونها. ويركبها مشاتك في الموقع.</li>
+        <li><strong>اضرب البوابة.</strong> البوابات قوية، ويظهر شريط صحتها كلما ضعفت.</li>
+        <li><strong>اقتحم.</strong> اصعد السلالم، أو ادفع برجًا إلى الشرفات، أو اكسر البوابة وادخل.</li>
+      </ol>
+      <div class="tip"><b>نصيحة</b>يستطيع المدافعون الخروج للهجوم وصب الزيت المشتعل على المهاجمين في الأسفل. أحضر رجالًا كافين وأحضر الآلات.</div>
+      <p class="dim">على الخادم يجري الحصار في الوقت الحقيقي: يوم الحملة 20 دقيقة ولا يمكنك تخطيه. وما دام كل اللاعبين أصحاب القلعة غائبين فلا ينقص طعامها.</p>
+    </section>
+
+    <section class="ch" id="family" data-title="الزواج والعائلة">
+      <p class="label"></p>
+      <h2>الزواج والعائلة</h2>
+      <p>البيت يعيش بعد مؤسسه. تزوج وربِّ الأبناء واختر من يحمل اسمك.</p>
+      <figure><img src="/guide/img/family.jpg" alt="سيدات نبيلات بأثواب طويلة وأغطية رأس من ثقافات مختلفة" loading="lazy" width="1280" height="720"><figcaption>سيدات كالراديا النبيلات، كل واحدة بلباس ثقافتها.</figcaption></figure>
+      <ul>
+        <li><strong>الخطبة.</strong> زر قاعة أحد السادة وتحدث إلى سيدة أو سيد شاب غير متزوج. اكسب قلبه بالحديث والشعر والفوز في البطولات، ثم اتفق مع أهله.</li>
+        <li><strong>الأبناء.</strong> تمر سنة العائلة في اثني عشر يومًا من أيام الحملة. يأخذ الأبناء ثقافة أحد الوالدين ودينه، ويبلغون في الثامنة عشرة.</li>
+        <li><strong>التقدم في العمر.</strong> على الخادم لا تكبر شخصيتك إلا وأنت تلعب.</li>
+        <li><strong>زوجك إلى جانبك.</strong> اطلب من زوجك في قاعة بيته أن ينضم إلى رفقتك. يقاتل ويتدرب ويُجهّز مثل الرفيق.</li>
+        <li><strong>الأبناء البالغون.</strong> يمكن للأبناء والبنات البالغين أن يركبوا معك رفاقًا (<a href="#packs">ولهم مخزونهم الخاص</a>) أو أن <a href="#governors">يحكموا إقطاعياتك</a>.</li>
+        <li><strong>الوراثة.</strong> الشيخوخة تأتي للجميع. حين تموت تكمل اللعب بابن بالغ أو ابنة بالغة أو أخ أو أخت أو بزوجك الأرمل. ومن دون وريث بالغ تبدأ من جديد بشخصية جديدة لا تملك شيئًا.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="faith" data-title="الدين والثقافة">
+      <p class="label"></p>
+      <h2>الدين والثقافة</h2>
+      <p>لكل شخص ومدينة ودولة ثقافة ودين، ولهما أهمية.</p>
+      <figure><img src="/guide/img/faith.jpg" alt="معبد نار زرادشتي بجناح ذي قبة وبرك وأشجار سرو" loading="lazy" width="1280" height="720"><figcaption>معبد نار زرادشتي يوجد في مدن الدارشي.</figcaption></figure>
+      <ul>
+        <li><strong>المعابد.</strong> صلِّ وقدم الهبات في أماكن عبادة دينك. وتمنحك الصلاة بركة لثلاثة أيام، مرة في الأسبوع.</li>
+        <li><strong>تغيير الدين.</strong> يمكنك تغيير دينك في معبد. أقنع النبلاء بدينك، أو اجعل دولة تتبنى دينًا رسميًا بمرسوم أو بالتصويت.</li>
+        <li><strong>الاضطراب.</strong> حكم شعب من دين آخر أو ثقافة أخرى يولد الاضطراب؛ وتساعد الإدارة الجيدة والحامية وحاكم من ثقافتهم.</li>
+        <li><strong>الدارشي.</strong> شعب مستوحى من فارس، له شجرة جنوده وأسلوبه في المعارك وديانته الزرادشتية.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="land" data-title="الأرض والبناء">
+      <p class="label"></p>
+      <h2>الأرض والبناء</h2>
+      <p>الألوان على خريطة العالم هي أراضي الممالك. في داخلها تشتري قطعة من المملكة. وكل ما خارجها برية يمكنك ضمها.</p>
+      <ol class="steps">
+        <li><strong>ضم أرضك.</strong> قف عليها واضغط <kbd>L</kbd> واختر ضمها. تكلف 64 خشبًا و32 حجرًا ولا تكلف مالًا. ويُحسب الجذع بأربعة أخشاب، فيكفي 16 جذعًا.</li>
+        <li><strong>اجعلها لك.</strong> تحصل على 49 في 49 مكعبًا وعليها رايتك، ولا يستطيع غيرك البناء أو الكسر فيها. ويمكنك امتلاك ثلاث قطع على الأكثر.</li>
+        <li><strong>أسس قرية.</strong> يشاركك أهلها ثقافتك ودينك. استأجر العمال واضغط <kbd>K</kbd> لترى أرضك من الأعلى، وضع المباني ليشيدوها.</li>
+        <li><strong>توسّع.</strong> مد الطرق والجسور. تُحسب القرية أرضًا، فيمكنك إعلان مملكة. وقد تصير قرية البرية قلعة ومقرًا لفصيلك الخاص.</li>
+      </ol>
+    </section>
+
+    <section class="ch" id="sea" data-title="في البحر">
+      <p class="label"></p>
+      <h2>في البحر</h2>
+      <p>سواحل كالراديا حية: في المدن الساحلية أحواض تبيع السفن، والسادة والتجار يبحرون بين الموانئ، والمغيرون يهاجمون في البحر.</p>
+      <figure><img src="/guide/img/sea.jpg" alt="سفينة أُنزلت حديثًا إلى الماء بجانب حوض بناء السفن وكاسر الأمواج" loading="lazy" width="1280" height="720"><figcaption>سفينة خرجت من حوض بناء السفن في مدينة ساحلية.</figcaption></figure>
+      <ul>
+        <li><strong>السفن التجارية.</strong> نادِ سفينة لتتاجر أو تحرسها أو تطلب رسم مرور. ويمكنك أيضًا اقتحامها وأخذها غنيمة.</li>
+        <li><strong>ملاجئ القراصنة.</strong> يبحر المغيرون من خلجان مخفية. والسفن القريبة منها في خطر أكبر. ادفع مقابل مرور آمن أو طهّر الملجأ.</li>
+      </ul>
+      <p class="dim">السفن من تعديل <em>Small Ships</em>، وهو جزء من الحزمة.</p>
+    </section>
+
+    <section class="ch" id="help" data-title="الحصول على المساعدة">
+      <p class="label"></p>
+      <h2>الحصول على المساعدة</h2>
+      <p>هل علقت أو وجدت خطأ؟ راجع <a href="/ar/wiki">الويكي</a>، أو اسأل في Discord (زر <a href="/ar/">انضم إلى Discord</a> في الصفحة الرئيسية)، أو اقرأ الدليل داخل اللعبة بـ <kbd>N</kbd>. وحافظ على تحديث اللعبة (يعرض عليك مشغّل ⁦Mount &amp; Craft⁩ كل إصدار جديد عند فتحه)، وإلا رفض الخادم دخولك.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>دليل لاعب ⁦Mount &amp; Craft⁩ للإصدار 1.3.2.</span>
+    <a href="#top" onclick="window.scrollTo({top:0});return false;">العودة إلى الأعلى</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.ch'));
+  var toc = document.getElementById('toc'), none = document.getElementById('none'), find = document.getElementById('find');
+  chapters.forEach(function (c, i) { var l = c.querySelector('.label'); if (l) l.textContent = 'الفصل ' + (i + 1); });
+  var links = chapters.map(function (c) {
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#' + c.id; a.textContent = c.getAttribute('data-title'); li.appendChild(a); toc.appendChild(li); return a;
+  });
+  // the chapter being read is marked in the contents
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    chapters.forEach(function (c) { io.observe(c); });
+  }
+  // troop trees: one kingdom at a time (all are shown stacked if scripts are off)
+  var trees = document.getElementById('trees');
+  if (trees) {
+    var figs = Array.prototype.slice.call(trees.querySelectorAll('figure.tree')), bar = document.createElement('div'), btns = [];
+    bar.className = 'tabbar'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'المملكة');
+    function show(i, focus) {
+      figs.forEach(function (f, j) { f.classList.toggle('on', i === j); btns[j].setAttribute('aria-selected', i === j); btns[j].tabIndex = i === j ? 0 : -1; });
+      if (focus) btns[i].focus();
+    }
+    figs.forEach(function (f, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = f.getAttribute('data-label');
+      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); show((i + d + figs.length) % figs.length, true); }
+      });
+      btns.push(b); bar.appendChild(b); f.setAttribute('role', 'tabpanel'); f.querySelector('img').loading = 'eager';
+    });
+    trees.classList.add('tabs'); trees.insertBefore(bar, trees.firstChild); show(0);
+  }
+  // find a topic: chapters whose text holds every word typed
+  find.addEventListener('input', function () {
+    var words = find.value.toLocaleLowerCase(document.documentElement.lang).split(/\s+/).filter(Boolean), shown = 0;
+    chapters.forEach(function (c, i) {
+      var text = c.textContent.toLocaleLowerCase(document.documentElement.lang), hit = words.every(function (w) { return text.indexOf(w) >= 0; });
+      c.hidden = !hit; links[i].parentNode.hidden = !hit; if (hit) shown++;
+    });
+    none.style.display = shown ? 'none' : 'block';
+  });
+})();
+</script>
+<!--i18n--><style>.nav ul{flex-wrap:wrap;gap:.3rem 1.2rem}.nav-mark{white-space:nowrap}.wordmark,.nav-mark,.logo{font-family:"Jacquard 24",Georgia,serif}:root{--f-display:"Aref Ruqaa",serif;--f-pixel:"Amiri",serif;--f-body:"Amiri",serif}*{letter-spacing:0!important}h1,h2,h3{line-height:1.35!important}.wordmark,.nav-mark,code{direction:ltr;unicode-bidi:isolate}.wordmark{text-align:right}.mobile{border-left:0;border-right:6px solid var(--brass)}.ribbon li::before{margin-right:0;margin-left:.7rem}.kingdom .held,.ledger dd{text-align:end}.manual ol{padding-left:0;padding-right:1.2rem}.ch ul{padding-left:0;padding-right:22px}.toc li a{border-left:0;border-right:2px solid var(--line);padding:5px 12px 5px 0}.tip{border-left:0;border-right:4px solid var(--banner)}.ch h2{padding-top:.3em}.steps li{padding-left:0;padding-right:44px}.steps li::before{left:auto;right:0}.logo,kbd{direction:ltr;unicode-bidi:isolate}.eyebrow,.top nav a,.toc h2,.tabbar button,.tip b,.steps li::before,.req,.kingdom .held,.nav a.nav-link,.label,.btn,.status,.ribbon li,.ledger dt,.copyright,.legal-links a,.install-steps li::before{font-size:1.05rem!important}</style><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.langs a');if(a)try{localStorage.setItem('lang',a.getAttribute('data-l'))}catch(x){}})</script><!--/i18n--></body>
+</html>

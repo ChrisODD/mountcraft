@@ -1,26 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mountandcraft.com/</loc><lastmod>2026-11-22</lastmod><priority>1.0</priority></url>
-  <url><loc>https://mountandcraft.com/guide</loc><lastmod>2026-11-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mountandcraft.com/guide</loc><lastmod>2026-12-25</lastmod><priority>0.9</priority></url>
   <url><loc>https://mountandcraft.com/wiki</loc><lastmod>2026-11-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://mountandcraft.com/privacy</loc><lastmod>2026-10-24</lastmod><priority>0.2</priority></url>
   <url><loc>https://mountandcraft.com/terms</loc><lastmod>2026-10-24</lastmod><priority>0.2</priority></url>
   <url><loc>https://mountandcraft.com/de/</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/de/wiki</loc><priority>0.8</priority></url>
+  <url><loc>https://mountandcraft.com/de/guide</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/es/</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/es/wiki</loc><priority>0.8</priority></url>
+  <url><loc>https://mountandcraft.com/es/guide</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/fr/</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/fr/wiki</loc><priority>0.8</priority></url>
+  <url><loc>https://mountandcraft.com/fr/guide</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/it/</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/it/wiki</loc><priority>0.8</priority></url>
+  <url><loc>https://mountandcraft.com/it/guide</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/pt-br/</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/pt-br/wiki</loc><priority>0.8</priority></url>
+  <url><loc>https://mountandcraft.com/pt-br/guide</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/pt/</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/pt/wiki</loc><priority>0.8</priority></url>
+  <url><loc>https://mountandcraft.com/pt/guide</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/ru/</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/ru/wiki</loc><priority>0.8</priority></url>
+  <url><loc>https://mountandcraft.com/ru/guide</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/tr/</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/tr/wiki</loc><priority>0.8</priority></url>
+  <url><loc>https://mountandcraft.com/tr/guide</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/ar/</loc><priority>0.8</priority></url>
   <url><loc>https://mountandcraft.com/ar/wiki</loc><priority>0.8</priority></url>
+  <url><loc>https://mountandcraft.com/ar/guide</loc><priority>0.8</priority></url>
 </urlset>

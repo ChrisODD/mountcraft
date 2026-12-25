@@ -1,5 +1,5 @@
 """Makes the pages of every language from the English ones: python i18n/build.py
-English texts live in index.html, wiki.html and 404.html; translations in i18n/<language>.json (English text -> translation).
+English texts live in index.html, wiki.html, 404.html and guide/index.html; translations in i18n/<language>.json (English text -> translation).
 Run it after every change to those pages. It stops when a translation is missing or has lost a link."""
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SITE = 'http
 LANGS = {'en': 'English', 'de': 'Deutsch', 'es': 'Español', 'fr': 'Français', 'it': 'Italiano', 'pt-br': 'Português (Brasil)',
          'pt': 'Português (Portugal)', 'ru': 'Русский', 'tr': 'Türkçe', 'ar': 'العربية'}
 CODE = {'pt-br': 'pt-BR', 'pt': 'pt-PT'}
-PAGES = {'index.html': '/', 'wiki.html': '/wiki', '404.html': None}
+PAGES = {'index.html': '/', 'wiki.html': '/wiki', '404.html': None, 'guide/index.html': '/guide'}
 MARK = re.compile(r'(?s)<!--i18n-->.*?<!--/i18n-->')
 FONTS = {'ru': ('Ruslan+Display&family=PT+Mono', '--f-display:"Ruslan Display",Georgia,serif;--f-pixel:"PT Mono","Courier New",monospace'),
          'ar': ('Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700', '--f-display:"Aref Ruqaa",serif;--f-pixel:"Amiri",serif;--f-body:"Amiri",serif')}
@@ -16,7 +16,9 @@ FONTS = {'ru': ('Ruslan+Display&family=PT+Mono', '--f-display:"Ruslan Display",G
 RTL = ('*{letter-spacing:0!important}h1,h2,h3{line-height:1.35!important}.wordmark,.nav-mark,code{direction:ltr;unicode-bidi:isolate}.wordmark{text-align:right}'
        '.mobile{border-left:0;border-right:6px solid var(--brass)}.ribbon li::before{margin-right:0;margin-left:.7rem}'
        '.kingdom .held,.ledger dd{text-align:end}.manual ol{padding-left:0;padding-right:1.2rem}'
-       '.req,.kingdom .held,.nav a.nav-link,.label,.btn,.status,.ribbon li,.ledger dt,.copyright,.legal-links a,.install-steps li::before{font-size:1.05rem!important}')
+       '.ch ul{padding-left:0;padding-right:22px}.toc li a{border-left:0;border-right:2px solid var(--line);padding:5px 12px 5px 0}.tip{border-left:0;border-right:4px solid var(--banner)}'
+       '.ch h2{padding-top:.3em}.steps li{padding-left:0;padding-right:44px}.steps li::before{left:auto;right:0}.logo,kbd{direction:ltr;unicode-bidi:isolate}'
+       '.eyebrow,.top nav a,.toc h2,.tabbar button,.tip b,.steps li::before,.req,.kingdom .held,.nav a.nav-link,.label,.btn,.status,.ribbon li,.ledger dt,.copyright,.legal-links a,.install-steps li::before{font-size:1.05rem!important}')
 MENU_CSS = ('.langs{position:relative;font:700 1rem/1.3 Alegreya,Georgia,serif}.langs summary{cursor:pointer;list-style:none;padding:.35rem .9rem;border:2px solid #34404a;color:#eadfc4}'
             '.langs summary::-webkit-details-marker{display:none}.langs ul{display:block!important;position:absolute;inset-inline-start:0;top:calc(100% + 4px);z-index:20;margin:0;padding:.3rem 0!important;list-style:none;background:#1c2227;border:2px solid #34404a;min-width:12.5rem}'
             '.langs li{margin:0!important}.langs li a{display:block;padding:.45rem .9rem!important;border:0!important;color:#eadfc4!important;text-decoration:none;font:inherit!important}.langs li a:hover,.langs li a[aria-current]{background:#262e35!important;color:#d8a93f!important}'
@@ -38,7 +40,7 @@ def extras(page, lang, path):
     head += '<style>' + MENU_CSS + '</style>'
     if lang == 'en' and path == '/': head = PICK + head
     page = page.replace('</head>', box(head) + '</head>', 1)
-    late = '' if lang == 'en' else '.nav ul{flex-wrap:wrap;gap:.3rem 1.2rem}.nav-mark{white-space:nowrap}.wordmark,.nav-mark{font-family:"Jacquard 24",Georgia,serif}'   # after the page's own styles
+    late = '' if lang == 'en' else '.nav ul{flex-wrap:wrap;gap:.3rem 1.2rem}.nav-mark{white-space:nowrap}.wordmark,.nav-mark,.logo{font-family:"Jacquard 24",Georgia,serif}'   # after the page's own styles
     if lang == 'ru': late += 'h2{font-size:clamp(1.6rem,3.4vw,2.5rem)}'
     if lang in FONTS: late += ':root{' + FONTS[lang][1] + '}'
     if lang == 'ar': late += RTL
@@ -67,6 +69,7 @@ def translate(page, lang, words, missing):
             out += re.match(r'\s*', raw).group() + say(k, {n: attr(t) for n, t in tags.items()}) + re.search(r'\s*$', raw).group()
         else: out += ''.join(attr(t) for t in p)
     out = out.replace('content:"Step "', 'content:"%s "' % words['Step'])
+    for k in ("'Chapter '", "'aria-label', 'Kingdom'"): w = k.strip("'").split("'")[-1].strip(); out = out.replace(k, k.replace(w, words[w]))   # said by the guide's script
     return re.sub('<title>.*?</title>', lambda m: re.sub('[\u2066\u2069]', '', m.group()), out)
 
 def main():
@@ -79,15 +82,15 @@ def main():
             if lang != 'en':
                 page = translate(page, lang, words, missing)
                 page = page.replace('<html lang="en">', '<html lang="%s"%s>' % (CODE.get(lang, lang), ' dir="rtl"' if lang == 'ar' else ''), 1)
-                page = re.sub(r'((?:src|href)=")(?=(?:img/|legal\.css))', r'\1/', page)
-                page = re.sub(r'href="/(wiki)?(#[\w-]+)?"', lambda m: 'href="/%s/%s%s"' % (lang, m.group(1) or '', m.group(2) or ''), page)
+                page = re.sub(r'((?:src|href)=")(?=(?:img/|legal\.css))', r'\1/' + (os.path.dirname(f) + '/').lstrip('/'), page)
+                page = re.sub(r'href="/(wiki|guide)?/?(#[\w-]+)?"', lambda m: 'href="/%s/%s%s"' % (lang, m.group(1) or '', m.group(2) or ''), page)
                 if path: page = re.sub(r'(rel="canonical" href="|property="og:url" content=")[^"]*', lambda m: m.group(1) + SITE + url(lang, path), page)
             made[(lang, f)] = extras(page, lang, path)
         for k in dict.fromkeys(missing): print(lang, 'missing:', k); bad += 1
     if bad: sys.exit('%d texts to fix, nothing written' % bad)
     for (lang, f), page in made.items():
-        d = os.path.join(ROOT, '' if lang == 'en' else lang); os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, f), 'w', encoding='utf8', newline='\n').write(page)
+        p = os.path.join(ROOT, '' if lang == 'en' else lang, f); os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, 'w', encoding='utf8', newline='\n').write(page)
     p = os.path.join(ROOT, 'sitemap.xml'); s = open(p, encoding='utf8').read()
     s = re.sub(r'  <url><loc>%s/(?:%s)/.*\n' % (re.escape(SITE), '|'.join(LANGS)), '', s)
     new = ''.join('  <url><loc>%s</loc><priority>0.8</priority></url>\n' % (SITE + url(l, q)) for l in LANGS if l != 'en' for q in PAGES.values() if q)

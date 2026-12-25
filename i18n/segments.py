@@ -80,14 +80,14 @@ def key(p):
     return re.sub(r'[ \t\r\n\u00a0]+', ' ', s).strip(), tags
 
 # what changes with every release is not part of the text: {v} version, {m} size, {f} file, {n} number
-VARS = [('v', r'(?<=\(version )[\d.]+(?=,)'), ('m', r'\d+(?= MB)'), ('f', r'mount-and-craft-[\d.]+-phone\.zip'), ('n', r'\d+(?= held$)')]
+VARS = [('v', r'(?<=version )\d+(?:\.\d+)+'), ('m', r'\d+(?= MB)'), ('f', r'mount-and-craft-[\d.]+-phone\.zip'), ('n', r'\d+(?= held$)')]
 def variables(s):
     found = {}
     for k, r in VARS:
         m = re.search(r, s)
         if m: found['{%s}' % k] = m.group(); s = s[:m.start()] + '{%s}' % k + s[m.end():]
     return s, found
-ATTR = re.compile(r'(?<=\s)(alt|aria-label|title|placeholder)="([^"]+)"')
+ATTR = re.compile(r'(?<=\s)(alt|aria-label|title|placeholder|data-title|data-label)="([^"]+)"')
 META = re.compile(r'(?s)(<meta (?:name="description"|property="og:(?:title|description)")[^>]*?content=")([^"]+)(")')
 def texts(page):
     for t, p in pieces(page):

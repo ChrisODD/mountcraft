@@ -118,8 +118,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
   .keys td:first-child { width: 96px; }
 }
 </style>
-</head>
-<body id="top">
+<!--i18n--><link rel="alternate" hreflang="en" href="https://mountandcraft.com/guide"><link rel="alternate" hreflang="de" href="https://mountandcraft.com/de/guide"><link rel="alternate" hreflang="es" href="https://mountandcraft.com/es/guide"><link rel="alternate" hreflang="fr" href="https://mountandcraft.com/fr/guide"><link rel="alternate" hreflang="it" href="https://mountandcraft.com/it/guide"><link rel="alternate" hreflang="pt-BR" href="https://mountandcraft.com/pt-br/guide"><link rel="alternate" hreflang="pt-PT" href="https://mountandcraft.com/pt/guide"><link rel="alternate" hreflang="ru" href="https://mountandcraft.com/ru/guide"><link rel="alternate" hreflang="tr" href="https://mountandcraft.com/tr/guide"><link rel="alternate" hreflang="ar" href="https://mountandcraft.com/ar/guide"><link rel="alternate" hreflang="x-default" href="https://mountandcraft.com/guide"><style>.langs{position:relative;font:700 1rem/1.3 Alegreya,Georgia,serif}.langs summary{cursor:pointer;list-style:none;padding:.35rem .9rem;border:2px solid #34404a;color:#eadfc4}.langs summary::-webkit-details-marker{display:none}.langs ul{display:block!important;position:absolute;inset-inline-start:0;top:calc(100% + 4px);z-index:20;margin:0;padding:.3rem 0!important;list-style:none;background:#1c2227;border:2px solid #34404a;min-width:12.5rem}.langs li{margin:0!important}.langs li a{display:block;padding:.45rem .9rem!important;border:0!important;color:#eadfc4!important;text-decoration:none;font:inherit!important}.langs li a:hover,.langs li a[aria-current]{background:#262e35!important;color:#d8a93f!important}.langbar .langs ul{inset-inline:auto 0}.langbar{display:flex;justify-content:flex-end;padding:.6rem 1rem 0}</style><!--/i18n--></head>
+<body id="top"><!--i18n--><div class="langbar"><details class="langs"><summary><span aria-hidden="true">&#127760; </span>English</summary><ul><li><a href="/guide" lang="en" data-l="en" aria-current="true">English</a></li><li><a href="/de/guide" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/guide" lang="es" data-l="es">Español</a></li><li><a href="/fr/guide" lang="fr" data-l="fr">Français</a></li><li><a href="/it/guide" lang="it" data-l="it">Italiano</a></li><li><a href="/pt-br/guide" lang="pt-BR" data-l="pt-br">Português (Brasil)</a></li><li><a href="/pt/guide" lang="pt-PT" data-l="pt">Português (Portugal)</a></li><li><a href="/ru/guide" lang="ru" data-l="ru">Русский</a></li><li><a href="/tr/guide" lang="tr" data-l="tr">Türkçe</a></li><li><a href="/ar/guide" lang="ar" data-l="ar">العربية</a></li></ul></details></div><!--/i18n-->
 
 <header class="top">
   <div class="top-in">
@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Player's guide &middot; version 1.2.4</span>
+  <span class="eyebrow">Player's guide &middot; version 1.3.2</span>
   <h1>Ride out prepared.</h1>
   <p class="lede">Everything you need to go from <strong>a lone rider with a sword</strong> to a lord with an army, a family and land of your own: the controls, your warband, battle, the campaign, kingdoms, sieges, marriage, faith, building and the sea.</p>
 </section>
@@ -154,7 +154,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <h2>Getting started</h2>
       <p>Mount &amp; Craft is a Java Edition modpack. Install it on Windows with <a href="/#launcher">the Mount &amp; Craft launcher</a> (see <a href="/#install">How to install</a>), and always launch Minecraft from the modpack so your version matches the server's.</p>
       <ol class="steps">
-        <li><strong>Create your character.</strong> Choose your origin, your culture and your faith. They decide where you start, which people trust you, and the temples you can pray at.</li>
+        <li><strong>Create your character.</strong> Choose your origin, your culture and your faith. They decide where you start, which people trust you, and the temples you can pray at. Your people also give you a small advantage, such as stronger archery or faster horses.</li>
         <li><strong>Learn your sheet.</strong> Press <kbd>C</kbd>. Your hero has four attributes (Strength, Agility, Intelligence, Charisma), skills and weapon proficiencies, and earns points to spend at every level.</li>
         <li><strong>Find a town.</strong> Walk up to a settlement and open its menu. Towns have markets, taverns, a lord's hall, an arena, siege engineers and more.</li>
         <li><strong>Raise your first men.</strong> Hire recruits and a companion or two, then ride out and fight something your size.</li>
@@ -173,14 +173,19 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <tr><td><kbd>M</kbd></td><td>World map of Calradia</td></tr>
         <tr><td><kbd>F10</kbd></td><td>Detailed map: a closer look at the land around you</td></tr>
         <tr><td><kbd>V</kbd></td><td>Toggle the nearby minimap</td></tr>
-        <tr><td><kbd>K</kbd></td><td>Land and building</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Land menu: claim land, build and hire workers</td></tr>
+        <tr><td><kbd>K</kbd></td><td>See your own land from above and place buildings</td></tr>
         <tr><td><kbd>N</kbd></td><td>Quest log and guide</td></tr>
         <tr><td><kbd>B</kbd></td><td>Notes: game log, characters, locations, factions</td></tr>
         <tr><td><kbd>F6</kbd> <kbd>F7</kbd> <kbd>F8</kbd></td><td>Orders to your troops: follow me, hold this position, charge</td></tr>
+        <tr><td><kbd>Alt</kbd> <kbd>1-4</kbd></td><td>Hold Alt and choose who listens to your orders: all, infantry, archers or cavalry</td></tr>
+        <tr><td><kbd>0</kbd></td><td>Troops form up in front of you; press again for the next formation</td></tr>
+        <tr><td><kbd>F9</kbd></td><td>Formation planner</td></tr>
+        <tr><td><kbd>J</kbd></td><td>Riders dismount or mount</td></tr>
         <tr><td><kbd>G</kbd></td><td>Kick, to break an enemy's guard</td></tr>
         <tr><td><kbd>O</kbd></td><td>Battle options in a fight, including withdrawing</td></tr>
       </table>
-      <p class="dim">Combat also has keys for each attack direction, a thrust, couching a lance and the formation planner; find them in the same Controls group.</p>
+      <p class="dim">Combat also has keys for each attack direction, a thrust and couching a lance; find them in the same Controls group.</p>
     </section>
 
     <section class="ch" id="warband" data-title="Your warband">
@@ -205,9 +210,10 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <figure class="tree" id="tree-sarranid" data-label="Sarranids"><img src="img/troops-sarranid.png" alt="Troop upgrade tree of the Sarranid Sultanate, listing each troop with its level and type" loading="lazy" width="1280" height="672"><figcaption>Sarranid Sultanate</figcaption></figure>
         <figure class="tree" id="tree-zendar" data-label="Zendar"><img src="img/troops-zendar.png" alt="Troop upgrade tree of the Merchant Republic of Zendar, listing each troop with its level and type" loading="lazy" width="1280" height="672"><figcaption>Merchant Republic of Zendar</figcaption></figure>
       </div>
+      <p>Eight more peoples raise soldiers of their own: the Darshi, Calradoi, Vakken, Goundami, Geroians, Jawwal, Liang and Yehudites. You can recruit them wherever their people live.</p>
       <div class="tip"><b>Reading a tree</b>A tree forks as it climbs. Pick the branch you want when you promote: infantry to hold the line, archers or crossbowmen to thin the enemy, cavalry to run them down. Khergit trees lean on horse archers, and Zendar has a second root of its own, the Caravan Escort, for its cavalry.</div>
       <h3>Companions</h3>
-      <p>Sixteen heroes wander the taverns of Calradia, a week in each town. Talk to one, pay their fee and they join you. Companions are never killed in battle: they are wounded, fall back and recover.</p>
+      <p>Sixteen heroes wander the taverns of Calradia, a week in each town. Talk to one, pay their fee and they join you. Companions are never killed in battle: they are wounded, fall back and recover. You will also meet wanderers, different in every world, each with a story and a trade: surgeon, scout, engineer, trader, drillmaster, tactician or fighter. You can keep up to six of them.</p>
       <ul>
         <li><strong>Train them.</strong> Talk to a companion from the party screen to spend their attribute, skill and weapon points as they level.</li>
         <li><strong>Equip them</strong> from their own inventory: press <kbd>E</kbd>, then <strong>Party</strong>. See <a href="#packs">Companion inventories</a>.</li>
@@ -261,7 +267,33 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       </ul>
       <h3>Field battles</h3>
       <p>Meet a hostile party and a battle begins on its own field. Your men deploy beside you and reinforcements arrive in waves. Press <kbd>O</kbd> for battle options, including withdrawing. Beaten enemies can be taken prisoner; your fallen soldiers may be saved by a good surgeon.</p>
+      <ul>
+        <li><strong>Knocked out?</strong> While your men fight on, you can command them from above, much like a strategy game. A short tutorial shows you how the first time.</li>
+        <li><strong>Wounds.</strong> Stop bleeding with a bandage and treat injuries with a herbal poultice. A physician in town heals what is left.</li>
+        <li><strong>The fallen.</strong> The dead stay where they fell for a while. If you die, your body keeps everything you carried until somebody searches it, so hurry back.</li>
+      </ul>
       <div class="tip"><b>Tip</b>Order a charge (<kbd>F8</kbd>) when you want your men to close with the enemy. Left on "follow", they stay at your side, and archers will pick them off while they wait.</div>
+    </section>
+
+    <section class="ch" id="capture" data-title="Capture, prison and rescue">
+      <p class="label"></p>
+      <h2>Capture, prison and rescue</h2>
+      <p>Losing a battle is not the end. You are taken captive, and there is always a way out.</p>
+      <h3>In a dungeon</h3>
+      <p>You wake in a cell with one lockpick. Your belongings are locked in a chest in the guard room.</p>
+      <ul>
+        <li><strong>Pick the lock.</strong> Move the pick with the mouse and turn the lock with <kbd>A</kbd>, <kbd>D</kbd> or a click. Near the right spot it turns further. Strain it too long and the pick breaks.</li>
+        <li><strong>Steal the key.</strong> Crouch by the bars and take it off a passing guard.</li>
+        <li><strong>Search the back wall.</strong> In some dungeons loose stones hide an old tunnel.</li>
+        <li><strong>Stay unseen.</strong> Sneak, keep to the dark and stay behind the guards. The eye on your screen opens as they notice you.</li>
+        <li><strong>Or wait.</strong> Serve your sentence or pay your way out.</li>
+      </ul>
+      <h3>In a bandit camp</h3>
+      <p>Bandits lock you in a wooden cage and keep your gear in the chest by the eastern tent. Pick the lock at night, when all but one watchman sleep. You can also break two rails, challenge the chief to a duel, or pay. The price falls every day, and after five days they give up on you.</p>
+      <h3>Taken by another player</h3>
+      <p>Lose a battle against a player and you are led away on a rope. Pay the ransom, give your word, or cut the rope and run. When you are the captor, right-click your prisoner to name a price or let them go.</p>
+      <h3>Freeing others</h3>
+      <p>Make a lockpick from two iron nuggets and a stick, visit the dungeon and open the cell of a captive noble or player. Lead them to the south gate unseen, or fight the guards for the keys. A freed noble will like you better. If you are seen, there is a price on your head.</p>
     </section>
 
     <section class="ch" id="campaign" data-title="The campaign">
@@ -271,8 +303,11 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <figure><img src="img/map.jpg" alt="The world map of Calradia with kingdoms coloured and town names" loading="lazy" width="1280" height="720"><figcaption>The world map (<kbd>M</kbd>): every town, castle and village, the kingdoms and their wars. Click a noble or a settlement for more. Press <kbd>F10</kbd> for the detailed map.</figcaption></figure>
       <div class="cards">
         <div class="card"><h4>The calendar</h4><p>The campaign keeps its own days, weeks and years. Wages, rents and family life follow it.</p></div>
+        <div class="card"><h4>Seasons</h4><p>Winter slows armies and ships, thins the harvest and makes food dearer. Autumn brings cheap food.</p></div>
+        <div class="card"><h4>Monster lairs</h4><p>Crypts, spider hollows, wolf dens and other lairs lie in the wild. Clear one for its treasure and its monsters stay away for a time.</p></div>
+        <div class="card"><h4>Lords</h4><p>Talk, do tasks and host feasts to win their friendship. How much a lord can warm to you in a day is limited.</p></div>
         <div class="card"><h4>Caravans</h4><p>Merchants travel between towns, by sea where the coast allows. Escort them, or raid them and make enemies.</p></div>
-        <div class="card"><h4>Mines</h4><p>Mines are marked on your map: mineshafts to explore, with loot below and sometimes a bandit hideout.</p></div>
+        <div class="card"><h4>Mines</h4><p>Mines are marked on your map: mineshafts to explore, with ore to dig and sometimes bandits or the undead inside.</p></div>
         <div class="card"><h4>Villages</h4><p>Villages feed their towns. Raid one and you choose: take what you can, or raze it.</p></div>
         <div class="card"><h4>Tournaments</h4><p>Town arenas hold tournaments with blunted weapons. Win for gold and renown.</p></div>
         <div class="card"><h4>The minimap</h4><p>Press <kbd>V</kbd> for the people and places near you, or <kbd>F10</kbd> for the detailed map.</p></div>
@@ -286,7 +321,11 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <h3>Rising in the world</h3>
       <ul>
         <li><strong>Swear an oath</strong> to a lord and serve his kingdom. Loyal vassals are granted fiefs: castles, towns and villages.</li>
-        <li><strong>Found a kingdom.</strong> Hold land of your own and you can proclaim a realm, persuade lords to join you, and choose how it is governed.</li>
+        <li><strong>Found a kingdom.</strong> Hold land of your own and you can proclaim a realm, persuade lords to join you, and choose how it is governed. A realm that loses its last town and castle is no more.</li>
+        <li><strong>Draw your own banner.</strong> Once you are a noble, open the Faction tab or type <code>/warband banner</code> and paint it by hand. It flies over your land and fiefs, and some of your soldiers carry it.</li>
+        <li><strong>Leave with your land.</strong> If you leave a faction, you keep the fiefs you hold and can proclaim a realm of your own.</li>
+        <li><strong>Heir and regent.</strong> A ruling monarch can name an heir, and a regent to govern while the heir is a child or the ruler is a captive.</li>
+        <li><strong>Marshal.</strong> A kingdom's marshal or ruler can order its lords to attack, defend or patrol.</li>
         <li><strong>Clans.</strong> From level 10, found a clan with <code>/warband clan create &lt;name&gt;</code>, invite players, name its ranks and set its banner. The leader decides which kingdom the clan follows.</li>
         <li><strong>Jobs.</strong> <code>/warband job</code> lists the offices: captain, guard, builder, farmer, trader and miner. Each one does something real.</li>
       </ul>
@@ -294,6 +333,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Prosperity, rent and taxes.</strong> A fief's menu shows its wealth. Prosperous places pay you more.</li>
         <li><strong>Garrison and development.</strong> Station troops to defend it and invest in its development.</li>
+        <li><strong>Architecture.</strong> The holder of a town or castle can rebuild it in the style of another culture.</li>
         <li><strong>Unrest.</strong> A people of another culture or faith grows restless under a foreign lord. Left alone, unrest becomes an uprising, and the rebels lay siege.</li>
         <li><strong>Governors.</strong> Set a grown son or daughter over a fief. See <a href="#governors">Governors</a>.</li>
         <li><strong>Rename it.</strong> A fief you hold has a <strong>Rename</strong> line in its menu. The new name shows on the world map, the minimap, its floating name and its signs.</li>
@@ -338,6 +378,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Assault.</strong> Climb the ladders, roll a tower up to the battlements, or break the gate and storm in.</li>
       </ol>
       <div class="tip"><b>Tip</b>Defenders can sally out and pour burning oil on attackers below. Bring enough men, and bring engines.</div>
+      <p class="dim">On a server a siege runs in real time: a campaign day lasts 20 minutes, and you cannot skip ahead. While all the players who hold a castle are away, its food does not run down.</p>
     </section>
 
     <section class="ch" id="family" data-title="Marriage and family">
@@ -348,9 +389,10 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Courtship.</strong> Visit a lord's hall and speak with an eligible lady or young lord. Win them over through conversation, poetry and tournament victories, then agree terms with their household.</li>
         <li><strong>Children.</strong> A household year passes in twelve campaign days. Children take after either parent's culture and faith, and come of age at eighteen.</li>
+        <li><strong>Growing old.</strong> On a server, your own character ages only while you play.</li>
         <li><strong>Your spouse at your side.</strong> Ask your spouse to join your party at their home hall. They fight, train and are equipped like a companion.</li>
         <li><strong>Grown children.</strong> Sons and daughters of age can ride with you as companions (<a href="#packs">with their own inventories</a>), or <a href="#governors">govern your fiefs</a>.</li>
-        <li><strong>Succession.</strong> Old age comes for everyone. When you die, you play on as an adult son or daughter, a brother or sister, or your widowed spouse.</li>
+        <li><strong>Succession.</strong> Old age comes for everyone. When you die, you play on as an adult son or daughter, a brother or sister, or your widowed spouse. With no adult heir, you start again as a new character with nothing.</li>
       </ul>
     </section>
 
@@ -360,7 +402,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <p>Every person, town and realm has a culture and a faith, and they matter.</p>
       <figure><img src="img/faith.jpg" alt="A Zoroastrian fire temple with a domed pavilion, pools and cypress trees" loading="lazy" width="1280" height="720"><figcaption>A Zoroastrian fire temple, found in Darshi towns.</figcaption></figure>
       <ul>
-        <li><strong>Temples.</strong> Pray and give gifts at your faith's places of worship.</li>
+        <li><strong>Temples.</strong> Pray and give gifts at your faith's places of worship. A prayer earns a blessing for three days, once a week.</li>
         <li><strong>Conversion.</strong> You can change your faith at a temple. Persuade nobles to yours, or have a realm adopt a state religion by decree or by vote.</li>
         <li><strong>Unrest.</strong> Ruling a people of another faith or culture breeds unrest; good administration, a garrison and a governor of their own culture all help.</li>
         <li><strong>The Darshi.</strong> A Persian-inspired people with their own troop tree and battlefield doctrine, and the Zoroastrian faith.</li>
@@ -370,15 +412,25 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
     <section class="ch" id="land" data-title="Land and building">
       <p class="label"></p>
       <h2>Land and building</h2>
-      <p>Press <kbd>K</kbd> for land and building. Claim land, found a village of your own, and put workers to building from blueprints. Lay roads and bridges to link your holdings. A village counts as land, so it helps you proclaim a kingdom.</p>
+      <p>The colours on the world map are kingdom territory. Inside them you buy a plot from the kingdom. Everything outside them is wilderness, and you can claim it.</p>
+      <ol class="steps">
+        <li><strong>Claim your land.</strong> Stand on it, press <kbd>L</kbd> and choose to claim it. It costs 64 wood and 32 stone, and no money. A log counts as 4 wood, so 16 logs are enough.</li>
+        <li><strong>Make it yours.</strong> You get 49 by 49 blocks with your banner, where nobody else can build or break. You can hold up to three plots.</li>
+        <li><strong>Found a village.</strong> Its people share your culture and faith. Hire workers, press <kbd>K</kbd> to see your land from above, and place buildings for them to raise.</li>
+        <li><strong>Grow.</strong> Lay roads and bridges. A village counts as land, so you can proclaim a kingdom. A wilderness village can even become a castle and the seat of your own faction.</li>
+      </ol>
     </section>
 
     <section class="ch" id="sea" data-title="At sea">
       <p class="label"></p>
       <h2>At sea</h2>
-      <p>With the <em>Small Ships</em> mod installed alongside Mount &amp; Craft, Calradia's coasts come alive: coastal towns have shipyards where ships are built and sold, lords and caravans sail between ports, and raiders strike at sea.</p>
+      <p>Calradia's coasts are alive: coastal towns have shipyards where ships are sold, lords and merchants sail between ports, and raiders strike at sea.</p>
       <figure><img src="img/sea.jpg" alt="A newly launched ship beside a shipyard and its breakwater" loading="lazy" width="1280" height="720"><figcaption>A ship launched from a coastal town's shipyard.</figcaption></figure>
-      <p class="dim">Small Ships is a separate mod and is not included in the modpack. Install it yourself if you want the naval side of the game.</p>
+      <ul>
+        <li><strong>Merchant ships.</strong> Hail one to trade, escort her or demand a toll. You can also board her and take the ship as your prize.</li>
+        <li><strong>Pirate havens.</strong> Raiders sail from hidden coves. Ships near one are in more danger. Pay for safe passage, or clear the haven out.</li>
+      </ul>
+      <p class="dim">The ships come from the <em>Small Ships</em> mod, which is part of the modpack.</p>
     </section>
 
     <section class="ch" id="help" data-title="Getting help">
@@ -392,7 +444,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Mount &amp; Craft player's guide, for version 1.2.4.</span>
+    <span>Mount &amp; Craft player's guide, for version 1.3.2.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Back to the top</a>
   </div>
 </footer>
@@ -435,14 +487,14 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
   }
   // find a topic: chapters whose text holds every word typed
   find.addEventListener('input', function () {
-    var words = find.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    var words = find.value.toLocaleLowerCase(document.documentElement.lang).split(/\s+/).filter(Boolean), shown = 0;
     chapters.forEach(function (c, i) {
-      var text = c.textContent.toLowerCase(), hit = words.every(function (w) { return text.indexOf(w) >= 0; });
+      var text = c.textContent.toLocaleLowerCase(document.documentElement.lang), hit = words.every(function (w) { return text.indexOf(w) >= 0; });
       c.hidden = !hit; links[i].parentNode.hidden = !hit; if (hit) shown++;
     });
     none.style.display = shown ? 'none' : 'block';
   });
 })();
 </script>
-</body>
+<!--i18n--><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.langs a');if(a)try{localStorage.setItem('lang',a.getAttribute('data-l'))}catch(x){}})</script><!--/i18n--></body>
 </html>
