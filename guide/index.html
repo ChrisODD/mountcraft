@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Player's guide &middot; version 1.3.2</span>
+  <span class="eyebrow">Player's guide &middot; version 1.3.3</span>
   <h1>Ride out prepared.</h1>
   <p class="lede">Everything you need to go from <strong>a lone rider with a sword</strong> to a lord with an army, a family and land of your own: the controls, your warband, battle, the campaign, kingdoms, sieges, marriage, faith, building and the sea.</p>
 </section>
@@ -173,8 +173,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <tr><td><kbd>M</kbd></td><td>World map of Calradia</td></tr>
         <tr><td><kbd>F10</kbd></td><td>Detailed map: a closer look at the land around you</td></tr>
         <tr><td><kbd>V</kbd></td><td>Toggle the nearby minimap</td></tr>
-        <tr><td><kbd>L</kbd></td><td>Land menu: claim land, build and hire workers</td></tr>
-        <tr><td><kbd>K</kbd></td><td>See your own land from above and place buildings</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Land menu: claim land and turn it into a village</td></tr>
         <tr><td><kbd>N</kbd></td><td>Quest log and guide</td></tr>
         <tr><td><kbd>B</kbd></td><td>Notes: game log, characters, locations, factions</td></tr>
         <tr><td><kbd>F6</kbd> <kbd>F7</kbd> <kbd>F8</kbd></td><td>Orders to your troops: follow me, hold this position, charge</td></tr>
@@ -311,6 +310,13 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <div class="card"><h4>Villages</h4><p>Villages feed their towns. Raid one and you choose: take what you can, or raze it.</p></div>
         <div class="card"><h4>Tournaments</h4><p>Town arenas hold tournaments with blunted weapons. Win for gold and renown.</p></div>
         <div class="card"><h4>The minimap</h4><p>Press <kbd>V</kbd> for the people and places near you, or <kbd>F10</kbd> for the detailed map.</p></div>
+        <div class="card"><h4>Carry food</h4><p>Markets and village elders sell it. It is cheap in autumn and dearer in winter.</p></div>
+        <div class="card"><h4>Follow the tracks</h4><p>If you are hungry and carry no food, you see which way the nearest animal went.</p></div>
+        <div class="card"><h4>Search the plants</h4><p>In the wilderness, grass, leaves, bushes and cactus sometimes hide something to eat.</p></div>
+        <div class="card"><h4>Cook it</h4><p>A simple campfire takes two logs and two sticks.</p></div>
+        <div class="card"><h4>Buy a workshop</h4><p>The guild master of a town sells workshops, one for each player in a town. They earn money every day, and more in a rich town. Collect it from the guild master. A siege or a war with the town stops the pay.</p></div>
+        <div class="card"><h4>Give money to a player</h4><p>Right-click another player and choose Give denars, or type <code>/warband pay</code> with the name and the amount. The player can be anywhere in the world.</p></div>
+        <div class="card"><h4>News</h4><p>On a server, news of wars and sieges stays out of the chat. You can switch it on in your notes (<kbd>B</kbd>), under Recent Messages.</p></div>
       </div>
     </section>
 
@@ -322,7 +328,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Swear an oath</strong> to a lord and serve his kingdom. Loyal vassals are granted fiefs: castles, towns and villages.</li>
         <li><strong>Found a kingdom.</strong> Hold land of your own and you can proclaim a realm, persuade lords to join you, and choose how it is governed. A realm that loses its last town and castle is no more.</li>
-        <li><strong>Draw your own banner.</strong> Once you are a noble, open the Faction tab or type <code>/warband banner</code> and paint it by hand. It flies over your land and fiefs, and some of your soldiers carry it.</li>
+        <li><strong>Draw your banner.</strong> Once you are a noble, type <code>/warband banner</code> and paint it by hand. It flies over your land, and your soldiers and castle guards carry it on their shields.</li>
+        <li><strong>Castle guards.</strong> Soldiers of the ruler's own culture guard the realm's castles.</li>
         <li><strong>Leave with your land.</strong> If you leave a faction, you keep the fiefs you hold and can proclaim a realm of your own.</li>
         <li><strong>Heir and regent.</strong> A ruling monarch can name an heir, and a regent to govern while the heir is a child or the ruler is a captive.</li>
         <li><strong>Marshal.</strong> A kingdom's marshal or ruler can order its lords to attack, defend or patrol.</li>
@@ -404,6 +411,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Temples.</strong> Pray and give gifts at your faith's places of worship. A prayer earns a blessing for three days, once a week.</li>
         <li><strong>Conversion.</strong> You can change your faith at a temple. Persuade nobles to yours, or have a realm adopt a state religion by decree or by vote.</li>
+        <li><strong>Culture.</strong> Your culture gives you a small advantage of its own. If you rule a realm, it also decides who guards its castles.</li>
+        <li><strong>Take up another.</strong> Choose Culture in a settlement's menu and pick one of the peoples who live there. The first change is free. Later ones cost 300 denars, with 28 days between changes.</li>
         <li><strong>Unrest.</strong> Ruling a people of another faith or culture breeds unrest; good administration, a garrison and a governor of their own culture all help.</li>
         <li><strong>The Darshi.</strong> A Persian-inspired people with their own troop tree and battlefield doctrine, and the Zoroastrian faith.</li>
       </ul>
@@ -416,7 +425,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ol class="steps">
         <li><strong>Claim your land.</strong> Stand on it, press <kbd>L</kbd> and choose to claim it. It costs 64 wood and 32 stone, and no money. A log counts as 4 wood, so 16 logs are enough.</li>
         <li><strong>Make it yours.</strong> You get 49 by 49 blocks with your banner, where nobody else can build or break. You can hold up to three plots.</li>
-        <li><strong>Found a village.</strong> Its people share your culture and faith. Hire workers, press <kbd>K</kbd> to see your land from above, and place buildings for them to raise.</li>
+        <li><strong>Found a village.</strong> Press <kbd>L</kbd> on your land and upgrade it to a village. It is free, and its people share your culture and faith. A village is a fief, so you can proclaim a kingdom.</li>
         <li><strong>Grow.</strong> Lay roads and bridges. A village counts as land, so you can proclaim a kingdom. A wilderness village can even become a castle and the seat of your own faction.</li>
       </ol>
     </section>
@@ -427,6 +436,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <p>Calradia's coasts are alive: coastal towns have shipyards where ships are sold, lords and merchants sail between ports, and raiders strike at sea.</p>
       <figure><img src="img/sea.jpg" alt="A newly launched ship beside a shipyard and its breakwater" loading="lazy" width="1280" height="720"><figcaption>A ship launched from a coastal town's shipyard.</figcaption></figure>
       <ul>
+        <li><strong>Your own ship.</strong> Coastal towns sell ships at their shipyard. In a fief of your own near the coast you can build a shipyard for 3,000 denars.</li>
         <li><strong>Merchant ships.</strong> Hail one to trade, escort her or demand a toll. You can also board her and take the ship as your prize.</li>
         <li><strong>Pirate havens.</strong> Raiders sail from hidden coves. Ships near one are in more danger. Pay for safe passage, or clear the haven out.</li>
       </ul>
@@ -444,7 +454,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Mount &amp; Craft player's guide, for version 1.3.2.</span>
+    <span>Mount &amp; Craft player's guide, for version 1.3.3.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Back to the top</a>
   </div>
 </footer>

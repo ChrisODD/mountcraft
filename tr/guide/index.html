@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Oyuncu rehberi · sürüm 1.3.2</span>
+  <span class="eyebrow">Oyuncu rehberi · sürüm 1.3.3</span>
   <h1>Yola hazırlıklı çık.</h1>
   <p class="lede"><strong>Kılıçlı yalnız bir atlıdan</strong> ordusu, ailesi ve kendi toprağı olan bir lorda dönüşmek için gereken her şey: kontroller, savaş grubun, muharebe, sefer, krallıklar, kuşatmalar, evlilik, inanç, inşaat ve deniz.</p>
 </section>
@@ -173,8 +173,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <tr><td><kbd>M</kbd></td><td>Kalradya dünya haritası</td></tr>
         <tr><td><kbd>F10</kbd></td><td>Ayrıntılı harita: çevrendeki topraklara daha yakından bakış</td></tr>
         <tr><td><kbd>V</kbd></td><td>Yakın çevre mini haritasını aç veya kapat</td></tr>
-        <tr><td><kbd>L</kbd></td><td>Toprak menüsü: toprak sahiplen, inşa et ve işçi tut</td></tr>
-        <tr><td><kbd>K</kbd></td><td>Kendi toprağını yukarıdan gör ve bina yerleştir</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Toprak menüsü: toprak sahiplen ve onu köye yükselt</td></tr>
         <tr><td><kbd>N</kbd></td><td>Görev günlüğü ve rehber</td></tr>
         <tr><td><kbd>B</kbd></td><td>Notlar: oyun kaydı, karakterler, yerler, fraksiyonlar</td></tr>
         <tr><td><kbd>F6</kbd> <kbd>F7</kbd> <kbd>F8</kbd></td><td>Askerlerine emirler: beni izleyin, bu mevziyi tutun, hücum</td></tr>
@@ -311,6 +310,13 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <div class="card"><h4>Köyler</h4><p>Köyler şehirlerini besler. Birini yağmalarsan seçim senin: alabildiğini al ya da yerle bir et.</p></div>
         <div class="card"><h4>Turnuvalar</h4><p>Şehir arenalarında kör silahlarla turnuvalar yapılır. Altın ve şöhret için kazan.</p></div>
         <div class="card"><h4>Mini harita</h4><p>Yakınındaki insanlar ve yerler için <kbd>V</kbd>, ayrıntılı harita için <kbd>F10</kbd> tuşuna bas.</p></div>
+        <div class="card"><h4>Yanında yiyecek taşı</h4><p>Pazarlar ve köy ihtiyarları satar. Sonbaharda ucuz, kışın daha pahalıdır.</p></div>
+        <div class="card"><h4>İzleri takip et</h4><p>Açsan ve yanında yiyecek yoksa, en yakın hayvanın hangi yöne gittiğini görürsün.</p></div>
+        <div class="card"><h4>Bitkileri ara</h4><p>Yaban topraklarda otlar, yapraklar, çalılar ve kaktüsler bazen yiyecek saklar.</p></div>
+        <div class="card"><h4>Pişir</h4><p>Basit bir kamp ateşi için iki kütük ve iki çubuk yeter.</p></div>
+        <div class="card"><h4>Bir atölye satın al</h4><p>Bir şehrin lonca ustası atölye satar; her şehirde oyuncu başına bir tane. Her gün para kazandırır, zengin şehirde daha çok. Parayı lonca ustasından al. Kuşatma veya şehirle savaş ödemeyi durdurur.</p></div>
+        <div class="card"><h4>Bir oyuncuya para ver</h4><p>Bir oyuncuya sağ tıkla ve Dinar ver'i seç ya da <code>/warband pay</code>, ad ve miktar yaz. Oyuncu dünyanın herhangi bir yerinde olabilir.</p></div>
+        <div class="card"><h4>Haberler</h4><p>Sunucuda savaş ve kuşatma haberleri sohbette görünmez. Notlarında (<kbd>B</kbd>), Son Mesajlar altında açabilirsin.</p></div>
       </div>
     </section>
 
@@ -322,7 +328,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Bağlılık yemini et</strong> ve lordunun krallığına hizmet et. Sadık vasallara tımar verilir: kaleler, şehirler ve köyler.</li>
         <li><strong>Bir krallık kur.</strong> Kendi toprağın varsa bir devlet ilan edebilir, lordları sana katılmaya ikna edebilir ve nasıl yönetileceğini seçebilirsin. Son şehrini ve kalesini kaybeden devlet yok olur.</li>
-        <li><strong>Kendi sancağını çiz.</strong> Soylu olunca Fraksiyon sekmesini aç veya <code>/warband banner</code> yaz ve onu elinle boya. Toprağının ve tımarlarının üstünde dalgalanır, bazı askerlerin de onu taşır.</li>
+        <li><strong>Sancağını çiz.</strong> Soylu olunca <code>/warband banner</code> yaz ve elle boya. Topraklarında dalgalanır; askerlerin ve kale muhafızların onu kalkanlarında taşır.</li>
+        <li><strong>Kale muhafızları.</strong> Ülkenin kalelerini hükümdarın kendi kültüründen askerler korur.</li>
         <li><strong>Toprağınla ayrıl.</strong> Bir fraksiyondan ayrılırsan tımarların sende kalır ve kendi devletini ilan edebilirsin.</li>
         <li><strong>Varis ve naip.</strong> Hükümdar bir varis ve varis çocukken ya da hükümdar esirken yönetecek bir naip atayabilir.</li>
         <li><strong>Mareşal.</strong> Bir krallığın mareşali veya hükümdarı lordlarına saldırma, savunma veya devriye emri verebilir.</li>
@@ -404,6 +411,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Tapınaklar.</strong> İnancının ibadet yerlerinde dua et ve bağış yap. Haftada bir kez dua, üç günlük bir kutsama kazandırır.</li>
         <li><strong>Din değiştirme.</strong> İnancını bir tapınakta değiştirebilirsin. Soyluları kendi inancına ikna et ya da bir devlete fermanla veya oylamayla resmî din kabul ettir.</li>
+        <li><strong>Kültür.</strong> Kültürün sana küçük bir üstünlük verir. Bir ülkeyi yönetiyorsan kalelerini kimin koruyacağını da belirler.</li>
+        <li><strong>Başka birini benimse.</strong> Bir yerleşimin menüsünde Kültür'ü seç ve orada yaşayan halklardan birini al. İlk değişiklik ücretsizdir. Sonrakiler 300 dinar tutar ve aralarında 28 gün olmalıdır.</li>
         <li><strong>Huzursuzluk.</strong> Başka inançtan veya kültürden bir halkı yönetmek huzursuzluk doğurur; iyi yönetim, garnizon ve kendi kültürlerinden bir vali işe yarar.</li>
         <li><strong>Darşiler.</strong> Pers esintili bir halk; kendi asker ağaçları, kendi muharebe öğretileri ve Zerdüşt inançları vardır.</li>
       </ul>
@@ -416,7 +425,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ol class="steps">
         <li><strong>Toprağını sahiplen.</strong> Üstünde dur, <kbd>L</kbd> tuşuna bas ve sahiplenmeyi seç. 64 odun ve 32 taş ister, para istemez. Bir kütük 4 odun sayılır, yani 16 kütük yeter.</li>
         <li><strong>Onu kendinin yap.</strong> Sancağının dikili olduğu 49'a 49 blokluk bir arsan olur; orada başka kimse inşa edemez veya kıramaz. En çok üç arsan olabilir.</li>
-        <li><strong>Bir köy kur.</strong> Halkı senin kültürünü ve inancını paylaşır. İşçi tut, toprağını yukarıdan görmek için <kbd>K</kbd> tuşuna bas ve yapacakları binaları yerleştir.</li>
+        <li><strong>Bir köy kur.</strong> Arazinde <kbd>L</kbd> tuşuna bas ve onu köye yükselt. Ücretsizdir; halkı kültürünü ve inancını paylaşır. Köy bir tımar sayılır, yani krallık ilan edebilirsin.</li>
         <li><strong>Büyü.</strong> Yollar ve köprüler yap. Köy toprak sayılır, yani bir krallık ilan edebilirsin. Yabandaki bir köy kaleye ve kendi fraksiyonunun merkezine bile dönüşebilir.</li>
       </ol>
     </section>
@@ -427,6 +436,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <p>Kalradya'nın kıyıları canlıdır: kıyı şehirlerinde gemi satan tersaneler vardır, lordlar ve tüccarlar limanlar arasında yelken açar, akıncılar denizde saldırır.</p>
       <figure><img src="/guide/img/sea.jpg" alt="Bir tersanenin ve dalgakıranının yanında yeni suya indirilmiş bir gemi" loading="lazy" width="1280" height="720"><figcaption>Bir kıyı şehrinin tersanesinden suya indirilen gemi.</figcaption></figure>
       <ul>
+        <li><strong>Kendi gemin.</strong> Kıyı şehirleri tersanelerinde gemi satar. Kıyıya yakın kendi tımarında 3.000 dinara bir tersane kurabilirsin.</li>
         <li><strong>Ticaret gemileri.</strong> Alışveriş yapmak, eşlik etmek veya geçiş parası istemek için birine seslen. Borda edip gemiyi ganimet olarak da alabilirsin.</li>
         <li><strong>Korsan sığınakları.</strong> Akıncılar gizli koylardan yelken açar. Yakınlarındaki gemiler daha çok tehlikededir. Güvenli geçiş için öde ya da sığınağı temizle.</li>
       </ul>
@@ -444,7 +454,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Mount &amp; Craft oyuncu rehberi, sürüm 1.3.2 için.</span>
+    <span>Mount &amp; Craft oyuncu rehberi, sürüm 1.3.3 için.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Başa dön</a>
   </div>
 </footer>

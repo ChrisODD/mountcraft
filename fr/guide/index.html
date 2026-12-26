@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Guide du joueur · version 1.3.2</span>
+  <span class="eyebrow">Guide du joueur · version 1.3.3</span>
   <h1>Partez bien préparé.</h1>
   <p class="lede">Tout ce qu'il faut pour passer de <strong>cavalier solitaire armé d'une épée</strong> à seigneur avec une armée, une famille et des terres : les commandes, votre bande de guerre, la bataille, la campagne, les royaumes, les sièges, le mariage, la foi, la construction et la mer.</p>
 </section>
@@ -173,8 +173,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <tr><td><kbd>M</kbd></td><td>Carte du monde de Calradia</td></tr>
         <tr><td><kbd>F10</kbd></td><td>Carte détaillée : une vue plus proche des terres autour de vous</td></tr>
         <tr><td><kbd>V</kbd></td><td>Afficher ou masquer la mini-carte des environs</td></tr>
-        <tr><td><kbd>L</kbd></td><td>Menu des terres : revendiquer des terres, construire et engager des ouvriers</td></tr>
-        <tr><td><kbd>K</kbd></td><td>Voir vos propres terres d'en haut et placer des bâtiments</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Menu des terres : revendiquer des terres et en faire un village</td></tr>
         <tr><td><kbd>N</kbd></td><td>Journal de quêtes et guide</td></tr>
         <tr><td><kbd>B</kbd></td><td>Notes : journal de jeu, personnages, lieux, factions</td></tr>
         <tr><td><kbd>F6</kbd> <kbd>F7</kbd> <kbd>F8</kbd></td><td>Ordres à vos soldats : suivez-moi, tenez la position, chargez</td></tr>
@@ -311,6 +310,13 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <div class="card"><h4>Villages</h4><p>Les villages nourrissent leurs villes. Si vous en pillez un, à vous de choisir : prendre ce que vous pouvez ou le raser.</p></div>
         <div class="card"><h4>Tournois</h4><p>Les arènes des villes organisent des tournois avec des armes émoussées. Gagnez pour l'or et la renommée.</p></div>
         <div class="card"><h4>La mini-carte</h4><p>Appuyez sur <kbd>V</kbd> pour les gens et les lieux proches, ou sur <kbd>F10</kbd> pour la carte détaillée.</p></div>
+        <div class="card"><h4>Emportez de la nourriture</h4><p>Les marchés et les anciens des villages en vendent. Elle est bon marché en automne et plus chère en hiver.</p></div>
+        <div class="card"><h4>Suivez les traces</h4><p>Si vous avez faim et rien à manger, vous voyez par où est parti l'animal le plus proche.</p></div>
+        <div class="card"><h4>Fouillez les plantes</h4><p>Dans les terres sauvages, l'herbe, les feuilles, les buissons et les cactus cachent parfois de quoi manger.</p></div>
+        <div class="card"><h4>Faites-la cuire</h4><p>Un feu de camp simple demande deux bûches et deux bâtons.</p></div>
+        <div class="card"><h4>Achetez un atelier</h4><p>Le maître de guilde d'une ville vend des ateliers, un par joueur dans chaque ville. Ils rapportent chaque jour, et davantage dans une ville riche. Récupérez l'argent auprès du maître de guilde. Un siège ou une guerre avec la ville arrête les gains.</p></div>
+        <div class="card"><h4>Donner de l'argent à un joueur</h4><p>Faites un clic droit sur un joueur et choisissez Donner des deniers, ou tapez <code>/warband pay</code> avec le nom et le montant. Le joueur peut être n'importe où dans le monde.</p></div>
+        <div class="card"><h4>Nouvelles</h4><p>Sur un serveur, les nouvelles des guerres et des sièges n'apparaissent pas dans le chat. Vous pouvez les activer dans vos notes (<kbd>B</kbd>), sous Messages récents.</p></div>
       </div>
     </section>
 
@@ -322,7 +328,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Prêtez serment</strong> à un seigneur et servez son royaume. Les vassaux loyaux reçoivent des fiefs : châteaux, villes et villages.</li>
         <li><strong>Fondez un royaume.</strong> Avec des terres à vous, vous pouvez proclamer un royaume, convaincre des seigneurs de vous rejoindre et choisir comment il est gouverné. Un royaume qui perd sa dernière ville et son dernier château disparaît.</li>
-        <li><strong>Dessinez votre bannière.</strong> Une fois noble, ouvrez l'onglet Faction ou tapez <code>/warband banner</code> et peignez-la à la main. Elle flotte sur vos terres et vos fiefs, et certains de vos soldats la portent.</li>
+        <li><strong>Dessinez votre bannière.</strong> Une fois noble, tapez <code>/warband banner</code> et peignez-la à la main. Elle flotte sur vos terres, et vos soldats et gardes de château la portent sur leurs boucliers.</li>
+        <li><strong>Gardes de château.</strong> Des soldats de la culture du souverain gardent les châteaux du royaume.</li>
         <li><strong>Partez avec vos terres.</strong> Si vous quittez une faction, vous gardez vos fiefs et pouvez proclamer votre propre royaume.</li>
         <li><strong>Héritier et régent.</strong> Un monarque peut nommer un héritier, et un régent qui gouverne tant que l'héritier est enfant ou que le souverain est captif.</li>
         <li><strong>Maréchal.</strong> Le maréchal ou le souverain d'un royaume peut ordonner à ses seigneurs d'attaquer, de défendre ou de patrouiller.</li>
@@ -404,6 +411,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Temples.</strong> Priez et faites des dons dans les lieux de culte de votre foi. Une prière vous vaut une bénédiction de trois jours, une fois par semaine.</li>
         <li><strong>Conversion.</strong> Vous pouvez changer de foi dans un temple. Amenez des nobles à la vôtre, ou faites adopter à un royaume une religion d'État par décret ou par vote.</li>
+        <li><strong>Culture.</strong> Votre culture vous donne un petit avantage. Si vous gouvernez un royaume, elle décide aussi de qui garde ses châteaux.</li>
+        <li><strong>En adopter une autre.</strong> Choisissez Culture dans le menu d'une colonie, puis l'un des peuples qui y vivent. Le premier changement est gratuit. Les suivants coûtent 300 deniers, avec 28 jours entre deux changements.</li>
         <li><strong>Troubles.</strong> Gouverner un peuple d'une autre foi ou d'une autre culture nourrit les troubles ; une bonne administration, une garnison et un gouverneur de sa culture aident.</li>
         <li><strong>Les Darshi.</strong> Un peuple d'inspiration perse, avec son arbre des troupes, sa doctrine de combat et la foi zoroastrienne.</li>
       </ul>
@@ -416,7 +425,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ol class="steps">
         <li><strong>Revendiquez vos terres.</strong> Placez-vous dessus, appuyez sur <kbd>L</kbd> et choisissez de les revendiquer. Cela coûte 64 bois et 32 pierres, et pas d'argent. Une bûche compte pour 4 bois : 16 bûches suffisent.</li>
         <li><strong>Faites-les vôtres.</strong> Vous obtenez 49 blocs sur 49 avec votre bannière, où personne d'autre ne peut construire ni casser. Vous pouvez tenir jusqu'à trois parcelles.</li>
-        <li><strong>Fondez un village.</strong> Ses habitants partagent votre culture et votre foi. Engagez des ouvriers, appuyez sur <kbd>K</kbd> pour voir vos terres d'en haut et placez les bâtiments qu'ils élèveront.</li>
+        <li><strong>Fondez un village.</strong> Appuyez sur <kbd>L</kbd> sur votre terre et faites-en un village. C'est gratuit, et ses habitants partagent votre culture et votre foi. Un village est un fief : vous pouvez donc proclamer un royaume.</li>
         <li><strong>Grandissez.</strong> Tracez des routes et des ponts. Un village compte comme une terre : vous pouvez donc proclamer un royaume. Un village en terre sauvage peut même devenir un château et le siège de votre propre faction.</li>
       </ol>
     </section>
@@ -427,6 +436,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <p>Les côtes de Calradia sont vivantes : les villes côtières ont des chantiers navals qui vendent des navires, seigneurs et marchands naviguent de port en port, et des pillards frappent en mer.</p>
       <figure><img src="/guide/img/sea.jpg" alt="Un navire tout juste lancé près d'un chantier naval et de sa digue" loading="lazy" width="1280" height="720"><figcaption>Un navire lancé par le chantier naval d'une ville côtière.</figcaption></figure>
       <ul>
+        <li><strong>Votre propre navire.</strong> Les villes côtières vendent des navires à leur chantier naval. Dans un fief à vous près de la côte, vous pouvez construire un chantier naval pour 3 000 deniers.</li>
         <li><strong>Navires marchands.</strong> Hélez-en un pour commercer, l'escorter ou exiger un péage. Vous pouvez aussi l'aborder et garder le navire comme prise.</li>
         <li><strong>Repaires de pirates.</strong> Les pillards partent de criques cachées. Les navires qui passent près d'elles courent plus de danger. Payez pour passer en sûreté, ou nettoyez le repaire.</li>
       </ul>
@@ -444,7 +454,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Guide du joueur de Mount &amp; Craft, pour la version 1.3.2.</span>
+    <span>Guide du joueur de Mount &amp; Craft, pour la version 1.3.3.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Retour en haut</a>
   </div>
 </footer>

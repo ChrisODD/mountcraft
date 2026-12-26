@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Guía del jugador · versión 1.3.2</span>
+  <span class="eyebrow">Guía del jugador · versión 1.3.3</span>
   <h1>Cabalga bien preparado.</h1>
   <p class="lede">Todo lo que necesitas para pasar de <strong>jinete solitario con una espada</strong> a señor con ejército, familia y tierras propias: los controles, tu banda de guerra, la batalla, la campaña, los reinos, los asedios, el matrimonio, la fe, la construcción y el mar.</p>
 </section>
@@ -173,8 +173,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <tr><td><kbd>M</kbd></td><td>Mapa del mundo de Calradia</td></tr>
         <tr><td><kbd>F10</kbd></td><td>Mapa detallado: una vista más cercana del terreno que te rodea</td></tr>
         <tr><td><kbd>V</kbd></td><td>Mostrar u ocultar el minimapa cercano</td></tr>
-        <tr><td><kbd>L</kbd></td><td>Menú de tierras: reclamar tierras, construir y contratar trabajadores</td></tr>
-        <tr><td><kbd>K</kbd></td><td>Ver tus propias tierras desde arriba y colocar edificios</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Menú de tierras: reclamar tierras y convertirlas en aldea</td></tr>
         <tr><td><kbd>N</kbd></td><td>Diario de misiones y guía</td></tr>
         <tr><td><kbd>B</kbd></td><td>Notas: registro, personajes, lugares, facciones</td></tr>
         <tr><td><kbd>F6</kbd> <kbd>F7</kbd> <kbd>F8</kbd></td><td>Órdenes a tus tropas: seguidme, mantened la posición, a la carga</td></tr>
@@ -311,6 +310,13 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <div class="card"><h4>Aldeas</h4><p>Las aldeas alimentan a sus ciudades. Si saqueas una, tú eliges: llevarte lo que puedas o arrasarla.</p></div>
         <div class="card"><h4>Torneos</h4><p>Las arenas de las ciudades celebran torneos con armas sin filo. Gana para conseguir oro y renombre.</p></div>
         <div class="card"><h4>El minimapa</h4><p>Pulsa <kbd>V</kbd> para ver la gente y los lugares cercanos, o <kbd>F10</kbd> para el mapa detallado.</p></div>
+        <div class="card"><h4>Lleva comida</h4><p>La venden los mercados y los ancianos de las aldeas. Es barata en otoño y más cara en invierno.</p></div>
+        <div class="card"><h4>Sigue las huellas</h4><p>Si tienes hambre y no llevas comida, verás hacia dónde fue el animal más cercano.</p></div>
+        <div class="card"><h4>Busca entre las plantas</h4><p>En tierra salvaje, la hierba, las hojas, los arbustos y los cactus esconden a veces algo de comer.</p></div>
+        <div class="card"><h4>Cocínala</h4><p>Una hoguera sencilla cuesta dos troncos y dos palos.</p></div>
+        <div class="card"><h4>Compra un taller</h4><p>El maestro del gremio de una ciudad vende talleres, uno por jugador en cada ciudad. Dan dinero cada día, y más en una ciudad rica. Recógelo con el maestro del gremio. Un asedio o una guerra con la ciudad detiene el pago.</p></div>
+        <div class="card"><h4>Dar dinero a un jugador</h4><p>Haz clic derecho en otro jugador y elige Dar denares, o escribe <code>/warband pay</code> con el nombre y la cantidad. El jugador puede estar en cualquier parte del mundo.</p></div>
+        <div class="card"><h4>Noticias</h4><p>En un servidor, las noticias de guerras y asedios no salen en el chat. Puedes activarlas en tus notas (<kbd>B</kbd>), en Mensajes recientes.</p></div>
       </div>
     </section>
 
@@ -322,7 +328,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Jura lealtad</strong> a un señor y sirve a su reino. Los vasallos leales reciben feudos: castillos, ciudades y aldeas.</li>
         <li><strong>Funda un reino.</strong> Con tierras propias puedes proclamar un reino, convencer a señores para que se unan a ti y elegir cómo se gobierna. Un reino que pierde su última ciudad y su último castillo deja de existir.</li>
-        <li><strong>Dibuja tu propio estandarte.</strong> Cuando seas noble, abre la pestaña Facción o escribe <code>/warband banner</code> y píntalo a mano. Ondea sobre tus tierras y feudos, y algunos de tus soldados lo llevan.</li>
+        <li><strong>Dibuja tu estandarte.</strong> Cuando seas noble, escribe <code>/warband banner</code> y píntalo a mano. Ondea sobre tus tierras, y tus soldados y guardias del castillo lo llevan en sus escudos.</li>
+        <li><strong>Guardias del castillo.</strong> Soldados de la cultura del gobernante guardan los castillos del reino.</li>
         <li><strong>Vete con tus tierras.</strong> Si dejas una facción, conservas los feudos que tienes y puedes proclamar un reino propio.</li>
         <li><strong>Heredero y regente.</strong> Un monarca puede nombrar un heredero, y un regente que gobierne mientras el heredero sea niño o el soberano esté cautivo.</li>
         <li><strong>Mariscal.</strong> El mariscal o el soberano de un reino puede ordenar a sus señores que ataquen, defiendan o patrullen.</li>
@@ -404,6 +411,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Templos.</strong> Reza y haz ofrendas en los lugares de culto de tu fe. Una oración te da una bendición de tres días, una vez por semana.</li>
         <li><strong>Conversión.</strong> Puedes cambiar de fe en un templo. Atrae a los nobles a la tuya, o haz que un reino adopte una religión de Estado por decreto o por votación.</li>
+        <li><strong>Cultura.</strong> Tu cultura te da una pequeña ventaja propia. Si gobiernas un reino, también decide quién guarda sus castillos.</li>
+        <li><strong>Adopta otra.</strong> Elige Cultura en el menú de un asentamiento y uno de los pueblos que viven allí. El primer cambio es gratis. Los siguientes cuestan 300 denares, con 28 días entre cambios.</li>
         <li><strong>Descontento.</strong> Gobernar a un pueblo de otra fe o cultura provoca descontento; ayudan una buena administración, una guarnición y un gobernador de su misma cultura.</li>
         <li><strong>Los darshi.</strong> Un pueblo de inspiración persa con su propio árbol de tropas, su propia doctrina de combate y la fe zoroástrica.</li>
       </ul>
@@ -416,7 +425,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ol class="steps">
         <li><strong>Reclama tus tierras.</strong> Colócate en el sitio, pulsa <kbd>L</kbd> y elige reclamarlo. Cuesta 64 de madera y 32 de piedra, y nada de dinero. Un tronco cuenta como 4 de madera, así que bastan 16 troncos.</li>
         <li><strong>Hazlas tuyas.</strong> Obtienes 49 por 49 bloques con tu estandarte, donde nadie más puede construir ni romper. Puedes tener hasta tres parcelas.</li>
-        <li><strong>Funda una aldea.</strong> Su gente comparte tu cultura y tu fe. Contrata trabajadores, pulsa <kbd>K</kbd> para ver tus tierras desde arriba y coloca edificios para que los levanten.</li>
+        <li><strong>Funda una aldea.</strong> Pulsa <kbd>L</kbd> en tu tierra y mejórala a aldea. Es gratis, y su gente comparte tu cultura y tu fe. Una aldea es un feudo, así que puedes proclamar un reino.</li>
         <li><strong>Crece.</strong> Traza caminos y puentes. Una aldea cuenta como tierra, así que puedes proclamar un reino. Una aldea en tierra salvaje puede incluso convertirse en castillo y en la sede de tu propia facción.</li>
       </ol>
     </section>
@@ -427,6 +436,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <p>Las costas de Calradia están vivas: las ciudades costeras tienen astilleros que venden barcos, señores y mercaderes navegan entre puertos, y los saqueadores atacan en el mar.</p>
       <figure><img src="/guide/img/sea.jpg" alt="Un barco recién botado junto a un astillero y su rompeolas" loading="lazy" width="1280" height="720"><figcaption>Un barco botado en el astillero de una ciudad costera.</figcaption></figure>
       <ul>
+        <li><strong>Tu propio barco.</strong> Las ciudades costeras venden barcos en su astillero. En un feudo tuyo cerca de la costa puedes construir un astillero por 3000 denares.</li>
         <li><strong>Barcos mercantes.</strong> Llama a uno para comerciar, escoltarlo o exigir un peaje. También puedes abordarlo y quedarte el barco como botín.</li>
         <li><strong>Refugios de piratas.</strong> Los saqueadores zarpan de calas ocultas. Los barcos que pasan cerca corren más peligro. Paga por un paso seguro o limpia el refugio.</li>
       </ul>
@@ -444,7 +454,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Guía del jugador de Mount &amp; Craft, para la versión 1.3.2.</span>
+    <span>Guía del jugador de Mount &amp; Craft, para la versión 1.3.3.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Volver arriba</a>
   </div>
 </footer>

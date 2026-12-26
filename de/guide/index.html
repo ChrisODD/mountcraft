@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Spielerhandbuch · Version 1.3.2</span>
+  <span class="eyebrow">Spielerhandbuch · Version 1.3.3</span>
   <h1>Reite gut vorbereitet los.</h1>
   <p class="lede">Alles, was du brauchst, um vom <strong>einsamen Reiter mit einem Schwert</strong> zum Herrn mit Heer, Familie und eigenem Land zu werden: Steuerung, Kriegerschar, Schlachten, Feldzug, Königreiche, Belagerungen, Heirat, Glauben, Bauen und die See.</p>
 </section>
@@ -173,8 +173,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <tr><td><kbd>M</kbd></td><td>Weltkarte von Kalradien</td></tr>
         <tr><td><kbd>F10</kbd></td><td>Detailkarte: ein genauerer Blick auf das Land um dich herum</td></tr>
         <tr><td><kbd>V</kbd></td><td>Minikarte der Umgebung ein- und ausblenden</td></tr>
-        <tr><td><kbd>L</kbd></td><td>Landmenü: Land beanspruchen, bauen und Arbeiter anheuern</td></tr>
-        <tr><td><kbd>K</kbd></td><td>Dein eigenes Land von oben sehen und Gebäude platzieren</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Landmenü: Land beanspruchen und zum Dorf ausbauen</td></tr>
         <tr><td><kbd>N</kbd></td><td>Aufgabenbuch und Handbuch</td></tr>
         <tr><td><kbd>B</kbd></td><td>Notizen: Spielprotokoll, Personen, Orte, Fraktionen</td></tr>
         <tr><td><kbd>F6</kbd> <kbd>F7</kbd> <kbd>F8</kbd></td><td>Befehle an deine Truppen: folgt mir, haltet diese Stellung, Angriff</td></tr>
@@ -311,6 +310,13 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <div class="card"><h4>Dörfer</h4><p>Dörfer ernähren ihre Städte. Plünderst du eines, hast du die Wahl: nimm, was du kannst, oder brenn es nieder.</p></div>
         <div class="card"><h4>Turniere</h4><p>In den Arenen der Städte finden Turniere mit stumpfen Waffen statt. Der Sieg bringt Gold und Ruhm.</p></div>
         <div class="card"><h4>Die Minikarte</h4><p>Drücke <kbd>V</kbd> für Personen und Orte in deiner Nähe oder <kbd>F10</kbd> für die Detailkarte.</p></div>
+        <div class="card"><h4>Nimm Essen mit</h4><p>Märkte und Dorfälteste verkaufen es. Im Herbst ist es billig, im Winter teurer.</p></div>
+        <div class="card"><h4>Folge den Spuren</h4><p>Wenn du hungrig bist und kein Essen dabeihast, siehst du, wohin das nächste Tier gelaufen ist.</p></div>
+        <div class="card"><h4>Durchsuche die Pflanzen</h4><p>In der Wildnis verbergen Gras, Blätter, Büsche und Kakteen manchmal etwas Essbares.</p></div>
+        <div class="card"><h4>Koch es</h4><p>Ein einfaches Lagerfeuer braucht zwei Stämme und zwei Stöcke.</p></div>
+        <div class="card"><h4>Kaufe eine Werkstatt</h4><p>Der Gildenmeister einer Stadt verkauft Werkstätten, pro Stadt eine je Spieler. Sie bringen jeden Tag Geld, in einer reichen Stadt mehr. Hol es beim Gildenmeister ab. Eine Belagerung oder ein Krieg mit der Stadt stoppt die Zahlung.</p></div>
+        <div class="card"><h4>Einem Spieler Geld geben</h4><p>Klicke mit rechts auf einen Spieler und wähle „Denare geben“, oder tippe <code>/warband pay</code> mit dem Namen und dem Betrag. Der Spieler kann überall auf der Welt sein.</p></div>
+        <div class="card"><h4>Neuigkeiten</h4><p>Auf einem Server erscheinen Nachrichten über Kriege und Belagerungen nicht im Chat. Du kannst sie in deinen Notizen (<kbd>B</kbd>) unter „Aktuelle Nachrichten“ einschalten.</p></div>
       </div>
     </section>
 
@@ -322,7 +328,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Schwöre einem Lord die Treue</strong> und diene seinem Königreich. Treue Vasallen erhalten Lehen: Burgen, Städte und Dörfer.</li>
         <li><strong>Gründe ein Königreich.</strong> Mit eigenem Land kannst du ein Reich ausrufen, Lords für dich gewinnen und bestimmen, wie es regiert wird. Ein Reich, das seine letzte Stadt und Burg verliert, hört auf zu bestehen.</li>
-        <li><strong>Zeichne dein eigenes Banner.</strong> Sobald du adlig bist, öffne den Reiter „Fraktion“ oder gib <code>/warband banner</code> ein und male es von Hand. Es weht über deinem Land und deinen Lehen, und einige deiner Soldaten tragen es.</li>
+        <li><strong>Zeichne dein Banner.</strong> Sobald du adlig bist, gib <code>/warband banner</code> ein und male es selbst. Es weht über deinem Land, und deine Soldaten und Burgwachen tragen es auf ihren Schilden.</li>
+        <li><strong>Burgwachen.</strong> Soldaten aus der Kultur des Herrschers bewachen die Burgen des Reiches.</li>
         <li><strong>Geh mit deinem Land.</strong> Verlässt du eine Fraktion, behältst du deine Lehen und kannst dein eigenes Reich ausrufen.</li>
         <li><strong>Erbe und Regent.</strong> Ein Monarch kann einen Erben bestimmen und einen Regenten, der regiert, solange der Erbe ein Kind oder der Herrscher gefangen ist.</li>
         <li><strong>Marschall.</strong> Der Marschall oder Herrscher eines Königreichs kann dessen Lords befehlen, anzugreifen, zu verteidigen oder zu patrouillieren.</li>
@@ -404,6 +411,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ul>
         <li><strong>Tempel.</strong> Bete und spende an den Gebetsstätten deines Glaubens. Ein Gebet bringt dir einmal in der Woche einen Segen für drei Tage.</li>
         <li><strong>Bekehrung.</strong> In einem Tempel kannst du deinen Glauben wechseln. Überzeuge Adlige von deinem, oder lass ein Reich durch Erlass oder Abstimmung eine Staatsreligion annehmen.</li>
+        <li><strong>Kultur.</strong> Deine Kultur gibt dir einen kleinen eigenen Vorteil. Wenn du ein Reich regierst, bestimmt sie auch, wer seine Burgen bewacht.</li>
+        <li><strong>Eine andere annehmen.</strong> Wähle „Kultur“ im Menü einer Siedlung und dann eines der Völker, die dort leben. Der erste Wechsel ist kostenlos. Spätere kosten 300 Denare, mit 28 Tagen dazwischen.</li>
         <li><strong>Unruhe.</strong> Wer ein Volk mit anderem Glauben oder anderer Kultur regiert, schürt Unruhe; gute Verwaltung, eine Garnison und ein Statthalter aus ihrer Kultur helfen dagegen.</li>
         <li><strong>Die Darshi.</strong> Ein Volk nach persischem Vorbild mit eigenem Truppenbaum, eigener Kampfweise und dem zoroastrischen Glauben.</li>
       </ul>
@@ -416,7 +425,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <ol class="steps">
         <li><strong>Beanspruche dein Land.</strong> Stell dich darauf, drücke <kbd>L</kbd> und wähle, es zu beanspruchen. Das kostet 64 Holz und 32 Stein, aber kein Geld. Ein Stamm zählt als 4 Holz, 16 Stämme genügen also.</li>
         <li><strong>Mach es zu deinem.</strong> Du bekommst 49 mal 49 Blöcke mit deinem Banner, auf denen niemand sonst bauen oder abbauen kann. Bis zu drei Grundstücke kannst du halten.</li>
-        <li><strong>Gründe ein Dorf.</strong> Seine Bewohner teilen deine Kultur und deinen Glauben. Heuere Arbeiter an, drücke <kbd>K</kbd>, um dein Land von oben zu sehen, und platziere Gebäude, die sie errichten.</li>
+        <li><strong>Gründe ein Dorf.</strong> Drücke auf deinem Land <kbd>L</kbd> und baue es zum Dorf aus. Das ist kostenlos, und die Bewohner teilen deine Kultur und deinen Glauben. Ein Dorf ist ein Lehen, du kannst also ein Königreich ausrufen.</li>
         <li><strong>Wachse.</strong> Lege Straßen und Brücken an. Ein Dorf zählt als Land, also kannst du ein Königreich ausrufen. Ein Dorf in der Wildnis kann sogar zur Burg und zum Sitz deiner eigenen Fraktion werden.</li>
       </ol>
     </section>
@@ -427,6 +436,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
       <p>Kalradiens Küsten leben: Küstenstädte haben Werften, die Schiffe verkaufen, Lords und Händler segeln von Hafen zu Hafen, und Räuber schlagen auf See zu.</p>
       <figure><img src="/guide/img/sea.jpg" alt="Ein frisch vom Stapel gelaufenes Schiff neben einer Werft und ihrem Wellenbrecher" loading="lazy" width="1280" height="720"><figcaption>Ein Schiff aus der Werft einer Küstenstadt.</figcaption></figure>
       <ul>
+        <li><strong>Dein eigenes Schiff.</strong> Küstenstädte verkaufen in ihrer Werft Schiffe. In einem eigenen Lehen nahe der Küste kannst du für 3.000 Denare eine Werft bauen.</li>
         <li><strong>Handelsschiffe.</strong> Ruf eines an, um zu handeln, es zu begleiten oder Zoll zu fordern. Du kannst es auch entern und als Beute behalten.</li>
         <li><strong>Piratenbuchten.</strong> Räuber segeln aus versteckten Buchten los. In ihrer Nähe sind Schiffe stärker gefährdet. Bezahle für freie Fahrt oder räum die Bucht aus.</li>
       </ul>
@@ -444,7 +454,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Spielerhandbuch von Mount &amp; Craft, für Version 1.3.2.</span>
+    <span>Spielerhandbuch von Mount &amp; Craft, für Version 1.3.3.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Zurück nach oben</a>
   </div>
 </footer>
