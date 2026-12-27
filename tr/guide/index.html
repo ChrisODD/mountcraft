@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Oyuncu rehberi · sürüm 1.3.3</span>
+  <span class="eyebrow">Oyuncu rehberi · sürüm 1.3.4</span>
   <h1>Yola hazırlıklı çık.</h1>
   <p class="lede"><strong>Kılıçlı yalnız bir atlıdan</strong> ordusu, ailesi ve kendi toprağı olan bir lorda dönüşmek için gereken her şey: kontroller, savaş grubun, muharebe, sefer, krallıklar, kuşatmalar, evlilik, inanç, inşaat ve deniz.</p>
 </section>
@@ -263,6 +263,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Savunmayı kır</strong>: bir tekme at (<kbd>G</kbd>) ve toparlanmadan vur.</li>
         <li><strong>At üstünde.</strong> Mızrakla hücum et ve ezici bir darbe için dörtnala giderken yatır ya da eyerden kılıç savur.</li>
         <li><strong>Atışlar.</strong> Yaylar, arbaletler ve fırlatılan silahlar başa daha sert vurur.</li>
+        <li><strong>Fırlatma silahları.</strong> Cirit, balta ya da bıçağı geriye çekmek için sağ tıkı basılı tut, fırlatmak için bırak.</li>
       </ul>
       <h3>Meydan muharebeleri</h3>
       <p>Düşman bir birlikle karşılaşınca muharebe kendi alanında başlar. Adamların yanında yerini alır, takviyeler dalga dalga gelir. Geri çekilme dahil muharebe seçenekleri için <kbd>O</kbd> tuşuna bas. Yenilen düşmanlar esir alınabilir; iyi bir cerrah düşen askerlerini kurtarabilir.</p>
@@ -305,9 +306,11 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <div class="card"><h4>Mevsimler</h4><p>Kış orduları ve gemileri yavaşlatır, hasadı azaltır ve yiyeceği pahalılaştırır. Sonbahar ucuz yiyecek getirir.</p></div>
         <div class="card"><h4>Canavar inleri</h4><p>Yabanda mezar odaları, örümcek yuvaları, kurt inleri ve başka sığınaklar vardır. Hazinesi için birini temizle, canavarları bir süre uzak durur.</p></div>
         <div class="card"><h4>Lordlar</h4><p>Dostluklarını kazanmak için konuş, görev yap ve ziyafet ver. Bir lordun sana bir günde ne kadar ısınabileceği sınırlıdır.</p></div>
+        <div class="card"><h4>Yoldaki lordlar</h4><p>Lordlar bir yerden diğerine at sürer, kasabalar arasında at arabasına biner ya da denize açılır. İskelelerde onların denize açıldığını görebilirsin.</p></div>
         <div class="card"><h4>Kervanlar</h4><p>Tüccarlar şehirler arasında, kıyının elverdiği yerde denizden yolculuk eder. Onları koru ya da yağmala ve düşman edin.</p></div>
         <div class="card"><h4>Madenler</h4><p>Madenler haritanda işaretlidir: keşfedilecek galeriler, kazılacak cevher ve bazen içeride haydutlar veya yaşayan ölüler.</p></div>
         <div class="card"><h4>Köyler</h4><p>Köyler şehirlerini besler. Birini yağmalarsan seçim senin: alabildiğini al ya da yerle bir et.</p></div>
+        <div class="card"><h4>Lordu olmayan köy</h4><p>Bir köyün lordu varis bırakmadan ölürse köyün menüsü ve dünya haritası bunu gösterir. Herkes milisini yenip köyü alabilir.</p></div>
         <div class="card"><h4>Turnuvalar</h4><p>Şehir arenalarında kör silahlarla turnuvalar yapılır. Altın ve şöhret için kazan.</p></div>
         <div class="card"><h4>Mini harita</h4><p>Yakınındaki insanlar ve yerler için <kbd>V</kbd>, ayrıntılı harita için <kbd>F10</kbd> tuşuna bas.</p></div>
         <div class="card"><h4>Yanında yiyecek taşı</h4><p>Pazarlar ve köy ihtiyarları satar. Sonbaharda ucuz, kışın daha pahalıdır.</p></div>
@@ -333,13 +336,17 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Toprağınla ayrıl.</strong> Bir fraksiyondan ayrılırsan tımarların sende kalır ve kendi devletini ilan edebilirsin.</li>
         <li><strong>Varis ve naip.</strong> Hükümdar bir varis ve varis çocukken ya da hükümdar esirken yönetecek bir naip atayabilir.</li>
         <li><strong>Mareşal.</strong> Bir krallığın mareşali veya hükümdarı lordlarına saldırma, savunma veya devriye emri verebilir.</li>
-        <li><strong>Klanlar.</strong> 10. seviyeden itibaren <code>/warband clan create &lt;name&gt;</code> ile klan kur, oyuncu davet et, rütbelerini adlandır ve sancağını belirle. Klanın hangi krallığı izleyeceğine lider karar verir.</li>
-        <li><strong>Meslekler.</strong> <code>/warband job</code> hepsini listeler: yüzbaşı, muhafız, inşaatçı, çiftçi, tüccar ve madenci. Her birinin gerçek bir etkisi vardır.</li>
+        <li><strong>Hanedanlar.</strong> 10. seviyeden itibaren <code>/warband dynasty create &lt;name&gt;</code> ile hanedan kur, oyuncu davet et, rütbelerini adlandır ve sancağını belirle. Hanedanın hangi krallığı izleyeceğine lider karar verir.</li>
+        <li><strong>Meslekler.</strong> <code>/warband job</code> hepsini listeler: yüzbaşı, muhafız, inşaatçı, çiftçi, tüccar, madenci, avcı ve haydut. Her birinin gerçek bir etkisi vardır.</li>
+        <li><strong>Haydut.</strong> Krallığından ayrıl, bir kervanı soy, sonra bir haydut çetesiyle konuş. Çeteler geçmene izin verir ve sana ücretle adam verir; haydut reisinin kendi sığınağı olabilir. Soygunlar başına ödül koydurur.</li>
+        <li><strong>Avcı.</strong> Avını daha iyi fiyata satarsın ve elinde yay varken yakındaki hayvanların izlerini görürsün.</li>
       </ul>
       <h3>Tımarlarını yönetmek</h3>
       <ul>
         <li><strong>Refah, kira ve vergiler.</strong> Tımarın menüsü zenginliğini gösterir. Refah içindeki yerler sana daha çok öder.</li>
         <li><strong>Garnizon ve gelişim.</strong> Savunmak için asker yerleştir ve gelişimine yatırım yap.</li>
+        <li><strong>Hemen bitir.</strong> İnşaat sürerken Gelişim sayfasında işi hemen bitirebilirsin. Henüz yapılmamış kısmın ücretini bir kez daha ödersin.</li>
+        <li><strong>Yol yap.</strong> Gelişim sayfasında Yol yap seçeneğini ve bir yerleşimi seç. Yol diğer oyuncuların arazilerinin çevresinden dolaşır, nehirleri köprülerle geçer ve haritada görünür.</li>
         <li><strong>Mimari.</strong> Bir şehri veya kaleyi elinde tutan kişi onu başka bir kültürün tarzında yeniden yaptırabilir.</li>
         <li><strong>Huzursuzluk.</strong> Başka kültürden veya inançtan bir halk, yabancı bir lordun altında huzursuzlanır. Önlem almazsan huzursuzluk ayaklanmaya döner ve isyancılar kuşatma kurar.</li>
         <li><strong>Valiler.</strong> Yetişkin bir oğlunu veya kızını bir tımarın başına geçir. <a href="#governors">Valiler</a> bölümüne bak.</li>
@@ -454,7 +461,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Mount &amp; Craft oyuncu rehberi, sürüm 1.3.3 için.</span>
+    <span>Mount &amp; Craft oyuncu rehberi, sürüm 1.3.4 için.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Başa dön</a>
   </div>
 </footer>

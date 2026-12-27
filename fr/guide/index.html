@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Guide du joueur · version 1.3.3</span>
+  <span class="eyebrow">Guide du joueur · version 1.3.4</span>
   <h1>Partez bien préparé.</h1>
   <p class="lede">Tout ce qu'il faut pour passer de <strong>cavalier solitaire armé d'une épée</strong> à seigneur avec une armée, une famille et des terres : les commandes, votre bande de guerre, la bataille, la campagne, les royaumes, les sièges, le mariage, la foi, la construction et la mer.</p>
 </section>
@@ -263,6 +263,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Brisez une garde</strong> d'un coup de pied (<kbd>G</kbd>), puis frappez avant que l'ennemi ne se reprenne.</li>
         <li><strong>À cheval.</strong> Chargez avec une lance et couchez-la au galop pour un coup écrasant, ou taillez depuis la selle à l'épée.</li>
         <li><strong>Projectiles.</strong> Arcs, arbalètes et armes de jet font plus de dégâts à la tête.</li>
+        <li><strong>Armes de jet.</strong> Maintenez le clic droit pour armer le lancer d’un javelot, d’une hache ou d’un couteau, puis relâchez pour lancer.</li>
       </ul>
       <h3>Batailles rangées</h3>
       <p>Croisez une troupe hostile et une bataille commence sur son propre terrain. Vos hommes se déploient à vos côtés et les renforts arrivent par vagues. Appuyez sur <kbd>O</kbd> pour les options de bataille, y compris la retraite. Les ennemis vaincus peuvent être faits prisonniers ; un bon chirurgien peut sauver vos soldats tombés.</p>
@@ -305,9 +306,11 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <div class="card"><h4>Saisons</h4><p>L'hiver ralentit les armées et les navires, réduit les récoltes et rend la nourriture plus chère. L'automne apporte de la nourriture bon marché.</p></div>
         <div class="card"><h4>Repaires de monstres</h4><p>Cryptes, nids d'araignées, tanières de loups et autres repaires se cachent dans la nature. Nettoyez-en un pour son trésor, et ses monstres resteront à l'écart quelque temps.</p></div>
         <div class="card"><h4>Seigneurs</h4><p>Parlez-leur, accomplissez des tâches et donnez des festins pour gagner leur amitié. Ce que vous pouvez gagner auprès d'un seigneur en un jour est limité.</p></div>
+        <div class="card"><h4>Seigneurs en route</h4><p>Les seigneurs chevauchent d’un lieu à l’autre, prennent la diligence entre les villes ou naviguent. Sur les quais, vous pouvez les voir prendre la mer.</p></div>
         <div class="card"><h4>Caravanes</h4><p>Les marchands voyagent de ville en ville, par la mer là où la côte le permet. Escortez-les, ou pillez-les et faites-vous des ennemis.</p></div>
         <div class="card"><h4>Mines</h4><p>Les mines sont indiquées sur votre carte : des galeries à explorer, du minerai à extraire et parfois des bandits ou des morts-vivants à l'intérieur.</p></div>
         <div class="card"><h4>Villages</h4><p>Les villages nourrissent leurs villes. Si vous en pillez un, à vous de choisir : prendre ce que vous pouvez ou le raser.</p></div>
+        <div class="card"><h4>Un village sans seigneur</h4><p>Si le seigneur d’un village meurt sans héritier, le menu du village et la carte du monde l’indiquent. N’importe qui peut vaincre sa milice et le prendre.</p></div>
         <div class="card"><h4>Tournois</h4><p>Les arènes des villes organisent des tournois avec des armes émoussées. Gagnez pour l'or et la renommée.</p></div>
         <div class="card"><h4>La mini-carte</h4><p>Appuyez sur <kbd>V</kbd> pour les gens et les lieux proches, ou sur <kbd>F10</kbd> pour la carte détaillée.</p></div>
         <div class="card"><h4>Emportez de la nourriture</h4><p>Les marchés et les anciens des villages en vendent. Elle est bon marché en automne et plus chère en hiver.</p></div>
@@ -333,13 +336,17 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Partez avec vos terres.</strong> Si vous quittez une faction, vous gardez vos fiefs et pouvez proclamer votre propre royaume.</li>
         <li><strong>Héritier et régent.</strong> Un monarque peut nommer un héritier, et un régent qui gouverne tant que l'héritier est enfant ou que le souverain est captif.</li>
         <li><strong>Maréchal.</strong> Le maréchal ou le souverain d'un royaume peut ordonner à ses seigneurs d'attaquer, de défendre ou de patrouiller.</li>
-        <li><strong>Clans.</strong> Dès le niveau 10, fondez un clan avec <code>/warband clan create &lt;name&gt;</code>, invitez des joueurs, nommez ses rangs et choisissez sa bannière. Le chef décide quel royaume suit le clan.</li>
-        <li><strong>Métiers.</strong> <code>/warband job</code> en donne la liste : capitaine, garde, bâtisseur, fermier, marchand et mineur. Chacun a un effet réel.</li>
+        <li><strong>Dynasties.</strong> Dès le niveau 10, fondez une dynastie avec <code>/warband dynasty create &lt;name&gt;</code>, invitez des joueurs, nommez ses rangs et choisissez sa bannière. Le chef décide quel royaume suit la dynastie.</li>
+        <li><strong>Métiers.</strong> <code>/warband job</code> les affiche tous : capitaine, garde, bâtisseur, fermier, marchand, mineur, chasseur et bandit. Chacun a un effet réel.</li>
+        <li><strong>Bandit.</strong> Quittez votre royaume, pillez une caravane, puis parlez à une bande de bandits. Les bandes vous laissent passer et vous louent des hommes, et un chef bandit peut avoir son repaire. Les vols mettent votre tête à prix.</li>
+        <li><strong>Chasseur.</strong> Vous vendez mieux votre gibier et voyez les traces des animaux proches tant que vous tenez un arc.</li>
       </ul>
       <h3>Gérer vos fiefs</h3>
       <ul>
         <li><strong>Prospérité, rentes et impôts.</strong> Le menu d'un fief montre sa richesse. Les lieux prospères vous rapportent plus.</li>
         <li><strong>Garnison et développement.</strong> Placez des soldats pour le défendre et investissez dans son développement.</li>
+        <li><strong>Terminer aussitôt.</strong> Pendant les travaux, la page Développement propose de les terminer tout de suite. Vous payez une seconde fois la partie qui reste à bâtir.</li>
+        <li><strong>Construire une route.</strong> Dans Développement, choisissez Construire une route, puis une colonie. La route contourne les terres des autres joueurs, franchit les rivières sur des ponts et figure sur la carte.</li>
         <li><strong>Architecture.</strong> Celui qui tient une ville ou un château peut le reconstruire dans le style d'une autre culture.</li>
         <li><strong>Troubles.</strong> Un peuple d'une autre culture ou d'une autre foi s'agite sous un seigneur étranger. Sans rien faire, les troubles deviennent un soulèvement, et les rebelles mettent le siège.</li>
         <li><strong>Gouverneurs.</strong> Placez un fils ou une fille adulte à la tête d'un fief. Voir <a href="#governors">Gouverneurs</a>.</li>
@@ -454,7 +461,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Guide du joueur de Mount &amp; Craft, pour la version 1.3.3.</span>
+    <span>Guide du joueur de Mount &amp; Craft, pour la version 1.3.4.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Retour en haut</a>
   </div>
 </footer>

@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Player's guide &middot; version 1.3.3</span>
+  <span class="eyebrow">Player's guide &middot; version 1.3.4</span>
   <h1>Ride out prepared.</h1>
   <p class="lede">Everything you need to go from <strong>a lone rider with a sword</strong> to a lord with an army, a family and land of your own: the controls, your warband, battle, the campaign, kingdoms, sieges, marriage, faith, building and the sea.</p>
 </section>
@@ -263,6 +263,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Break a guard</strong> with a kick (<kbd>G</kbd>), then strike before they recover.</li>
         <li><strong>Mounted.</strong> Charge with a lance and couch it at the gallop for a crushing hit, or cut down from the saddle with a sword.</li>
         <li><strong>Missiles.</strong> Bows, crossbows and throwing weapons hit harder to the head.</li>
+        <li><strong>Throwing weapons.</strong> Hold right-click to draw back a javelin, an axe or a knife, and let go to throw it.</li>
       </ul>
       <h3>Field battles</h3>
       <p>Meet a hostile party and a battle begins on its own field. Your men deploy beside you and reinforcements arrive in waves. Press <kbd>O</kbd> for battle options, including withdrawing. Beaten enemies can be taken prisoner; your fallen soldiers may be saved by a good surgeon.</p>
@@ -305,9 +306,11 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <div class="card"><h4>Seasons</h4><p>Winter slows armies and ships, thins the harvest and makes food dearer. Autumn brings cheap food.</p></div>
         <div class="card"><h4>Monster lairs</h4><p>Crypts, spider hollows, wolf dens and other lairs lie in the wild. Clear one for its treasure and its monsters stay away for a time.</p></div>
         <div class="card"><h4>Lords</h4><p>Talk, do tasks and host feasts to win their friendship. How much a lord can warm to you in a day is limited.</p></div>
+        <div class="card"><h4>Lords on the move</h4><p>Lords ride from place to place, take the carriage between towns, or sail. Watch the docks and you can see them put to sea.</p></div>
         <div class="card"><h4>Caravans</h4><p>Merchants travel between towns, by sea where the coast allows. Escort them, or raid them and make enemies.</p></div>
         <div class="card"><h4>Mines</h4><p>Mines are marked on your map: mineshafts to explore, with ore to dig and sometimes bandits or the undead inside.</p></div>
         <div class="card"><h4>Villages</h4><p>Villages feed their towns. Raid one and you choose: take what you can, or raze it.</p></div>
+        <div class="card"><h4>A village without a lord</h4><p>If a village's lord dies without an heir, its menu and the world map say so. Anyone can beat its militia and take it.</p></div>
         <div class="card"><h4>Tournaments</h4><p>Town arenas hold tournaments with blunted weapons. Win for gold and renown.</p></div>
         <div class="card"><h4>The minimap</h4><p>Press <kbd>V</kbd> for the people and places near you, or <kbd>F10</kbd> for the detailed map.</p></div>
         <div class="card"><h4>Carry food</h4><p>Markets and village elders sell it. It is cheap in autumn and dearer in winter.</p></div>
@@ -333,13 +336,17 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Leave with your land.</strong> If you leave a faction, you keep the fiefs you hold and can proclaim a realm of your own.</li>
         <li><strong>Heir and regent.</strong> A ruling monarch can name an heir, and a regent to govern while the heir is a child or the ruler is a captive.</li>
         <li><strong>Marshal.</strong> A kingdom's marshal or ruler can order its lords to attack, defend or patrol.</li>
-        <li><strong>Clans.</strong> From level 10, found a clan with <code>/warband clan create &lt;name&gt;</code>, invite players, name its ranks and set its banner. The leader decides which kingdom the clan follows.</li>
-        <li><strong>Jobs.</strong> <code>/warband job</code> lists the offices: captain, guard, builder, farmer, trader and miner. Each one does something real.</li>
+        <li><strong>Dynasties.</strong> From level 10, found a dynasty with <code>/warband dynasty create &lt;name&gt;</code>, invite players, name its ranks and set its banner. The leader decides which kingdom the dynasty follows.</li>
+        <li><strong>Jobs.</strong> <code>/warband job</code> lists the offices: captain, guard, builder, farmer, trader, miner, hunter and bandit. Each one does something real.</li>
+        <li><strong>Bandit.</strong> Leave your kingdom, rob a caravan, then speak with a bandit band. The bands let you pass and hire out men to you, and a Bandit Chief can have a hideout. Robberies put a price on your head.</li>
+        <li><strong>Hunter.</strong> You get better prices for your game, and see the tracks of nearby animals while you hold a bow.</li>
       </ul>
       <h3>Running your fiefs</h3>
       <ul>
         <li><strong>Prosperity, rent and taxes.</strong> A fief's menu shows its wealth. Prosperous places pay you more.</li>
         <li><strong>Garrison and development.</strong> Station troops to defend it and invest in its development.</li>
+        <li><strong>Finish at once.</strong> While work is under way, Development offers to finish it now. You pay again for the part that is still to be built.</li>
+        <li><strong>Build a road.</strong> In Development, choose Build a road and a settlement to join. The road goes around other players' land, crosses rivers on bridges and shows on the map.</li>
         <li><strong>Architecture.</strong> The holder of a town or castle can rebuild it in the style of another culture.</li>
         <li><strong>Unrest.</strong> A people of another culture or faith grows restless under a foreign lord. Left alone, unrest becomes an uprising, and the rebels lay siege.</li>
         <li><strong>Governors.</strong> Set a grown son or daughter over a fief. See <a href="#governors">Governors</a>.</li>
@@ -454,7 +461,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Mount &amp; Craft player's guide, for version 1.3.3.</span>
+    <span>Mount &amp; Craft player's guide, for version 1.3.4.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Back to the top</a>
   </div>
 </footer>

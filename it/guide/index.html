@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Guida del giocatore · versione 1.3.3</span>
+  <span class="eyebrow">Guida del giocatore · versione 1.3.4</span>
   <h1>Parti ben preparato.</h1>
   <p class="lede">Tutto quello che ti serve per passare da <strong>cavaliere solitario con una spada</strong> a signore con un esercito, una famiglia e terre tue: i comandi, la tua banda da guerra, la battaglia, la campagna, i regni, gli assedi, il matrimonio, la fede, le costruzioni e il mare.</p>
 </section>
@@ -263,6 +263,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Rompi una guardia</strong> con un calcio (<kbd>G</kbd>), poi colpisci prima che si riprenda.</li>
         <li><strong>A cavallo.</strong> Carica con una lancia e mettila in resta al galoppo per un colpo devastante, o colpisci dalla sella con la spada.</li>
         <li><strong>Proiettili.</strong> Archi, balestre e armi da lancio fanno più danni alla testa.</li>
+        <li><strong>Armi da lancio.</strong> Tieni premuto il tasto destro per caricare il lancio di un giavellotto, un’ascia o un coltello, e rilascialo per lanciare.</li>
       </ul>
       <h3>Battaglie campali</h3>
       <p>Se incontri un gruppo ostile, comincia una battaglia su un campo tutto suo. I tuoi uomini si schierano accanto a te e i rinforzi arrivano a ondate. Premi <kbd>O</kbd> per le opzioni di battaglia, ritirata compresa. I nemici sconfitti possono essere fatti prigionieri; un buon chirurgo può salvare i tuoi soldati caduti.</p>
@@ -305,9 +306,11 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <div class="card"><h4>Stagioni</h4><p>L'inverno rallenta eserciti e navi, riduce il raccolto e rende il cibo più caro. L'autunno porta cibo a buon mercato.</p></div>
         <div class="card"><h4>Tane di mostri</h4><p>Cripte, covi di ragni, tane di lupi e altri rifugi si nascondono nelle terre selvagge. Ripuliscine uno per il suo tesoro e i suoi mostri staranno lontani per un po'.</p></div>
         <div class="card"><h4>Signori</h4><p>Parla con loro, svolgi incarichi e organizza banchetti per guadagnarti la loro amicizia. Quanto un signore può affezionarsi a te in un giorno ha un limite.</p></div>
+        <div class="card"><h4>Signori in viaggio</h4><p>I signori cavalcano da un luogo all’altro, prendono la carrozza tra le città o navigano. Ai moli puoi vederli salpare.</p></div>
         <div class="card"><h4>Carovane</h4><p>I mercanti viaggiano tra le città, per mare dove la costa lo permette. Scortali, oppure assaltali e fatti dei nemici.</p></div>
         <div class="card"><h4>Miniere</h4><p>Le miniere sono segnate sulla mappa: gallerie da esplorare, con minerale da scavare e a volte banditi o non morti all'interno.</p></div>
         <div class="card"><h4>Villaggi</h4><p>I villaggi nutrono le loro città. Se ne saccheggi uno, scegli tu: prendere quello che puoi o raderlo al suolo.</p></div>
+        <div class="card"><h4>Un villaggio senza signore</h4><p>Se il signore di un villaggio muore senza eredi, lo indicano il suo menu e la mappa del mondo. Chiunque può sconfiggere la sua milizia e prenderlo.</p></div>
         <div class="card"><h4>Tornei</h4><p>Nelle arene delle città si tengono tornei con armi smussate. Vinci per avere oro e fama.</p></div>
         <div class="card"><h4>La minimappa</h4><p>Premi <kbd>V</kbd> per le persone e i luoghi vicini, o <kbd>F10</kbd> per la mappa dettagliata.</p></div>
         <div class="card"><h4>Porta del cibo</h4><p>Lo vendono i mercati e gli anziani dei villaggi. Costa poco in autunno e di più in inverno.</p></div>
@@ -333,13 +336,17 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Vattene con le tue terre.</strong> Se lasci una fazione, tieni i feudi che possiedi e puoi proclamare un regno tuo.</li>
         <li><strong>Erede e reggente.</strong> Un monarca può nominare un erede, e un reggente che governi finché l'erede è un bambino o il sovrano è prigioniero.</li>
         <li><strong>Maresciallo.</strong> Il maresciallo o il sovrano di un regno può ordinare ai suoi signori di attaccare, difendere o pattugliare.</li>
-        <li><strong>Clan.</strong> Dal livello 10 fonda un clan con <code>/warband clan create &lt;name&gt;</code>, invita giocatori, dai un nome ai suoi ranghi e scegli il suo stendardo. Il capo decide quale regno segue il clan.</li>
-        <li><strong>Mestieri.</strong> <code>/warband job</code> li elenca: capitano, guardia, costruttore, contadino, mercante e minatore. Ognuno ha un effetto vero.</li>
+        <li><strong>Dinastie.</strong> Dal livello 10 fonda una dinastia con <code>/warband dynasty create &lt;name&gt;</code>, invita giocatori, dai un nome ai suoi ranghi e scegli il suo stendardo. Il capo decide quale regno segue la dinastia.</li>
+        <li><strong>Mestieri.</strong> <code>/warband job</code> li elenca tutti: capitano, guardia, costruttore, contadino, mercante, minatore, cacciatore e bandito. Ognuno ha un effetto reale.</li>
+        <li><strong>Bandito.</strong> Lascia il tuo regno, deruba una carovana e poi parla con una banda di banditi. Le bande ti lasciano passare e ti offrono uomini a pagamento, e un capo dei banditi può avere un covo. Le rapine mettono una taglia sulla tua testa.</li>
+        <li><strong>Cacciatore.</strong> Ottieni prezzi migliori per la selvaggina e vedi le tracce degli animali vicini mentre impugni un arco.</li>
       </ul>
       <h3>Gestire i tuoi feudi</h3>
       <ul>
         <li><strong>Prosperità, rendita e tasse.</strong> Il menu di un feudo mostra la sua ricchezza. I luoghi prosperi ti pagano di più.</li>
         <li><strong>Guarnigione e sviluppo.</strong> Lascia truppe a difenderlo e investi nel suo sviluppo.</li>
+        <li><strong>Finire subito.</strong> Durante i lavori, in Sviluppo puoi farli finire all'istante. Paghi di nuovo la parte ancora da costruire.</li>
+        <li><strong>Costruire una strada.</strong> In Sviluppo scegli Costruisci una strada e un insediamento. La strada gira intorno alle terre degli altri giocatori, passa i fiumi sui ponti e appare sulla mappa.</li>
         <li><strong>Architettura.</strong> Chi possiede una città o un castello può ricostruirlo nello stile di un'altra cultura.</li>
         <li><strong>Malcontento.</strong> Un popolo di altra cultura o fede si agita sotto un signore straniero. Se non fai nulla, il malcontento diventa rivolta e i ribelli mettono l'assedio.</li>
         <li><strong>Governatori.</strong> Metti un figlio o una figlia adulti a capo di un feudo. Vedi <a href="#governors">Governatori</a>.</li>
@@ -454,7 +461,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Guida del giocatore di Mount &amp; Craft, per la versione 1.3.3.</span>
+    <span>Guida del giocatore di Mount &amp; Craft, per la versione 1.3.4.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Torna in cima</a>
   </div>
 </footer>

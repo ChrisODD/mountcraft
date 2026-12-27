@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Spielerhandbuch · Version 1.3.3</span>
+  <span class="eyebrow">Spielerhandbuch · Version 1.3.4</span>
   <h1>Reite gut vorbereitet los.</h1>
   <p class="lede">Alles, was du brauchst, um vom <strong>einsamen Reiter mit einem Schwert</strong> zum Herrn mit Heer, Familie und eigenem Land zu werden: Steuerung, Kriegerschar, Schlachten, Feldzug, Königreiche, Belagerungen, Heirat, Glauben, Bauen und die See.</p>
 </section>
@@ -263,6 +263,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Brich eine Deckung</strong> mit einem Tritt (<kbd>G</kbd>) und schlag zu, bevor sich der Gegner fängt.</li>
         <li><strong>Zu Pferd.</strong> Greif mit der Lanze an und lege sie im Galopp für einen vernichtenden Treffer ein, oder schlag vom Sattel aus mit dem Schwert zu.</li>
         <li><strong>Geschosse.</strong> Bögen, Armbrüste und Wurfwaffen richten am Kopf mehr Schaden an.</li>
+        <li><strong>Wurfwaffen.</strong> Halte die rechte Maustaste, um mit Wurfspeer, Axt oder Messer auszuholen, und lass los, um zu werfen.</li>
       </ul>
       <h3>Feldschlachten</h3>
       <p>Triffst du auf eine feindliche Gruppe, beginnt die Schlacht auf einem eigenen Feld. Deine Männer stellen sich neben dir auf, und Verstärkung kommt in Wellen. Drücke <kbd>O</kbd> für die Schlachtoptionen, auch für den Rückzug. Besiegte Feinde kannst du gefangen nehmen; ein guter Wundarzt kann deine Gefallenen retten.</p>
@@ -305,9 +306,11 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <div class="card"><h4>Jahreszeiten</h4><p>Der Winter bremst Heere und Schiffe, schmälert die Ernte und macht Essen teurer. Der Herbst bringt billiges Essen.</p></div>
         <div class="card"><h4>Monsterhöhlen</h4><p>Grüfte, Spinnenhöhlen, Wolfsbaue und andere Verstecke liegen in der Wildnis. Räume eines für seinen Schatz aus, und seine Monster bleiben eine Zeit lang fern.</p></div>
         <div class="card"><h4>Lords</h4><p>Sprich mit ihnen, erledige Aufgaben und gib Festmähler, um ihre Freundschaft zu gewinnen. Wie sehr dich ein Lord an einem Tag lieber gewinnen kann, ist begrenzt.</p></div>
+        <div class="card"><h4>Herren unterwegs</h4><p>Herren reiten von Ort zu Ort, nehmen zwischen Städten die Kutsche oder segeln. An den Anlegestellen kannst du sie in See stechen sehen.</p></div>
         <div class="card"><h4>Karawanen</h4><p>Händler ziehen von Stadt zu Stadt, an der Küste auch über See. Begleite sie, oder überfalle sie und mach dir Feinde.</p></div>
         <div class="card"><h4>Minen</h4><p>Minen sind auf deiner Karte eingezeichnet: Stollen zum Erkunden, mit Erz zum Abbauen und manchmal Banditen oder Untoten darin.</p></div>
         <div class="card"><h4>Dörfer</h4><p>Dörfer ernähren ihre Städte. Plünderst du eines, hast du die Wahl: nimm, was du kannst, oder brenn es nieder.</p></div>
+        <div class="card"><h4>Ein Dorf ohne Herrn</h4><p>Stirbt der Herr eines Dorfes ohne Erben, steht das im Menü des Dorfes und auf der Weltkarte. Jeder kann seine Miliz besiegen und es einnehmen.</p></div>
         <div class="card"><h4>Turniere</h4><p>In den Arenen der Städte finden Turniere mit stumpfen Waffen statt. Der Sieg bringt Gold und Ruhm.</p></div>
         <div class="card"><h4>Die Minikarte</h4><p>Drücke <kbd>V</kbd> für Personen und Orte in deiner Nähe oder <kbd>F10</kbd> für die Detailkarte.</p></div>
         <div class="card"><h4>Nimm Essen mit</h4><p>Märkte und Dorfälteste verkaufen es. Im Herbst ist es billig, im Winter teurer.</p></div>
@@ -333,13 +336,17 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Geh mit deinem Land.</strong> Verlässt du eine Fraktion, behältst du deine Lehen und kannst dein eigenes Reich ausrufen.</li>
         <li><strong>Erbe und Regent.</strong> Ein Monarch kann einen Erben bestimmen und einen Regenten, der regiert, solange der Erbe ein Kind oder der Herrscher gefangen ist.</li>
         <li><strong>Marschall.</strong> Der Marschall oder Herrscher eines Königreichs kann dessen Lords befehlen, anzugreifen, zu verteidigen oder zu patrouillieren.</li>
-        <li><strong>Clans.</strong> Ab Stufe 10 kannst du mit <code>/warband clan create &lt;name&gt;</code> einen Clan gründen, Spieler einladen, seine Ränge benennen und sein Banner festlegen. Der Anführer entscheidet, welchem Königreich der Clan folgt.</li>
-        <li><strong>Ämter.</strong> <code>/warband job</code> zeigt sie alle: Hauptmann, Wache, Baumeister, Bauer, Händler und Bergmann. Jedes davon bewirkt wirklich etwas.</li>
+        <li><strong>Dynastien.</strong> Ab Stufe 10 kannst du mit <code>/warband dynasty create &lt;name&gt;</code> eine Dynastie gründen, Spieler einladen, ihre Ränge benennen und ihr Banner festlegen. Der Anführer entscheidet, welchem Königreich die Dynastie folgt.</li>
+        <li><strong>Ämter.</strong> <code>/warband job</code> zeigt sie alle: Hauptmann, Wache, Baumeister, Bauer, Händler, Bergmann, Jäger und Bandit. Jedes davon bewirkt wirklich etwas.</li>
+        <li><strong>Bandit.</strong> Verlasse dein Königreich, raube eine Karawane aus und sprich dann mit einer Banditenbande. Die Banden lassen dich ziehen und überlassen dir Männer gegen Sold, und ein Banditenhäuptling darf ein eigenes Versteck haben. Auf Raub steht ein Kopfgeld.</li>
+        <li><strong>Jäger.</strong> Du bekommst bessere Preise für dein Wild und siehst die Spuren naher Tiere, solange du einen Bogen in der Hand hältst.</li>
       </ul>
       <h3>Deine Lehen verwalten</h3>
       <ul>
         <li><strong>Wohlstand, Pacht und Steuern.</strong> Das Menü eines Lehens zeigt seinen Reichtum. Wohlhabende Orte zahlen dir mehr.</li>
         <li><strong>Garnison und Ausbau.</strong> Stationiere Truppen zur Verteidigung und investiere in den Ausbau.</li>
+        <li><strong>Sofort fertigstellen.</strong> Solange gebaut wird, kannst du unter Entwicklung alles sofort fertigstellen lassen. Du zahlst den noch fehlenden Teil ein zweites Mal.</li>
+        <li><strong>Eine Straße bauen.</strong> Wähle unter Entwicklung „Straße bauen“ und eine Siedlung. Die Straße umgeht das Land anderer Spieler, überquert Flüsse auf Brücken und erscheint auf der Karte.</li>
         <li><strong>Baustil.</strong> Wer eine Stadt oder Burg hält, kann sie im Stil einer anderen Kultur neu bauen lassen.</li>
         <li><strong>Unruhe.</strong> Ein Volk mit anderer Kultur oder anderem Glauben wird unter einem fremden Herrn unruhig. Tust du nichts, wird daraus ein Aufstand, und die Rebellen belagern den Ort.</li>
         <li><strong>Statthalter.</strong> Setze einen erwachsenen Sohn oder eine erwachsene Tochter über ein Lehen. Siehe <a href="#governors">Statthalter</a>.</li>
@@ -454,7 +461,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Spielerhandbuch von Mount &amp; Craft, für Version 1.3.3.</span>
+    <span>Spielerhandbuch von Mount &amp; Craft, für Version 1.3.4.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Zurück nach oben</a>
   </div>
 </footer>

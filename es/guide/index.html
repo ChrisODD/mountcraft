@@ -134,7 +134,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 </header>
 
 <section class="hero">
-  <span class="eyebrow">Guía del jugador · versión 1.3.3</span>
+  <span class="eyebrow">Guía del jugador · versión 1.3.4</span>
   <h1>Cabalga bien preparado.</h1>
   <p class="lede">Todo lo que necesitas para pasar de <strong>jinete solitario con una espada</strong> a señor con ejército, familia y tierras propias: los controles, tu banda de guerra, la batalla, la campaña, los reinos, los asedios, el matrimonio, la fe, la construcción y el mar.</p>
 </section>
@@ -263,6 +263,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Rompe una guardia</strong> con una patada (<kbd>G</kbd>) y golpea antes de que se recupere.</li>
         <li><strong>A caballo.</strong> Carga con una lanza y enrístrala al galope para un golpe demoledor, o reparte tajos desde la silla con una espada.</li>
         <li><strong>Proyectiles.</strong> Los arcos, las ballestas y las armas arrojadizas hacen más daño en la cabeza.</li>
+        <li><strong>Armas arrojadizas.</strong> Mantén pulsado el clic derecho para echar atrás una jabalina, un hacha o un cuchillo, y suéltalo para lanzarlo.</li>
       </ul>
       <h3>Batallas campales</h3>
       <p>Si te cruzas con un grupo hostil, empieza una batalla en su propio campo. Tus hombres se despliegan a tu lado y los refuerzos llegan en oleadas. Pulsa <kbd>O</kbd> para las opciones de batalla, incluida la retirada. Puedes hacer prisioneros a los enemigos vencidos; un buen cirujano puede salvar a tus soldados caídos.</p>
@@ -305,9 +306,11 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <div class="card"><h4>Estaciones</h4><p>El invierno frena a ejércitos y barcos, reduce la cosecha y encarece la comida. El otoño trae comida barata.</p></div>
         <div class="card"><h4>Guaridas de monstruos</h4><p>Criptas, nidos de arañas, cubiles de lobos y otras guaridas se esconden en las tierras salvajes. Limpia una para llevarte su tesoro y sus monstruos no volverán durante un tiempo.</p></div>
         <div class="card"><h4>Señores</h4><p>Habla con ellos, cumple tareas y organiza banquetes para ganarte su amistad. Lo que un señor puede llegar a apreciarte en un día tiene un límite.</p></div>
+        <div class="card"><h4>Señores en camino</h4><p>Los señores cabalgan de un lugar a otro, toman el carruaje entre ciudades o navegan. En los muelles puedes verlos hacerse a la mar.</p></div>
         <div class="card"><h4>Caravanas</h4><p>Los mercaderes viajan entre ciudades, por mar donde la costa lo permite. Escóltalos, o asáltalos y gánate enemigos.</p></div>
         <div class="card"><h4>Minas</h4><p>Las minas están marcadas en tu mapa: galerías que explorar, con mineral que extraer y a veces bandidos o muertos vivientes dentro.</p></div>
         <div class="card"><h4>Aldeas</h4><p>Las aldeas alimentan a sus ciudades. Si saqueas una, tú eliges: llevarte lo que puedas o arrasarla.</p></div>
+        <div class="card"><h4>Una aldea sin señor</h4><p>Si el señor de una aldea muere sin heredero, lo indican su menú y el mapa del mundo. Cualquiera puede vencer a su milicia y tomarla.</p></div>
         <div class="card"><h4>Torneos</h4><p>Las arenas de las ciudades celebran torneos con armas sin filo. Gana para conseguir oro y renombre.</p></div>
         <div class="card"><h4>El minimapa</h4><p>Pulsa <kbd>V</kbd> para ver la gente y los lugares cercanos, o <kbd>F10</kbd> para el mapa detallado.</p></div>
         <div class="card"><h4>Lleva comida</h4><p>La venden los mercados y los ancianos de las aldeas. Es barata en otoño y más cara en invierno.</p></div>
@@ -333,13 +336,17 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
         <li><strong>Vete con tus tierras.</strong> Si dejas una facción, conservas los feudos que tienes y puedes proclamar un reino propio.</li>
         <li><strong>Heredero y regente.</strong> Un monarca puede nombrar un heredero, y un regente que gobierne mientras el heredero sea niño o el soberano esté cautivo.</li>
         <li><strong>Mariscal.</strong> El mariscal o el soberano de un reino puede ordenar a sus señores que ataquen, defiendan o patrullen.</li>
-        <li><strong>Clanes.</strong> Desde el nivel 10, funda un clan con <code>/warband clan create &lt;name&gt;</code>, invita a jugadores, pon nombre a sus rangos y elige su estandarte. El líder decide a qué reino sigue el clan.</li>
-        <li><strong>Oficios.</strong> <code>/warband job</code> muestra la lista: capitán, guardia, constructor, granjero, comerciante y minero. Cada uno sirve de verdad para algo.</li>
+        <li><strong>Dinastías.</strong> Desde el nivel 10, funda una dinastía con <code>/warband dynasty create &lt;name&gt;</code>, invita a jugadores, pon nombre a sus rangos y elige su estandarte. El líder decide a qué reino sigue la dinastía.</li>
+        <li><strong>Oficios.</strong> <code>/warband job</code> los muestra todos: capitán, guardia, constructor, granjero, comerciante, minero, cazador y bandido. Cada uno tiene un efecto real.</li>
+        <li><strong>Bandido.</strong> Deja tu reino, roba una caravana y habla después con una banda de bandidos. Las bandas te dejan pasar y te alquilan hombres, y un jefe bandido puede tener su propia guarida. Los robos ponen precio a tu cabeza.</li>
+        <li><strong>Cazador.</strong> Consigues mejores precios por tu caza y ves las huellas de los animales cercanos mientras sostienes un arco.</li>
       </ul>
       <h3>Administrar tus feudos</h3>
       <ul>
         <li><strong>Prosperidad, renta e impuestos.</strong> El menú de un feudo muestra su riqueza. Los lugares prósperos te pagan más.</li>
         <li><strong>Guarnición y desarrollo.</strong> Deja tropas para defenderlo e invierte en su desarrollo.</li>
+        <li><strong>Terminar al instante.</strong> Mientras dura una obra, en Desarrollo puedes terminarla al momento. Vuelves a pagar la parte que falta por construir.</li>
+        <li><strong>Construir un camino.</strong> En Desarrollo, elige Construir un camino y un asentamiento. El camino rodea las tierras de otros jugadores, cruza los ríos por puentes y aparece en el mapa.</li>
         <li><strong>Arquitectura.</strong> Quien tiene una ciudad o un castillo puede reconstruirlo al estilo de otra cultura.</li>
         <li><strong>Descontento.</strong> Un pueblo de otra cultura o fe se inquieta bajo un señor extranjero. Si no haces nada, el descontento acaba en revuelta y los rebeldes ponen sitio.</li>
         <li><strong>Gobernadores.</strong> Pon a un hijo o una hija adultos al frente de un feudo. Mira <a href="#governors">Gobernadores</a>.</li>
@@ -454,7 +461,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; font-family: v
 
 <footer class="foot">
   <div class="foot-in">
-    <span>Guía del jugador de Mount &amp; Craft, para la versión 1.3.3.</span>
+    <span>Guía del jugador de Mount &amp; Craft, para la versión 1.3.4.</span>
     <a href="#top" onclick="window.scrollTo({top:0});return false;">Volver arriba</a>
   </div>
 </footer>
