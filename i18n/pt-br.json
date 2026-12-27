@@ -33,7 +33,6 @@
  "Geopolitical war": "Guerra geopolítica",
  "Before you join": "Antes de entrar",
  "Get the launcher.": "Pegue o launcher.",
- "Mount & Craft runs on a custom modpack. On Windows, our one-click launcher installs it and keeps it up to date.": "Mount & Craft roda em um modpack próprio. No Windows, nosso launcher instala tudo com um clique e mantém atualizado.",
  "Have Minecraft": "Tenha o Minecraft",
  "You need Minecraft: Java Edition and the free Minecraft Launcher (or Prism Launcher), signed in with your Microsoft account.": "Você precisa do Minecraft: Java Edition e do Minecraft Launcher gratuito (ou do Prism Launcher), conectado à sua conta Microsoft.",
  "Get the Minecraft Launcher": "Baixar o Minecraft Launcher",
@@ -427,5 +426,13 @@
  "A village without a lord": "Uma aldeia sem senhor",
  "If a village's lord dies without an heir, its menu and the world map say so. Anyone can beat its militia and take it.": "Se o senhor de uma aldeia morrer sem herdeiro, o menu dela e o mapa do mundo avisam. Qualquer um pode vencer a milícia e tomá-la.",
  "{0}Finish at once.{/0} While work is under way, Development offers to finish it now. You pay again for the part that is still to be built.": "{0}Terminar na hora.{/0} Durante uma obra, em Desenvolvimento você pode terminá-la na hora. Você paga de novo a parte que ainda falta construir.",
- "{0}Build a road.{/0} In Development, choose Build a road and a settlement to join. The road goes around other players' land, crosses rivers on bridges and shows on the map.": "{0}Construir uma estrada.{/0} Em Desenvolvimento, escolha Construir uma estrada e um assentamento. A estrada contorna as terras de outros jogadores, cruza rios por pontes e aparece no mapa."
+ "{0}Build a road.{/0} In Development, choose Build a road and a settlement to join. The road goes around other players' land, crosses rivers on bridges and shows on the map.": "{0}Construir uma estrada.{/0} Em Desenvolvimento, escolha Construir uma estrada e um assentamento. A estrada contorna as terras de outros jogadores, cruza rios por pontes e aparece no mapa.",
+ "Mount & Craft runs on a custom modpack. On Windows and Mac, our launcher installs it and keeps it up to date.": "O Mount & Craft usa um modpack próprio. No Windows e no Mac, nosso launcher o instala e mantém atualizado.",
+ "Playing on a Mac?": "Joga no Mac?",
+ "On a Mac?": "No Mac?",
+ "There is a small launcher for Mac too. It downloads the mods by itself and offers each new version when you open it. It works with the Minecraft Launcher and Prism Launcher.": "Também há um pequeno launcher para Mac. Ele baixa os mods sozinho e oferece cada nova versão quando você o abre. Funciona com o Minecraft Launcher e o Prism Launcher.",
+ "Unzip the download and double-click {0}Mount & Craft Launcher{/0}. The first time, macOS says it cannot check the app, because it has no paid Apple signature. Close that message.": "Descompacte o download e dê dois cliques em {0}Mount & Craft Launcher{/0}. Na primeira vez, o macOS diz que não pode verificar o app, porque ele não tem uma assinatura paga da Apple. Feche essa mensagem.",
+ "Open {0}System Settings{/0}, then {1}Privacy & Security{/1}, scroll down and press {2}Open Anyway{/2}. You only do this once.": "Abra os {0}Ajustes do Sistema{/0}, depois {1}Privacidade e Segurança{/1}, role para baixo e clique em {2}Abrir Mesmo Assim{/2}. Você só faz isso uma vez.",
+ "Press {0}Install{/0}, then {1}Play{/1}. The first start takes a few minutes.": "Clique em {0}Install{/0} e depois em {1}Play{/1}. A primeira abertura leva alguns minutos.",
+ "Download for Mac": "Baixar para Mac"
 }

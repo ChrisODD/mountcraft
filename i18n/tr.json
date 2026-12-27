@@ -33,7 +33,6 @@
  "Geopolitical war": "Jeopolitik savaş",
  "Before you join": "Katılmadan önce",
  "Get the launcher.": "Launcher'ı edin.",
- "Mount & Craft runs on a custom modpack. On Windows, our one-click launcher installs it and keeps it up to date.": "Mount & Craft kendi mod paketiyle çalışır. Windows'ta launcher'ımız onu tek tıkla kurar ve güncel tutar.",
  "Have Minecraft": "Minecraft'ın olsun",
  "You need Minecraft: Java Edition and the free Minecraft Launcher (or Prism Launcher), signed in with your Microsoft account.": "Minecraft: Java Edition ve Microsoft hesabınla giriş yapılmış ücretsiz Minecraft Launcher (ya da Prism Launcher) gerekir.",
  "Get the Minecraft Launcher": "Minecraft Launcher'ı edin",
@@ -427,5 +426,13 @@
  "A village without a lord": "Lordu olmayan köy",
  "If a village's lord dies without an heir, its menu and the world map say so. Anyone can beat its militia and take it.": "Bir köyün lordu varis bırakmadan ölürse köyün menüsü ve dünya haritası bunu gösterir. Herkes milisini yenip köyü alabilir.",
  "{0}Finish at once.{/0} While work is under way, Development offers to finish it now. You pay again for the part that is still to be built.": "{0}Hemen bitir.{/0} İnşaat sürerken Gelişim sayfasında işi hemen bitirebilirsin. Henüz yapılmamış kısmın ücretini bir kez daha ödersin.",
- "{0}Build a road.{/0} In Development, choose Build a road and a settlement to join. The road goes around other players' land, crosses rivers on bridges and shows on the map.": "{0}Yol yap.{/0} Gelişim sayfasında Yol yap seçeneğini ve bir yerleşimi seç. Yol diğer oyuncuların arazilerinin çevresinden dolaşır, nehirleri köprülerle geçer ve haritada görünür."
+ "{0}Build a road.{/0} In Development, choose Build a road and a settlement to join. The road goes around other players' land, crosses rivers on bridges and shows on the map.": "{0}Yol yap.{/0} Gelişim sayfasında Yol yap seçeneğini ve bir yerleşimi seç. Yol diğer oyuncuların arazilerinin çevresinden dolaşır, nehirleri köprülerle geçer ve haritada görünür.",
+ "Mount & Craft runs on a custom modpack. On Windows and Mac, our launcher installs it and keeps it up to date.": "Mount & Craft kendi mod paketiyle çalışır. Windows ve Mac’te launcher’ımız onu kurar ve güncel tutar.",
+ "Playing on a Mac?": "Mac’te mi oynuyorsun?",
+ "On a Mac?": "Mac’te misin?",
+ "There is a small launcher for Mac too. It downloads the mods by itself and offers each new version when you open it. It works with the Minecraft Launcher and Prism Launcher.": "Mac için de küçük bir launcher var. Modları kendisi indirir ve açtığında her yeni sürümü önerir. Minecraft Launcher ve Prism Launcher ile çalışır.",
+ "Unzip the download and double-click {0}Mount & Craft Launcher{/0}. The first time, macOS says it cannot check the app, because it has no paid Apple signature. Close that message.": "İndirdiğin dosyayı zip’ten çıkar ve {0}Mount & Craft Launcher{/0} öğesine çift tıkla. İlk seferde macOS, ücretli Apple imzası olmadığı için uygulamayı denetleyemediğini söyler. Bu mesajı kapat.",
+ "Open {0}System Settings{/0}, then {1}Privacy & Security{/1}, scroll down and press {2}Open Anyway{/2}. You only do this once.": "{0}Sistem Ayarları{/0}’nı, ardından {1}Gizlilik ve Güvenlik{/1} bölümünü aç, aşağı kaydır ve {2}Yine de Aç{/2} düğmesine bas. Bunu yalnızca bir kez yaparsın.",
+ "Press {0}Install{/0}, then {1}Play{/1}. The first start takes a few minutes.": "{0}Install{/0}, ardından {1}Play{/1} düğmesine bas. İlk açılış birkaç dakika sürer.",
+ "Download for Mac": "Mac için indir"
 }
