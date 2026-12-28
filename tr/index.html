@@ -212,6 +212,18 @@ p { margin: 0; }
 .k-list.hovering .kingdom.on { opacity: 1; background: var(--stone-hi); }
 .k-note { margin-top: 1.2rem; font-size: 0.98rem; color: var(--parch-dim); }
 
+/* ---------- memberships ---------- */
+.pillars.tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1100px) { .pillars.tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .pillars.tiers { grid-template-columns: minmax(0, 1fr); } }
+.tiers div { display: flex; flex-direction: column; padding: 1.5rem 1.4rem 1.6rem; }
+.tiers h3 { font-size: 1.5rem; }
+.tiers .price b { font-size: 2rem; line-height: 1.1; color: var(--parch); }
+.tiers ul { margin: 1rem 0 1.5rem; padding-inline-start: 1.2rem; }
+.tiers li { margin-top: 0.4rem; }
+.tiers li::marker { color: var(--brass); }
+.tiers .btn { margin-top: auto; align-self: flex-start; }
+
 /* ---------- server ---------- */
 .server { background: var(--stone); border-top: 6px solid var(--ink); }
 .server-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
@@ -306,7 +318,7 @@ p { margin: 0; }
 </style>
 
 <div class="phone-banner" role="note">Telefonda mısın? <a href="#mobile">Önce Zalith Launcher'ı kur, sonra telefon adımlarını izle →</a></div>
-<div class="topbar"><!--i18n--><details class="langs"><summary><span aria-hidden="true">&#127760; </span>Türkçe</summary><ul><li><a href="/" lang="en" data-l="en">English</a></li><li><a href="/de/" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/" lang="es" data-l="es">Español</a></li><li><a href="/fr/" lang="fr" data-l="fr">Français</a></li><li><a href="/it/" lang="it" data-l="it">Italiano</a></li><li><a href="/pt-br/" lang="pt-BR" data-l="pt-br">Português (Brasil)</a></li><li><a href="/pt/" lang="pt-PT" data-l="pt">Português (Portugal)</a></li><li><a href="/ru/" lang="ru" data-l="ru">Русский</a></li><li><a href="/tr/" lang="tr" data-l="tr" aria-current="true">Türkçe</a></li><li><a href="/ar/" lang="ar" data-l="ar">العربية</a></li></ul></details><!--/i18n--><a href="https://discord.com/invite/7SEHekhr73" target="_blank" rel="noopener">Discord'a katıl</a><a class="donate" href="https://ko-fi.com/oddstan" target="_blank" rel="noopener">♥ Bağış yap</a></div>
+<div class="topbar"><!--i18n--><details class="langs"><summary><span aria-hidden="true">&#127760; </span>Türkçe</summary><ul><li><a href="/" lang="en" data-l="en">English</a></li><li><a href="/de/" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/" lang="es" data-l="es">Español</a></li><li><a href="/fr/" lang="fr" data-l="fr">Français</a></li><li><a href="/it/" lang="it" data-l="it">Italiano</a></li><li><a href="/pt-br/" lang="pt-BR" data-l="pt-br">Português (Brasil)</a></li><li><a href="/pt/" lang="pt-PT" data-l="pt">Português (Portugal)</a></li><li><a href="/ru/" lang="ru" data-l="ru">Русский</a></li><li><a href="/tr/" lang="tr" data-l="tr" aria-current="true">Türkçe</a></li><li><a href="/ar/" lang="ar" data-l="ar">العربية</a></li></ul></details><!--/i18n--><a href="https://discord.com/invite/7SEHekhr73" target="_blank" rel="noopener">Discord'a katıl</a><a class="donate" href="#support">♥ Bize destek ol</a></div>
 <header class="hero">
   <img class="hero-img px-img" src="/img/castle-town.webp" alt="" width="1536" height="821" fetchpriority="high">
   <div class="wrap">
@@ -318,6 +330,7 @@ p { margin: 0; }
         <li><a class="nav-link" href="#mod">Mod</a></li>
         <li><a class="nav-link" href="#kingdoms">Krallıklar</a></li>
         <li><a class="nav-link" href="#server">Sunucu</a></li>
+        <li><a class="nav-link" href="#support">Destek</a></li>
         <li><a class="nav-link" href="/tr/guide">Rehber</a></li>
         <li><a class="nav-link" href="/tr/wiki">Viki</a></li>
         <li><a class="nav-link" href="http://83.229.68.119:8123/" target="_blank" rel="noopener">Canlı harita</a></li>
@@ -534,6 +547,22 @@ p { margin: 0; }
       <figure class="frame plate" style="margin:0">
         <img class="px-img" src="/img/swordsman.webp" alt="Kahverengi tunikli bir asker, kolunda yuvarlak kalkanla bir meşe ağacının altında kılıcını kaldırıyor" width="1280" height="683" loading="lazy">
       </figure>
+    </div>
+  </section>
+  <section class="section" id="support" aria-labelledby="m-h">
+    <div class="wrap">
+      <div class="k-head">
+        <p class="label">Üyelikler</p>
+        <h2 id="m-h">Sancakları dalgalandır.</h2>
+        <p class="lede">Mount &amp; Craft ücretsiz ve ücretsiz kalacak. Aylık üyelik, sunucunun ve yeni güncellemelere harcanan zamanın masrafını karşılamaya yardım eder.</p>
+      </div>
+      <div class="pillars tiers">
+        <div><h3>Praetorian Guard</h3><p class="price"><b>$2.99</b> aylık</p><p>Katkıda bulunmak isteyen oyuncular için.</p><ul><li>Discord'umuzda destekçi rolü</li><li>Bu sitedeki destekçiler listesinde adın</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">Ko-fi'de katıl</a></div>
+        <div><h3>Janissary</h3><p class="price"><b>$9.99</b> aylık</p><p>Nasıl yapıldığını görmek isteyen oyuncular için.</p><ul><li>Praetorian Guard üyeliğindeki her şey</li><li>Yapılmakta olanlardan resimlerle aylık geliştirme günlüğü</li><li>Sırada hangi fikirlere bakılacağı hakkında üyelere özel anketler</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">Ko-fi'de katıl</a></div>
+        <div><h3>Mamluk Guard</h3><p class="price"><b>$14.99</b> aylık</p><p>Daha fazla destek olmak isteyen oyuncular için.</p><ul><li>Janissary üyeliğindeki her şey</li><li>Her yeni sürümün notlarında adınla teşekkür</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">Ko-fi'de katıl</a></div>
+        <div><h3>Varangian Guard</h3><p class="price"><b>$19.99</b> aylık</p><p>Sadece daha fazla destek vermek isteyen oyuncular için.</p><ul><li>Mamluk Guard üyeliğindeki her şey</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">Ko-fi'de katıl</a></div>
+      </div>
+      <p class="k-note">Herkes aynı oyunu oynar. Üyeler sunucuda eşya, asker, toprak veya başka bir avantaj almaz ve modun her sürümü herkese aynı anda çıkar. Üyelikler sen iptal edene kadar her ay yenilenir; Ko-fi'de istediğin zaman iptal edebilirsin. Bir kez mi vermek istersin? <a href="https://ko-fi.com/oddstan" target="_blank" rel="noopener">Tek seferlik bahşiş bırak</a>.</p>
     </div>
   </section>
 </main>

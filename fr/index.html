@@ -212,6 +212,18 @@ p { margin: 0; }
 .k-list.hovering .kingdom.on { opacity: 1; background: var(--stone-hi); }
 .k-note { margin-top: 1.2rem; font-size: 0.98rem; color: var(--parch-dim); }
 
+/* ---------- memberships ---------- */
+.pillars.tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1100px) { .pillars.tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .pillars.tiers { grid-template-columns: minmax(0, 1fr); } }
+.tiers div { display: flex; flex-direction: column; padding: 1.5rem 1.4rem 1.6rem; }
+.tiers h3 { font-size: 1.5rem; }
+.tiers .price b { font-size: 2rem; line-height: 1.1; color: var(--parch); }
+.tiers ul { margin: 1rem 0 1.5rem; padding-inline-start: 1.2rem; }
+.tiers li { margin-top: 0.4rem; }
+.tiers li::marker { color: var(--brass); }
+.tiers .btn { margin-top: auto; align-self: flex-start; }
+
 /* ---------- server ---------- */
 .server { background: var(--stone); border-top: 6px solid var(--ink); }
 .server-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
@@ -306,7 +318,7 @@ p { margin: 0; }
 </style>
 
 <div class="phone-banner" role="note">Sur téléphone ? <a href="#mobile">Installez d'abord Zalith Launcher, puis suivez les étapes pour téléphone →</a></div>
-<div class="topbar"><!--i18n--><details class="langs"><summary><span aria-hidden="true">&#127760; </span>Français</summary><ul><li><a href="/" lang="en" data-l="en">English</a></li><li><a href="/de/" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/" lang="es" data-l="es">Español</a></li><li><a href="/fr/" lang="fr" data-l="fr" aria-current="true">Français</a></li><li><a href="/it/" lang="it" data-l="it">Italiano</a></li><li><a href="/pt-br/" lang="pt-BR" data-l="pt-br">Português (Brasil)</a></li><li><a href="/pt/" lang="pt-PT" data-l="pt">Português (Portugal)</a></li><li><a href="/ru/" lang="ru" data-l="ru">Русский</a></li><li><a href="/tr/" lang="tr" data-l="tr">Türkçe</a></li><li><a href="/ar/" lang="ar" data-l="ar">العربية</a></li></ul></details><!--/i18n--><a href="https://discord.com/invite/7SEHekhr73" target="_blank" rel="noopener">Rejoindre Discord</a><a class="donate" href="https://ko-fi.com/oddstan" target="_blank" rel="noopener">♥ Faire un don</a></div>
+<div class="topbar"><!--i18n--><details class="langs"><summary><span aria-hidden="true">&#127760; </span>Français</summary><ul><li><a href="/" lang="en" data-l="en">English</a></li><li><a href="/de/" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/" lang="es" data-l="es">Español</a></li><li><a href="/fr/" lang="fr" data-l="fr" aria-current="true">Français</a></li><li><a href="/it/" lang="it" data-l="it">Italiano</a></li><li><a href="/pt-br/" lang="pt-BR" data-l="pt-br">Português (Brasil)</a></li><li><a href="/pt/" lang="pt-PT" data-l="pt">Português (Portugal)</a></li><li><a href="/ru/" lang="ru" data-l="ru">Русский</a></li><li><a href="/tr/" lang="tr" data-l="tr">Türkçe</a></li><li><a href="/ar/" lang="ar" data-l="ar">العربية</a></li></ul></details><!--/i18n--><a href="https://discord.com/invite/7SEHekhr73" target="_blank" rel="noopener">Rejoindre Discord</a><a class="donate" href="#support">♥ Nous soutenir</a></div>
 <header class="hero">
   <img class="hero-img px-img" src="/img/castle-town.webp" alt="" width="1536" height="821" fetchpriority="high">
   <div class="wrap">
@@ -318,6 +330,7 @@ p { margin: 0; }
         <li><a class="nav-link" href="#mod">Le mod</a></li>
         <li><a class="nav-link" href="#kingdoms">Royaumes</a></li>
         <li><a class="nav-link" href="#server">Serveur</a></li>
+        <li><a class="nav-link" href="#support">Soutien</a></li>
         <li><a class="nav-link" href="/fr/guide">Guide</a></li>
         <li><a class="nav-link" href="/fr/wiki">Wiki</a></li>
         <li><a class="nav-link" href="http://83.229.68.119:8123/" target="_blank" rel="noopener">Carte en direct</a></li>
@@ -534,6 +547,22 @@ p { margin: 0; }
       <figure class="frame plate" style="margin:0">
         <img class="px-img" src="/img/swordsman.webp" alt="Un soldat en tunique brune lève une épée, un bouclier rond au bras, debout sous un chêne" width="1280" height="683" loading="lazy">
       </figure>
+    </div>
+  </section>
+  <section class="section" id="support" aria-labelledby="m-h">
+    <div class="wrap">
+      <div class="k-head">
+        <p class="label">Adhésions</p>
+        <h2 id="m-h">Gardez les bannières hautes.</h2>
+        <p class="lede">Mount &amp; Craft est gratuit et le restera. Une adhésion mensuelle aide à payer le serveur et le temps consacré aux nouvelles mises à jour.</p>
+      </div>
+      <div class="pillars tiers">
+        <div><h3>Praetorian Guard</h3><p class="price"><b>$2.99</b> par mois</p><p>Pour les joueurs qui veulent donner un coup de pouce.</p><ul><li>Rôle de soutien sur notre Discord</li><li>Votre nom dans la liste des soutiens sur ce site</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">Adhérer sur Ko-fi</a></div>
+        <div><h3>Janissary</h3><p class="price"><b>$9.99</b> par mois</p><p>Pour les joueurs qui veulent voir comment tout est fait.</p><ul><li>Tout ce qu'offre Praetorian Guard</li><li>Un journal de développement mensuel avec des images de ce qui se prépare</li><li>Des sondages réservés aux membres sur les prochaines idées à étudier</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">Adhérer sur Ko-fi</a></div>
+        <div><h3>Mamluk Guard</h3><p class="price"><b>$14.99</b> par mois</p><p>Pour les joueurs qui veulent soutenir davantage le projet.</p><ul><li>Tout ce qu'offre Janissary</li><li>Un remerciement à votre nom dans les notes de chaque nouvelle version</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">Adhérer sur Ko-fi</a></div>
+        <div><h3>Varangian Guard</h3><p class="price"><b>$19.99</b> par mois</p><p>Pour les joueurs qui veulent simplement donner plus.</p><ul><li>Tout ce qu'offre Mamluk Guard</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">Adhérer sur Ko-fi</a></div>
+      </div>
+      <p class="k-note">Tout le monde joue au même jeu. Les membres ne reçoivent ni objets, ni troupes, ni terres, ni aucun autre avantage sur le serveur, et chaque version du mod sort pour tous en même temps. L'adhésion se renouvelle chaque mois jusqu'à ce que vous l'annuliez, ce que vous pouvez faire à tout moment sur Ko-fi. Vous préférez donner une seule fois ? <a href="https://ko-fi.com/oddstan" target="_blank" rel="noopener">Laissez un don unique</a>.</p>
     </div>
   </section>
 </main>

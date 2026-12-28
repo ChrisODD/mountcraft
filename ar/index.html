@@ -212,6 +212,18 @@ p { margin: 0; }
 .k-list.hovering .kingdom.on { opacity: 1; background: var(--stone-hi); }
 .k-note { margin-top: 1.2rem; font-size: 0.98rem; color: var(--parch-dim); }
 
+/* ---------- memberships ---------- */
+.pillars.tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1100px) { .pillars.tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .pillars.tiers { grid-template-columns: minmax(0, 1fr); } }
+.tiers div { display: flex; flex-direction: column; padding: 1.5rem 1.4rem 1.6rem; }
+.tiers h3 { font-size: 1.5rem; }
+.tiers .price b { font-size: 2rem; line-height: 1.1; color: var(--parch); }
+.tiers ul { margin: 1rem 0 1.5rem; padding-inline-start: 1.2rem; }
+.tiers li { margin-top: 0.4rem; }
+.tiers li::marker { color: var(--brass); }
+.tiers .btn { margin-top: auto; align-self: flex-start; }
+
 /* ---------- server ---------- */
 .server { background: var(--stone); border-top: 6px solid var(--ink); }
 .server-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
@@ -306,7 +318,7 @@ p { margin: 0; }
 </style>
 
 <div class="phone-banner" role="note">هل تستخدم هاتفًا؟ <a href="#mobile">ثبّت Zalith Launcher أولًا، ثم اتبع خطوات الهاتف ←</a></div>
-<div class="topbar"><!--i18n--><details class="langs"><summary><span aria-hidden="true">&#127760; </span>العربية</summary><ul><li><a href="/" lang="en" data-l="en">English</a></li><li><a href="/de/" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/" lang="es" data-l="es">Español</a></li><li><a href="/fr/" lang="fr" data-l="fr">Français</a></li><li><a href="/it/" lang="it" data-l="it">Italiano</a></li><li><a href="/pt-br/" lang="pt-BR" data-l="pt-br">Português (Brasil)</a></li><li><a href="/pt/" lang="pt-PT" data-l="pt">Português (Portugal)</a></li><li><a href="/ru/" lang="ru" data-l="ru">Русский</a></li><li><a href="/tr/" lang="tr" data-l="tr">Türkçe</a></li><li><a href="/ar/" lang="ar" data-l="ar" aria-current="true">العربية</a></li></ul></details><!--/i18n--><a href="https://discord.com/invite/7SEHekhr73" target="_blank" rel="noopener">انضم إلى Discord</a><a class="donate" href="https://ko-fi.com/oddstan" target="_blank" rel="noopener">♥ تبرّع</a></div>
+<div class="topbar"><!--i18n--><details class="langs"><summary><span aria-hidden="true">&#127760; </span>العربية</summary><ul><li><a href="/" lang="en" data-l="en">English</a></li><li><a href="/de/" lang="de" data-l="de">Deutsch</a></li><li><a href="/es/" lang="es" data-l="es">Español</a></li><li><a href="/fr/" lang="fr" data-l="fr">Français</a></li><li><a href="/it/" lang="it" data-l="it">Italiano</a></li><li><a href="/pt-br/" lang="pt-BR" data-l="pt-br">Português (Brasil)</a></li><li><a href="/pt/" lang="pt-PT" data-l="pt">Português (Portugal)</a></li><li><a href="/ru/" lang="ru" data-l="ru">Русский</a></li><li><a href="/tr/" lang="tr" data-l="tr">Türkçe</a></li><li><a href="/ar/" lang="ar" data-l="ar" aria-current="true">العربية</a></li></ul></details><!--/i18n--><a href="https://discord.com/invite/7SEHekhr73" target="_blank" rel="noopener">انضم إلى Discord</a><a class="donate" href="#support">♥ ادعمنا</a></div>
 <header class="hero">
   <img class="hero-img px-img" src="/img/castle-town.webp" alt="" width="1536" height="821" fetchpriority="high">
   <div class="wrap">
@@ -318,6 +330,7 @@ p { margin: 0; }
         <li><a class="nav-link" href="#mod">المود</a></li>
         <li><a class="nav-link" href="#kingdoms">الممالك</a></li>
         <li><a class="nav-link" href="#server">الخادم</a></li>
+        <li><a class="nav-link" href="#support">الدعم</a></li>
         <li><a class="nav-link" href="/ar/guide">الدليل</a></li>
         <li><a class="nav-link" href="/ar/wiki">الويكي</a></li>
         <li><a class="nav-link" href="http://83.229.68.119:8123/" target="_blank" rel="noopener">الخريطة المباشرة</a></li>
@@ -534,6 +547,22 @@ p { margin: 0; }
       <figure class="frame plate" style="margin:0">
         <img class="px-img" src="/img/swordsman.webp" alt="جندي بسترة بنية يرفع سيفًا وعلى ذراعه درع مستدير، واقفًا تحت شجرة بلوط" width="1280" height="683" loading="lazy">
       </figure>
+    </div>
+  </section>
+  <section class="section" id="support" aria-labelledby="m-h">
+    <div class="wrap">
+      <div class="k-head">
+        <p class="label">العضويات</p>
+        <h2 id="m-h">أبقِ الرايات مرفوعة.</h2>
+        <p class="lede">⁦Mount &amp; Craft⁩ مجاني وسيبقى مجانيًا. تساعد العضوية الشهرية في دفع تكاليف الخادم والوقت المبذول في التحديثات الجديدة.</p>
+      </div>
+      <div class="pillars tiers">
+        <div><h3>Praetorian Guard</h3><p class="price"><b>$2.99</b> في الشهر</p><p>للاعبين الذين يريدون المساهمة.</p><ul><li>رتبة داعم في Discord الخاص بنا</li><li>اسمك في قائمة الداعمين على هذا الموقع</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">انضم على Ko-fi</a></div>
+        <div><h3>Janissary</h3><p class="price"><b>$9.99</b> في الشهر</p><p>للاعبين الذين يريدون رؤية كيف يُصنع كل شيء.</p><ul><li>كل ما في عضوية Praetorian Guard</li><li>يوميات تطوير شهرية مع صور لما يجري بناؤه</li><li>استطلاعات للأعضاء حول الأفكار التي ننظر فيها لاحقًا</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">انضم على Ko-fi</a></div>
+        <div><h3>Mamluk Guard</h3><p class="price"><b>$14.99</b> في الشهر</p><p>للاعبين الذين يريدون تقديم دعم أكبر.</p><ul><li>كل ما في عضوية Janissary</li><li>شكر باسمك في ملاحظات كل إصدار جديد</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">انضم على Ko-fi</a></div>
+        <div><h3>Varangian Guard</h3><p class="price"><b>$19.99</b> في الشهر</p><p>للاعبين الذين يريدون ببساطة تقديم المزيد.</p><ul><li>كل ما في عضوية Mamluk Guard</li></ul><a class="btn btn-ghost" href="https://ko-fi.com/oddstan/tiers" target="_blank" rel="noopener">انضم على Ko-fi</a></div>
+      </div>
+      <p class="k-note">الجميع يلعب اللعبة نفسها. لا يحصل الأعضاء على عناصر أو قوات أو أراضٍ أو أي أفضلية أخرى على الخادم، ويصدر كل إصدار من المود للجميع في الوقت نفسه. تتجدد العضوية كل شهر حتى تلغيها، ويمكنك ذلك في أي وقت على Ko-fi. تفضّل الدعم مرة واحدة؟ <a href="https://ko-fi.com/oddstan" target="_blank" rel="noopener">اترك دعمًا لمرة واحدة</a>.</p>
     </div>
   </section>
 </main>
