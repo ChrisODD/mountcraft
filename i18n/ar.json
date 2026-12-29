@@ -391,7 +391,6 @@
  "On 27 December 2026, {0}VirusTotal{/0} listed the launcher as checked by 68 antivirus programs. 62 found nothing, among them Kaspersky, Bitdefender, ESET, Avast and Malwarebytes.": "في 27 ديسمبر 2026 أظهر {0}VirusTotal{/0} نتائج فحص اللانشر بواسطة 68 برنامجًا لمكافحة الفيروسات. لم يجد 62 منها شيئًا، ومنها Kaspersky وBitdefender وESET وAvast وMalwarebytes.",
  "6 flagged it: Bkav, CrowdStrike, Ikarus, Microsoft, SecureAge and Trapmine. None of them names a known virus. We believe these are false alarms, which are common for new programs without a paid signature.": "وضعت 6 برامج علامة عليه: Bkav وCrowdStrike وIkarus وMicrosoft وSecureAge وTrapmine. لم يذكر أيّ منها فيروسًا معروفًا. نعتقد أنها إنذارات خاطئة، وهي شائعة مع البرامج الجديدة التي لا تحمل توقيعًا مدفوعًا.",
  "Microsoft did not flag it on 25 December but does now, so Windows or your browser may block the download. On 27 December, Microsoft Defender on our own PC found nothing in the launcher.": "لم تكن Microsoft تضع علامة عليه في 25 ديسمبر، لكنها تفعل ذلك الآن، لذلك قد يحظر Windows أو متصفحك التنزيل. وفي 27 ديسمبر لم يجد Microsoft Defender على جهازنا أي شيء في اللانشر.",
- "If it is blocked, please don’t turn off your antivirus. {0}Get the mod from CurseForge{/0} instead: that way doesn’t use our launcher.": "إذا حُظر التنزيل، فلا توقف برنامج مكافحة الفيروسات. {0}احصل على التعديل من CurseForge{/0} بدلًا من ذلك: هذه الطريقة لا تستخدم اللانشر الخاص بنا.",
  "The launcher’s source code is in the download, in {0}files\\Launcher.cs{/0}, so anyone can read what it does.": "الشيفرة المصدرية للانشر موجودة داخل التنزيل في {0}files\\Launcher.cs{/0}، ويمكن لأي شخص أن يقرأ ما يفعله.",
  "Only download it from this site. The SHA-256 of Mount & Craft Launcher.exe is: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}": "نزّله من هذا الموقع فقط. قيمة SHA-256 لملف اللانشر التنفيذي هي: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}",
  "See the scan": "عرض نتيجة الفحص",
@@ -458,5 +457,14 @@
  "Everything in Praetorian Guard": "كل ما في عضوية Praetorian Guard",
  "Everything in Janissary": "كل ما في عضوية Janissary",
  "Everything in Mamluk Guard": "كل ما في عضوية Mamluk Guard",
- "For players who simply want to give more.": "للاعبين الذين يريدون ببساطة تقديم المزيد."
+ "For players who simply want to give more.": "للاعبين الذين يريدون ببساطة تقديم المزيد.",
+ "If it is blocked, please don’t turn off your antivirus. {0}Get the pack for Prism Launcher{/0} instead: there is no program in it.": "إذا حُظر اللانشر، فلا توقف برنامج مكافحة الفيروسات. {0}احصل على الحزمة الخاصة بـ Prism Launcher{/0} بدلًا منه: لا يوجد فيها أي برنامج.",
+ "Launcher blocked? Use Prism Launcher": "اللانشر محظور؟ استخدم Prism Launcher",
+ "This download has no program in it, only the same mods our launcher installs. Prism Launcher, a free Minecraft launcher, does the rest:": "لا يحتوي هذا التنزيل على أي برنامج، بل على المودات نفسها التي يثبّتها اللانشر الخاص بنا. ويتولى Prism Launcher، وهو لانشر مجاني لماينكرافت، الباقي:",
+ "Install Prism Launcher from {0}its official site{/0} and sign in with the Microsoft account that owns Minecraft: Java Edition.": "ثبّت Prism Launcher من {0}موقعه الرسمي{/0} وسجّل الدخول بحساب Microsoft الذي يملك Minecraft: Java Edition.",
+ "Download our pack with the button here. Don’t unzip it.": "نزّل حزمتنا بالزر الموجود هنا. لا تفك ضغطها.",
+ "In Prism, press {0}Add Instance{/0}, then {1}Import{/1}, choose the file and press {2}OK{/2}.": "في Prism اضغط {0}Add Instance{/0} (إضافة نسخة)، ثم {1}Import{/1} (استيراد)، واختر الملف واضغط {2}OK{/2}.",
+ "Press {0}Launch{/0}. The first start takes a few minutes. Then open Multiplayer and pick the Mount & Craft server: it’s already in the list.": "اضغط {0}Launch{/0} (تشغيل). يستغرق التشغيل الأول بضع دقائق. ثم افتح اللعب الجماعي واختر خادم Mount & Craft: إنه موجود في القائمة.",
+ "This pack doesn’t update by itself. When a new version is out, download it again.": "لا تتحدّث هذه الحزمة تلقائيًا. عند صدور إصدار جديد، نزّلها من جديد.",
+ "Download for Prism": "التنزيل لـ Prism"
 }

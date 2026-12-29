@@ -391,7 +391,6 @@
  "On 27 December 2026, {0}VirusTotal{/0} listed the launcher as checked by 68 antivirus programs. 62 found nothing, among them Kaspersky, Bitdefender, ESET, Avast and Malwarebytes.": "Il 27 dicembre 2026 {0}VirusTotal{/0} mostrava il launcher controllato da 68 antivirus. 62 non hanno trovato nulla, tra cui Kaspersky, Bitdefender, ESET, Avast e Malwarebytes.",
  "6 flagged it: Bkav, CrowdStrike, Ikarus, Microsoft, SecureAge and Trapmine. None of them names a known virus. We believe these are false alarms, which are common for new programs without a paid signature.": "6 lo hanno segnalato: Bkav, CrowdStrike, Ikarus, Microsoft, SecureAge e Trapmine. Nessuno indica un virus conosciuto. Crediamo siano falsi allarmi, comuni per i programmi nuovi senza una firma a pagamento.",
  "Microsoft did not flag it on 25 December but does now, so Windows or your browser may block the download. On 27 December, Microsoft Defender on our own PC found nothing in the launcher.": "Il 25 dicembre Microsoft non lo segnalava, ma ora sì, quindi Windows o il tuo browser potrebbero bloccare il download. Il 27 dicembre Microsoft Defender non ha trovato nulla nel launcher sul nostro PC.",
- "If it is blocked, please don’t turn off your antivirus. {0}Get the mod from CurseForge{/0} instead: that way doesn’t use our launcher.": "Se viene bloccato, non disattivare l’antivirus. {0}Scarica invece la mod da CurseForge{/0}: in quel modo non si usa il nostro launcher.",
  "The launcher’s source code is in the download, in {0}files\\Launcher.cs{/0}, so anyone can read what it does.": "Il codice sorgente del launcher è nel download, in {0}files\\Launcher.cs{/0}: chiunque può leggere che cosa fa.",
  "Only download it from this site. The SHA-256 of Mount & Craft Launcher.exe is: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}": "Scaricalo solo da questo sito. Lo SHA-256 di Mount & Craft Launcher.exe è: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}",
  "See the scan": "Vedi la scansione",
@@ -458,5 +457,14 @@
  "Everything in Praetorian Guard": "Tutto ciò che offre Praetorian Guard",
  "Everything in Janissary": "Tutto ciò che offre Janissary",
  "Everything in Mamluk Guard": "Tutto ciò che offre Mamluk Guard",
- "For players who simply want to give more.": "Per i giocatori che vogliono semplicemente dare di più."
+ "For players who simply want to give more.": "Per i giocatori che vogliono semplicemente dare di più.",
+ "If it is blocked, please don’t turn off your antivirus. {0}Get the pack for Prism Launcher{/0} instead: there is no program in it.": "Se viene bloccato, non disattivare l’antivirus. {0}Prendi invece il pacchetto per Prism Launcher{/0}: non contiene nessun programma.",
+ "Launcher blocked? Use Prism Launcher": "Launcher bloccato? Usa Prism Launcher",
+ "This download has no program in it, only the same mods our launcher installs. Prism Launcher, a free Minecraft launcher, does the rest:": "Questo download non contiene nessun programma, solo le stesse mod che installa il nostro launcher. Al resto pensa Prism Launcher, un launcher gratuito per Minecraft:",
+ "Install Prism Launcher from {0}its official site{/0} and sign in with the Microsoft account that owns Minecraft: Java Edition.": "Installa Prism Launcher dal {0}suo sito ufficiale{/0} e accedi con l’account Microsoft che possiede Minecraft: Java Edition.",
+ "Download our pack with the button here. Don’t unzip it.": "Scarica il nostro pacchetto con il pulsante qui. Non decomprimerlo.",
+ "In Prism, press {0}Add Instance{/0}, then {1}Import{/1}, choose the file and press {2}OK{/2}.": "In Prism, premi {0}Add Instance{/0} (Aggiungi istanza), poi {1}Import{/1} (Importa), scegli il file e premi {2}OK{/2}.",
+ "Press {0}Launch{/0}. The first start takes a few minutes. Then open Multiplayer and pick the Mount & Craft server: it’s already in the list.": "Premi {0}Launch{/0} (Avvia). Il primo avvio richiede qualche minuto. Poi apri Multigiocatore e scegli il server Mount & Craft: è già nell’elenco.",
+ "This pack doesn’t update by itself. When a new version is out, download it again.": "Questo pacchetto non si aggiorna da solo. Quando esce una nuova versione, scaricalo di nuovo.",
+ "Download for Prism": "Scarica per Prism"
 }

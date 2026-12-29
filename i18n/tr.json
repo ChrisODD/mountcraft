@@ -391,7 +391,6 @@
  "On 27 December 2026, {0}VirusTotal{/0} listed the launcher as checked by 68 antivirus programs. 62 found nothing, among them Kaspersky, Bitdefender, ESET, Avast and Malwarebytes.": "27 Aralık 2026’da {0}VirusTotal{/0}, launcher’ın 68 antivirüs programıyla kontrol edildiğini gösteriyordu. Kaspersky, Bitdefender, ESET, Avast ve Malwarebytes dahil 62’si hiçbir şey bulmadı.",
  "6 flagged it: Bkav, CrowdStrike, Ikarus, Microsoft, SecureAge and Trapmine. None of them names a known virus. We believe these are false alarms, which are common for new programs without a paid signature.": "6’sı işaretledi: Bkav, CrowdStrike, Ikarus, Microsoft, SecureAge ve Trapmine. Hiçbiri bilinen bir virüs adı vermiyor. Bunların yanlış alarm olduğunu düşünüyoruz; ücretli imzası olmayan yeni programlarda sık görülür.",
  "Microsoft did not flag it on 25 December but does now, so Windows or your browser may block the download. On 27 December, Microsoft Defender on our own PC found nothing in the launcher.": "Microsoft 25 Aralık’ta işaretlemiyordu ama şimdi işaretliyor; bu yüzden Windows veya tarayıcın indirmeyi engelleyebilir. 27 Aralık’ta kendi bilgisayarımızdaki Microsoft Defender launcher’da hiçbir şey bulmadı.",
- "If it is blocked, please don’t turn off your antivirus. {0}Get the mod from CurseForge{/0} instead: that way doesn’t use our launcher.": "Engellenirse lütfen antivirüsünü kapatma. {0}Modu bunun yerine CurseForge’dan al{/0}: o yolda launcher’ımız kullanılmaz.",
  "The launcher’s source code is in the download, in {0}files\\Launcher.cs{/0}, so anyone can read what it does.": "Launcher’ın kaynak kodu indirmenin içinde, {0}files\\Launcher.cs{/0} dosyasında; ne yaptığını herkes okuyabilir.",
  "Only download it from this site. The SHA-256 of Mount & Craft Launcher.exe is: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}": "Yalnızca bu siteden indir. Mount & Craft Launcher.exe dosyasının SHA-256 değeri: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}",
  "See the scan": "Taramayı gör",
@@ -458,5 +457,14 @@
  "Everything in Praetorian Guard": "Praetorian Guard üyeliğindeki her şey",
  "Everything in Janissary": "Janissary üyeliğindeki her şey",
  "Everything in Mamluk Guard": "Mamluk Guard üyeliğindeki her şey",
- "For players who simply want to give more.": "Sadece daha fazla destek vermek isteyen oyuncular için."
+ "For players who simply want to give more.": "Sadece daha fazla destek vermek isteyen oyuncular için.",
+ "If it is blocked, please don’t turn off your antivirus. {0}Get the pack for Prism Launcher{/0} instead: there is no program in it.": "Engellenirse lütfen antivirüsünü kapatma. Bunun yerine {0}Prism Launcher paketini indir{/0}: içinde hiçbir program yok.",
+ "Launcher blocked? Use Prism Launcher": "Launcher engellendi mi? Prism Launcher kullan",
+ "This download has no program in it, only the same mods our launcher installs. Prism Launcher, a free Minecraft launcher, does the rest:": "Bu indirmede program yok, yalnızca launcher’ımızın kurduğu modların aynısı var. Gerisini ücretsiz bir Minecraft launcher’ı olan Prism Launcher halleder:",
+ "Install Prism Launcher from {0}its official site{/0} and sign in with the Microsoft account that owns Minecraft: Java Edition.": "Prism Launcher’ı {0}resmi sitesinden{/0} kur ve Minecraft: Java Edition’ın kayıtlı olduğu Microsoft hesabıyla giriş yap.",
+ "Download our pack with the button here. Don’t unzip it.": "Paketimizi buradaki düğmeyle indir. Zip’ten çıkarma.",
+ "In Prism, press {0}Add Instance{/0}, then {1}Import{/1}, choose the file and press {2}OK{/2}.": "Prism’de {0}Add Instance{/0} (Kurulum ekle), ardından {1}Import{/1} (İçe aktar) seçeneğine bas, dosyayı seç ve {2}OK{/2} düğmesine bas.",
+ "Press {0}Launch{/0}. The first start takes a few minutes. Then open Multiplayer and pick the Mount & Craft server: it’s already in the list.": "{0}Launch{/0} (Başlat) düğmesine bas. İlk açılış birkaç dakika sürer. Sonra Çok Oyunculu’yu aç ve Mount & Craft sunucusunu seç: zaten listede.",
+ "This pack doesn’t update by itself. When a new version is out, download it again.": "Bu paket kendiliğinden güncellenmez. Yeni sürüm çıkınca yeniden indir.",
+ "Download for Prism": "Prism için indir"
 }

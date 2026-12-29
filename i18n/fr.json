@@ -391,7 +391,6 @@
  "On 27 December 2026, {0}VirusTotal{/0} listed the launcher as checked by 68 antivirus programs. 62 found nothing, among them Kaspersky, Bitdefender, ESET, Avast and Malwarebytes.": "Le 27 décembre 2026, {0}VirusTotal{/0} indiquait que le launcher avait été vérifié par 68 antivirus. 62 n’ont rien trouvé, dont Kaspersky, Bitdefender, ESET, Avast et Malwarebytes.",
  "6 flagged it: Bkav, CrowdStrike, Ikarus, Microsoft, SecureAge and Trapmine. None of them names a known virus. We believe these are false alarms, which are common for new programs without a paid signature.": "6 l’ont signalé : Bkav, CrowdStrike, Ikarus, Microsoft, SecureAge et Trapmine. Aucun ne nomme un virus connu. Nous pensons que ce sont de fausses alertes, fréquentes pour les nouveaux programmes sans signature payante.",
  "Microsoft did not flag it on 25 December but does now, so Windows or your browser may block the download. On 27 December, Microsoft Defender on our own PC found nothing in the launcher.": "Microsoft ne le signalait pas le 25 décembre, mais le signale maintenant : Windows ou votre navigateur peut donc bloquer le téléchargement. Le 27 décembre, Microsoft Defender n’a rien trouvé dans le launcher sur notre propre PC.",
- "If it is blocked, please don’t turn off your antivirus. {0}Get the mod from CurseForge{/0} instead: that way doesn’t use our launcher.": "S’il est bloqué, ne désactivez pas votre antivirus. {0}Prenez plutôt le mod sur CurseForge{/0} : cette méthode n’utilise pas notre launcher.",
  "The launcher’s source code is in the download, in {0}files\\Launcher.cs{/0}, so anyone can read what it does.": "Le code source du launcher est dans le téléchargement, dans {0}files\\Launcher.cs{/0} : chacun peut lire ce qu’il fait.",
  "Only download it from this site. The SHA-256 of Mount & Craft Launcher.exe is: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}": "Téléchargez-le uniquement depuis ce site. Le SHA-256 de Mount & Craft Launcher.exe est : {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}",
  "See the scan": "Voir l’analyse",
@@ -458,5 +457,14 @@
  "Everything in Praetorian Guard": "Tout ce qu'offre Praetorian Guard",
  "Everything in Janissary": "Tout ce qu'offre Janissary",
  "Everything in Mamluk Guard": "Tout ce qu'offre Mamluk Guard",
- "For players who simply want to give more.": "Pour les joueurs qui veulent simplement donner plus."
+ "For players who simply want to give more.": "Pour les joueurs qui veulent simplement donner plus.",
+ "If it is blocked, please don’t turn off your antivirus. {0}Get the pack for Prism Launcher{/0} instead: there is no program in it.": "S’il est bloqué, ne désactivez pas votre antivirus. {0}Prenez plutôt le pack pour Prism Launcher{/0} : il ne contient aucun programme.",
+ "Launcher blocked? Use Prism Launcher": "Launcher bloqué ? Utilisez Prism Launcher",
+ "This download has no program in it, only the same mods our launcher installs. Prism Launcher, a free Minecraft launcher, does the rest:": "Ce téléchargement ne contient aucun programme, seulement les mêmes mods que notre launcher installe. Prism Launcher, un launcher Minecraft gratuit, fait le reste :",
+ "Install Prism Launcher from {0}its official site{/0} and sign in with the Microsoft account that owns Minecraft: Java Edition.": "Installez Prism Launcher depuis {0}son site officiel{/0} et connectez-vous avec le compte Microsoft qui possède Minecraft: Java Edition.",
+ "Download our pack with the button here. Don’t unzip it.": "Téléchargez notre pack avec le bouton ici. Ne le décompressez pas.",
+ "In Prism, press {0}Add Instance{/0}, then {1}Import{/1}, choose the file and press {2}OK{/2}.": "Dans Prism, cliquez sur {0}Add Instance{/0} (Ajouter une instance), puis sur {1}Import{/1} (Importer), choisissez le fichier et cliquez sur {2}OK{/2}.",
+ "Press {0}Launch{/0}. The first start takes a few minutes. Then open Multiplayer and pick the Mount & Craft server: it’s already in the list.": "Cliquez sur {0}Launch{/0} (Lancer). Le premier démarrage prend quelques minutes. Ouvrez ensuite Multijoueur et choisissez le serveur Mount & Craft : il est déjà dans la liste.",
+ "This pack doesn’t update by itself. When a new version is out, download it again.": "Ce pack ne se met pas à jour tout seul. Quand une nouvelle version sort, téléchargez-le à nouveau.",
+ "Download for Prism": "Télécharger pour Prism"
 }

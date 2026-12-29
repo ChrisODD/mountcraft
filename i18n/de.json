@@ -391,7 +391,6 @@
  "On 27 December 2026, {0}VirusTotal{/0} listed the launcher as checked by 68 antivirus programs. 62 found nothing, among them Kaspersky, Bitdefender, ESET, Avast and Malwarebytes.": "Am 27. Dezember 2026 zeigte {0}VirusTotal{/0} für den Launcher die Ergebnisse von 68 Antivirenprogrammen. 62 fanden nichts, darunter Kaspersky, Bitdefender, ESET, Avast und Malwarebytes.",
  "6 flagged it: Bkav, CrowdStrike, Ikarus, Microsoft, SecureAge and Trapmine. None of them names a known virus. We believe these are false alarms, which are common for new programs without a paid signature.": "6 haben ihn gemeldet: Bkav, CrowdStrike, Ikarus, Microsoft, SecureAge und Trapmine. Keines nennt einen bekannten Virus. Wir halten das für Fehlalarme, wie sie bei neuen Programmen ohne bezahlte Signatur häufig sind.",
  "Microsoft did not flag it on 25 December but does now, so Windows or your browser may block the download. On 27 December, Microsoft Defender on our own PC found nothing in the launcher.": "Microsoft hat ihn am 25. Dezember nicht gemeldet, tut es aber jetzt. Deshalb kann Windows oder dein Browser den Download blockieren. Microsoft Defender auf unserem eigenen PC fand am 27. Dezember nichts im Launcher.",
- "If it is blocked, please don’t turn off your antivirus. {0}Get the mod from CurseForge{/0} instead: that way doesn’t use our launcher.": "Wenn er blockiert wird, schalte bitte deinen Virenschutz nicht aus. {0}Hol dir die Mod stattdessen bei CurseForge{/0}: Dafür brauchst du unseren Launcher nicht.",
  "The launcher’s source code is in the download, in {0}files\\Launcher.cs{/0}, so anyone can read what it does.": "Der Quellcode des Launchers liegt im Download unter {0}files\\Launcher.cs{/0}, also kann jeder nachlesen, was er tut.",
  "Only download it from this site. The SHA-256 of Mount & Craft Launcher.exe is: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}": "Lade ihn nur von dieser Seite herunter. Die SHA-256 von Mount & Craft Launcher.exe lautet: {0}e28e363b989631c10c325647032963aa6673245f439e06853558ecc1065ccc04{/0}",
  "See the scan": "Prüfung ansehen",
@@ -458,5 +457,14 @@
  "Everything in Praetorian Guard": "Alles von Praetorian Guard",
  "Everything in Janissary": "Alles von Janissary",
  "Everything in Mamluk Guard": "Alles von Mamluk Guard",
- "For players who simply want to give more.": "Für Spieler, die einfach mehr geben wollen."
+ "For players who simply want to give more.": "Für Spieler, die einfach mehr geben wollen.",
+ "If it is blocked, please don’t turn off your antivirus. {0}Get the pack for Prism Launcher{/0} instead: there is no program in it.": "Wenn er blockiert wird, schalte bitte deinen Virenschutz nicht aus. {0}Hol dir stattdessen das Paket für Prism Launcher{/0}: Darin steckt kein Programm.",
+ "Launcher blocked? Use Prism Launcher": "Launcher blockiert? Nimm Prism Launcher",
+ "This download has no program in it, only the same mods our launcher installs. Prism Launcher, a free Minecraft launcher, does the rest:": "Dieser Download enthält kein Programm, nur dieselben Mods, die unser Launcher installiert. Den Rest macht Prism Launcher, ein kostenloser Minecraft-Launcher:",
+ "Install Prism Launcher from {0}its official site{/0} and sign in with the Microsoft account that owns Minecraft: Java Edition.": "Installiere Prism Launcher von {0}der offiziellen Seite{/0} und melde dich mit dem Microsoft-Konto an, dem Minecraft: Java Edition gehört.",
+ "Download our pack with the button here. Don’t unzip it.": "Lade unser Paket mit dem Button hier herunter. Entpacke es nicht.",
+ "In Prism, press {0}Add Instance{/0}, then {1}Import{/1}, choose the file and press {2}OK{/2}.": "Klicke in Prism auf {0}Add Instance{/0} (Instanz hinzufügen), dann auf {1}Import{/1}, wähle die Datei aus und drücke {2}OK{/2}.",
+ "Press {0}Launch{/0}. The first start takes a few minutes. Then open Multiplayer and pick the Mount & Craft server: it’s already in the list.": "Drücke {0}Launch{/0} (Starten). Der erste Start dauert ein paar Minuten. Öffne dann den Mehrspielermodus und wähle den Mount & Craft-Server: Er steht schon in der Liste.",
+ "This pack doesn’t update by itself. When a new version is out, download it again.": "Dieses Paket aktualisiert sich nicht von selbst. Wenn eine neue Version erscheint, lade es erneut herunter.",
+ "Download for Prism": "Für Prism herunterladen"
 }
