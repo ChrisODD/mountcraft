@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Play in your browser - Mount &amp; Craft</title><link rel="icon" href="/favicon.svg">
+<style>body{margin:0;min-height:100vh;background:#111;color:#ddd;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;font:16px sans-serif;padding:16px;box-sizing:border-box}h1{margin:0;font-size:28px}p{margin:0;max-width:46ch}button{font:600 18px sans-serif;padding:14px 32px;cursor:pointer}small{color:#aaa;max-width:56ch}a{color:#cdf}[hidden]{display:none!important}#signin,#ready{display:grid;gap:14px;justify-items:center}[role=status]{min-height:1.3em;color:#ffb4a8}</style></head><body>
+<h1>Mount &amp; Craft in your browser</h1>
+<p>An early test. It joins the Mount &amp; Craft server, with five places at a time. The first visit takes about two minutes to load.</p>
+<div id="signin" hidden><p>You need your own Minecraft: Java Edition account. You sign in on Microsoft's page; this site never sees your password.</p><button>Sign in with Microsoft</button><p role="status"></p></div>
+<div id="ready" hidden><p>Signed in as <b id="name"></b></p><button id="play">Play</button><label><input type="checkbox" id="fast"> Fast mode, for phones and slower computers</label><p id="say" role="status"></p></div>
+<small>Textures: <a href="https://www.curseforge.com/minecraft/texture-packs/excalibur">Excalibur by Maffhew</a>, unchanged, under <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/">CC BY-NC-ND 3.0</a>. Map: Diorama by Dara Adedeji.</small>
+<small>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. <a href="/">Back to mountandcraft.com</a></small>
+<script type="module">
+import { signIn } from './signin.js';
+const GAME = 'https://mountcraft-test-d84f46.netlify.app', $ = id => document.getElementById(id), phone = matchMedia('(hover:none) and (pointer:coarse)').matches;
+const me = await signIn({ client: '91f9e566-e37c-4b8b-b9da-353b72ce9754', authority: 'https://login.microsoftonline.com/consumers/oauth2/v2.0', relay: GAME }, $('signin'));
+$('name').textContent = me.name; $('fast').checked = phone; $('ready').hidden = false; let game;
+$('play').onclick = () => {
+  if (game && !game.closed) return game.focus(); // a second press must not start the game over
+  const page = GAME + '/game.html' + ($('fast').checked ? '?fast=1&rd=3&not=lithium,ferritecore,diorama' : '') + '#' + me.ticket; // after the #, so it is never sent along with the address
+  if (phone) return location.href = page; // a second tab costs memory that phones need for the game
+  game = window.open(page, 'mountcraft', 'popup,width=1280,height=790');
+  if (game) $('say').textContent = 'The game is open in its own window. Keep that window open while you play.'; else location.href = page;
+};
+</script></body></html>
